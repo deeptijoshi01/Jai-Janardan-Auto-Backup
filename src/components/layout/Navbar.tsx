@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
@@ -115,6 +116,7 @@ export default function Navbar() {
         first?.focus();
       }
     };
+
     const onResize = () => {
       if (window.innerWidth >= 1024) setMenuOpen(false);
     };
@@ -262,85 +264,85 @@ export default function Navbar() {
                 scrolled ? "top-[59px]" : "top-[67px]"
               }`}
             >
-            <div className="mx-auto flex min-h-full max-w-[1320px] flex-col px-5 pb-8 pt-2 sm:px-8">
-              <ul className="border-t border-white/10">
-                {navLinks.map((link, i) => {
-                  const active = isActivePath(link.path, pathname);
-                  return (
-                    <motion.li
-                      key={link.path}
-                      initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        duration: reduceMotion ? 0 : 0.28,
-                        delay: reduceMotion ? 0 : 0.04 + i * 0.045,
-                        ease: "easeOut",
-                      }}
-                      className="border-b border-white/10"
-                    >
-                      <NavLink
-                        to={link.path}
-                        end={link.path === "/"}
-                        onClick={() => setMenuOpen(false)}
-                        className={`group flex min-h-[60px] items-center gap-4 py-3 ${focusRing} ${
-                          active ? "text-[#e6c97a]" : "text-[#f5efe0]"
-                        }`}
+              <div className="mx-auto flex min-h-full max-w-[1320px] flex-col px-5 pb-8 pt-2 sm:px-8">
+                <ul className="border-t border-white/10">
+                  {navLinks.map((link, i) => {
+                    const active = isActivePath(link.path, pathname);
+                    return (
+                      <motion.li
+                        key={link.path}
+                        initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: reduceMotion ? 0 : 0.28,
+                          delay: reduceMotion ? 0 : 0.04 + i * 0.045,
+                          ease: "easeOut",
+                        }}
+                        className="border-b border-white/10"
                       >
-                        <span className="w-6 text-xs font-bold tracking-widest text-[#c9a24b]">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <span className="nav-serif flex-1 text-[1.5rem] font-medium leading-tight">
-                          {link.name}
-                        </span>
-                        <ArrowRight
-                          size={18}
-                          className={`transition-all duration-200 ${
-                            active
-                              ? "translate-x-0 text-[#e6c97a] opacity-100"
-                              : "-translate-x-1 text-[#c9a24b] opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                        <NavLink
+                          to={link.path}
+                          end={link.path === "/"}
+                          onClick={() => setMenuOpen(false)}
+                          className={`group flex min-h-[60px] items-center gap-4 py-3 ${focusRing} ${
+                            active ? "text-[#e6c97a]" : "text-[#f5efe0]"
                           }`}
-                        />
-                      </NavLink>
-                    </motion.li>
-                  );
-                })}
-              </ul>
-
-              {/* Bottom block: CTA + assurances */}
-              <div className="mt-auto pt-8">
-                <div className="rounded-md border border-[#c9a24b]/30 bg-white/[0.03] p-5">
-                  <p className="nav-serif text-xl font-medium text-[#f5efe0]">
-                    Have a vehicle to sell?
-                  </p>
-                  <p className="mt-1 text-sm text-[#f5efe0]/60">
-                    List it with Jai Janardan Auto.
-                  </p>
-                  <Link
-                    to="/sell-your-vehicle"
-                    onClick={() => setMenuOpen(false)}
-                    className={`mt-4 flex h-12 items-center justify-center gap-2 rounded-md bg-[#e6c97a] text-sm font-bold text-[#0b1a33] transition-colors hover:bg-[#f2d98f] ${focusRing}`}
-                  >
-                    List your vehicle
-                    <ArrowUpRight size={16} />
-                  </Link>
-                </div>
-
-                <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
-                  {assurances.map((a) => (
-                    <li
-                      key={a}
-                      className="flex items-center gap-2 text-xs font-medium text-[#f5efe0]/60"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="h-1 w-1 rotate-45 bg-[#c9a24b]"
-                      />
-                      {a}
-                    </li>
-                  ))}
+                        >
+                          <span className="w-6 text-xs font-bold tracking-widest text-[#c9a24b]">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <span className="nav-serif flex-1 text-[1.2rem] font-medium leading-tight">
+                            {link.name}
+                          </span>
+                          <ArrowRight
+                            size={18}
+                            className={`transition-all duration-200 ${
+                              active
+                                ? "translate-x-0 text-[#e6c97a] opacity-100"
+                                : "-translate-x-1 text-[#c9a24b] opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                            }`}
+                          />
+                        </NavLink>
+                      </motion.li>
+                    );
+                  })}
                 </ul>
+
+                {/* Bottom block: CTA + assurances */}
+                <div className="mt-auto pt-8">
+                  <div className="rounded-md border border-[#c9a24b]/30 bg-white/[0.03] p-5">
+                    <p className="nav-serif text-xl font-medium text-[#f5efe0]">
+                      Have a vehicle to sell?
+                    </p>
+                    <p className="mt-1 text-sm text-[#f5efe0]/60">
+                      List it with Jai Janardan Auto.
+                    </p>
+                    <Link
+                      to="/sell-your-vehicle"
+                      onClick={() => setMenuOpen(false)}
+                      className={`mt-4 flex h-12 items-center justify-center gap-2 rounded-md bg-[#e6c97a] text-sm font-bold text-[#0b1a33] transition-colors hover:bg-[#f2d98f] ${focusRing}`}
+                    >
+                      List your vehicle
+                      <ArrowUpRight size={16} />
+                    </Link>
+                  </div>
+
+                  <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+                    {assurances.map((a) => (
+                      <li
+                        key={a}
+                        className="flex items-center gap-2 text-xs font-medium text-[#f5efe0]/60"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="h-1 w-1 rotate-45 bg-[#c9a24b]"
+                        />
+                        {a}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            </div>
             </motion.div>
           )}
         </AnimatePresence>,
