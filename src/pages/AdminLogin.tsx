@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 import heroBg from "../assets/heo-bg.png";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.jpeg";
 import { loginAdmin } from "../services/adminAuth";
 
 /* Tokens: ink #0f0e0c · gold #c9a050 · light gold #e0b866 */

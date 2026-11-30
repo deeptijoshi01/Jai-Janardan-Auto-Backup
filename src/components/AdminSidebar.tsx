@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 
 // Adjust these two paths if this file lives in a different folder.
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.jpeg";
 import bg2 from "../assets/admindashboard/bg2.png";
 import { clearAdminSession } from "../services/adminAuth";
 

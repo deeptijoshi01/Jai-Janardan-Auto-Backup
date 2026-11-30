@@ -8,7 +8,7 @@ import {
   Phone,
 } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import logo from "../../assets/logo.png";
+import logo from "../../assets/logo.jpeg";
 
 /* -------------------------------------------------------------------------- */
 /*  DATA                                                                      */
@@ -69,7 +69,7 @@ const initials = (name: string) =>
 /* -------------------------------------------------------------------------- */
 
 const linkClass =
-  "group inline-flex min-h-10 items-center gap-2 text-[14px] text-[#f5efe0]/65 transition-all duration-300 hover:translate-x-1 hover:text-[#f0d28a] focus:outline-none focus-visible:text-[#f0d28a] focus-visible:underline";
+  "group inline-flex min-h-11 items-center gap-2 text-[14px] text-[#f5efe0]/65 transition-all duration-300 hover:translate-x-1 hover:text-[#f0d28a] focus:outline-none focus-visible:text-[#f0d28a] focus-visible:underline";
 
 const actionBase =
   "group relative inline-flex h-12 w-full items-center justify-center gap-2.5 overflow-hidden rounded-xl px-4 text-sm font-semibold transition-all duration-300 active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e3be6a] md:w-auto";

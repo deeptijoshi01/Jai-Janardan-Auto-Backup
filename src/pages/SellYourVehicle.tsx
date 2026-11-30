@@ -596,7 +596,7 @@ export default function SellYourVehicle() {
                       aria-current={active ? "step" : undefined}
                     >
                       <span
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white shadow-sm transition sm:h-10 sm:w-10 ${
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white shadow-sm transition ${
                           done
                             ? "bg-emerald-600"
                             : active
@@ -606,7 +606,7 @@ export default function SellYourVehicle() {
                       >
                         {done ? <Check size={18} /> : index + 1}
                       </span>
-                      <span className="hidden min-w-0 sm:block">
+                      <span className="hidden min-w-0 lg:block">
                         <span className={`block text-sm font-semibold ${active ? "text-[#9a7424]" : "text-[#14110a]"}`}>
                           {step.title}
                         </span>
@@ -623,7 +623,7 @@ export default function SellYourVehicle() {
                 );
               })}
             </ol>
-            <p className="mt-2 text-center text-xs font-medium text-[#9a7424] sm:hidden">
+            <p className="mt-2 text-center text-xs font-medium text-[#9a7424] lg:hidden">
               {stepLabels[currentStep === -1 ? 3 : currentStep].title}
               <span className="text-[#777166]"> — {stepLabels[currentStep === -1 ? 3 : currentStep].sub}</span>
             </p>

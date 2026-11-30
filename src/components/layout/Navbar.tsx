@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
   AnimatePresence,
@@ -8,7 +8,8 @@ import {
   useSpring,
 } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
-import logo from "../../assets/logo.png";
+import { createPortal } from "react-dom";
+import logo from "../../assets/logo.jpeg";
 
 /* Palette: navy #0b1a33, ink #060d1a, gold #c9a24b, gold light #e6c97a, ivory #f5efe0 */
 
@@ -39,6 +40,8 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const wasMenuOpen = useRef(false);
   const { pathname } = useLocation();
   const reduceMotion = useReducedMotion();
 
@@ -66,13 +69,51 @@ export default function Navbar() {
 
   // Lock page scroll, close on Escape, close when resized to desktop
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen) {
+      if (wasMenuOpen.current) menuButtonRef.current?.focus();
+      wasMenuOpen.current = false;
+      return;
+    }
 
+    wasMenuOpen.current = true;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    document
+      .querySelector<HTMLElement>("#mobile-menu a[href]")
+      ?.focus();
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        return;
+      }
+
+      if (e.key !== "Tab") return;
+
+      const menuLinks = Array.from(
+        document.querySelectorAll<HTMLElement>("#mobile-menu a[href]")
+      );
+      const focusable = [...menuLinks, menuButtonRef.current].filter(
+        (element): element is HTMLElement => element !== null
+      );
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const activeElement = document.activeElement;
+      const activeIndex =
+        activeElement instanceof HTMLElement
+          ? focusable.indexOf(activeElement)
+          : -1;
+
+      if (e.shiftKey && activeIndex <= 0) {
+        e.preventDefault();
+        last?.focus();
+      } else if (
+        !e.shiftKey &&
+        (activeIndex === focusable.length - 1 || activeIndex < 0)
+      ) {
+        e.preventDefault();
+        first?.focus();
+      }
     };
     const onResize = () => {
       if (window.innerWidth >= 1024) setMenuOpen(false);
@@ -122,8 +163,10 @@ export default function Navbar() {
             <img
               src={logo}
               alt="Jai Janardan Auto"
-              className={`w-auto max-w-[120px] object-contain transition-[height] duration-300 lg:max-w-[150px] ${
-                scrolled ? "h-8 sm:h-9 lg:h-10" : "h-9 sm:h-10 lg:h-11"
+              className={`object-contain transition-[height,width] duration-300 ${
+                scrolled
+                  ? "h-9 w-[54px] sm:h-10 sm:w-[60px] lg:h-12 lg:w-[72px]"
+                  : "h-10 w-[60px] sm:h-11 sm:w-[66px] lg:h-14 lg:w-[84px]"
               }`}
             />
           </span>
@@ -183,6 +226,7 @@ export default function Navbar() {
 
         {/* Mobile menu button */}
         <button
+          ref={menuButtonRef}
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
           className={`flex h-11 w-11 items-center justify-center rounded-md border border-[#c9a24b]/50 text-[#e6c97a] transition-colors hover:bg-[#c9a24b]/10 lg:hidden ${focusRing}`}
@@ -202,17 +246,22 @@ export default function Navbar() {
       />
 
       {/* Mobile menu: full-height panel under the bar */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            id="mobile-menu"
-            key="mobile-menu"
-            initial={reduceMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduceMotion ? 0 : 0.2, ease: "easeOut" }}
-            className="fixed inset-x-0 bottom-0 top-[66px] overflow-y-auto overscroll-contain bg-[#0b1a33] lg:hidden"
-          >
+      {createPortal(
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.div
+              id="mobile-menu"
+              key="mobile-menu"
+              role="region"
+              aria-label="Mobile navigation"
+              initial={reduceMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.2, ease: "easeOut" }}
+              className={`fixed inset-x-0 bottom-0 z-[70] overflow-y-auto overscroll-contain bg-[#0b1a33] lg:hidden ${
+                scrolled ? "top-[59px]" : "top-[67px]"
+              }`}
+            >
             <div className="mx-auto flex min-h-full max-w-[1320px] flex-col px-5 pb-8 pt-2 sm:px-8">
               <ul className="border-t border-white/10">
                 {navLinks.map((link, i) => {
@@ -232,6 +281,7 @@ export default function Navbar() {
                       <NavLink
                         to={link.path}
                         end={link.path === "/"}
+                        onClick={() => setMenuOpen(false)}
                         className={`group flex min-h-[60px] items-center gap-4 py-3 ${focusRing} ${
                           active ? "text-[#e6c97a]" : "text-[#f5efe0]"
                         }`}
@@ -267,6 +317,7 @@ export default function Navbar() {
                   </p>
                   <Link
                     to="/sell-your-vehicle"
+                    onClick={() => setMenuOpen(false)}
                     className={`mt-4 flex h-12 items-center justify-center gap-2 rounded-md bg-[#e6c97a] text-sm font-bold text-[#0b1a33] transition-colors hover:bg-[#f2d98f] ${focusRing}`}
                   >
                     List your vehicle
@@ -290,9 +341,11 @@ export default function Navbar() {
                 </ul>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </header>
   );
 }

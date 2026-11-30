@@ -191,7 +191,7 @@ const PublicVehicleCard = ({
                 event.stopPropagation();
                 setCardImageIndex((index) => (index - 1 + imageUrls.length) % imageUrls.length);
               }}
-              className="absolute left-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-[#fffefa]/90 text-[#25354b] shadow-sm transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a24b] sm:left-3 sm:h-9 sm:w-9"
+              className="absolute left-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-[#fffefa]/90 text-[#25354b] shadow-sm transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a24b] sm:left-3"
             >
               <ChevronLeft size={18} aria-hidden="true" />
             </button>
@@ -202,7 +202,7 @@ const PublicVehicleCard = ({
                 event.stopPropagation();
                 setCardImageIndex((index) => (index + 1) % imageUrls.length);
               }}
-              className="absolute right-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-[#fffefa]/90 text-[#25354b] shadow-sm transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a24b] sm:right-3 sm:h-9 sm:w-9"
+              className="absolute right-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-[#fffefa]/90 text-[#25354b] shadow-sm transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a24b] sm:right-3"
             >
               <ChevronRight size={18} aria-hidden="true" />
             </button>
@@ -451,7 +451,7 @@ const PublicVehicleCard = ({
             to={`/vehicles/${vehicle._id}`}
             className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a24b] active:scale-[0.98] ${
               compact
-                ? "h-9 gap-1.5 border border-[#e8e3d9] bg-white px-2.5 text-[11px] font-semibold text-[#23334b] hover:border-[#c9b98f] hover:bg-[#fcfaf5]"
+                ? "h-11 gap-1.5 border border-[#e8e3d9] bg-white px-2.5 text-[11px] font-semibold text-[#23334b] hover:border-[#c9b98f] hover:bg-[#fcfaf5]"
                 : "h-11 grow basis-[9rem] rounded-lg bg-[#0b1a33] px-4 text-sm font-bold text-[#fffdf7] shadow-[0_10px_20px_-10px_rgba(11,26,51,0.8)] hover:bg-[#13294d]"
             }`}
           >
