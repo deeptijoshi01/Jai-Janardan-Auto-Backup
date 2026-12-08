@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Truck,
   CarFront,
-  Tag,
   ShieldCheck,
   BadgeIndianRupee,
   Headset,
@@ -40,9 +39,6 @@ const fontCss = `
 .hero-head { font-family: 'Archivo', 'Inter', system-ui, sans-serif; }
 .hero-sans { font-family: 'Inter', system-ui, sans-serif; }
 `;
-
-const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 const focusRingDark =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920]";
@@ -110,20 +106,15 @@ export default function Hero() {
   };
 
   return (
-    <section className="hero-sans relative isolate flex min-h-[max(100svh,1080px)] items-stretch overflow-hidden bg-[#15171c] md:min-h-[100svh] md:items-center">
+    <section className="hero-sans relative isolate flex items-stretch overflow-hidden bg-[#15171c] md:min-h-[100svh] md:items-center">
       <style>{fontCss}</style>
 
-      {/* Background image: one continuous picture behind the whole hero */}
+      {/* Desktop background: full-screen image with a left-to-right shade */}
       <div
-        className="absolute inset-0 -z-20 bg-cover bg-[62%_center] md:bg-center"
+        className="absolute inset-0 -z-20 hidden md:block md:bg-cover md:bg-center"
         style={{ backgroundImage: `url(${heroBg})` }}
       />
-
-      {/* Overlay
-          Mobile: dark behind the text at the top, clear in the middle so the
-          truck shows, dark again at the bottom behind search, buttons and trust.
-          Desktop: left-to-right shade for readable text. */}
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(21,23,28,0.92)_0%,rgba(21,23,28,0.78)_22%,rgba(21,23,28,0.05)_38%,rgba(21,23,28,0.05)_50%,rgba(21,23,28,0.72)_66%,rgba(21,23,28,0.9)_100%)] md:bg-[linear-gradient(to_right,rgba(21,23,28,0.9)_0%,rgba(21,23,28,0.55)_45%,rgba(21,23,28,0)_100%)]" />
+      <div className="absolute inset-0 -z-10 hidden md:block md:bg-[linear-gradient(to_right,rgba(21,23,28,0.9)_0%,rgba(21,23,28,0.55)_45%,rgba(21,23,28,0)_100%)]" />
 
       {/* Soft red glow, top right */}
       <div
@@ -148,15 +139,15 @@ export default function Hero() {
       />
 
       {/* Main content */}
-      <div className="mx-auto flex w-full max-w-7xl px-4 pb-20 pt-24 sm:px-8 sm:pt-28 md:pb-12 md:pt-32 lg:px-12">
+      <div className="mx-auto flex w-full max-w-7xl px-4 pb-20 pt-[84px] sm:px-8 sm:pt-28 md:pb-12 md:pt-32 lg:px-12">
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
-          className="flex max-w-3xl flex-1 flex-col justify-between md:block md:flex-none"
+          className="flex max-w-3xl flex-1 flex-col md:block md:flex-none"
         >
-          {/* Top group: eyebrow, heading, text */}
-          <div>
+          {/* Top group: eyebrow, heading, text, trust highlights, search */}
+          <div className="relative z-10">
           {/* Eyebrow */}
           <motion.div
             variants={item}
@@ -192,15 +183,37 @@ export default function Hero() {
             sell or find the right vehicle for your next journey.
           </motion.p>
 
+          {/* Trust highlights */}
+          <motion.ul
+            variants={item}
+            className="mt-5 grid grid-cols-3 gap-1.5 rounded-xl border border-white/15 bg-white/10 px-2 py-2.5 backdrop-blur-md sm:mt-7 sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-3 sm:rounded-2xl sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none"
+          >
+            {TRUST.map(({ Icon, title, sub }) => (
+              <li
+                key={title}
+                className="group flex flex-col items-center gap-1.5 text-center sm:flex-row sm:gap-3 sm:text-left"
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#d71920] to-[#b01017] shadow-md shadow-[#d71920]/30 transition-transform duration-200 group-hover:scale-105 sm:h-10 sm:w-10">
+                  <Icon size={16} className="text-white" aria-hidden />
+                </span>
 
-          </div>
+                <span className="leading-tight">
+                  <span className="block text-[11px] font-semibold text-white sm:text-sm">
+                    {title}
+                  </span>
 
-          {/* Bottom group: search + buttons + trust (sits at the bottom on mobile so the truck shows between) */}
-          <div>
+                  <span className="mt-0.5 block text-[10px] text-white/70 sm:text-xs">
+                    {sub}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </motion.ul>
+
           {/* Search card */}
           <motion.div
             variants={item}
-            className="mt-5 max-w-[760px] rounded-2xl border border-white/10 bg-white/95 p-3 shadow-[0_24px_60px_-18px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:mt-7 sm:p-4"
+            className="mt-3 max-w-[760px] rounded-2xl border border-white/10 bg-white/95 p-3 shadow-[0_24px_60px_-18px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:mt-4 sm:p-4"
           >
             <label htmlFor="hero-search" className="sr-only">
               Search by vehicle name, brand or model
@@ -272,60 +285,19 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Action buttons */}
-          <motion.div
-            variants={item}
-            className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-5 sm:flex sm:gap-4"
+          </div>
+
+          {/* Mobile only: truck picture used as the background of the middle of the hero.
+              It slides up behind the search card, so the content sits on top of the
+              image. Its top and bottom edges fade into the page. */}
+          <div
+            aria-hidden="true"
+            className="relative z-0 -mx-4 -mb-10 -mt-12 h-[250px] sm:-mx-8 sm:h-[280px] md:hidden"
           >
-            <button
-              type="button"
-              onClick={() => navigate("/vehicles")}
-              className={`group flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-2 text-[13px] font-semibold transition active:scale-[0.98] sm:h-12 sm:gap-2 sm:px-7 sm:text-base ${redBtn} ${focusRing}`}
-            >
-              <Truck size={16} aria-hidden />
-              Explore Vehicles
-            </button>
-
-            <button
-              type="button"
-              onClick={() => navigate("/sell-your-vehicle")}
-              className={`group flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-white/70 bg-white/10 px-2 text-[13px] font-semibold text-white backdrop-blur-sm transition hover:bg-white hover:text-[#15171c] sm:h-12 sm:gap-2 sm:px-7 sm:text-base ${focusRing}`}
-            >
-              <Tag
-                size={16}
-                aria-hidden
-                className="transition-transform duration-200 group-hover:scale-110"
-              />
-              Sell Your Vehicle
-            </button>
-          </motion.div>
-
-          {/* Trust highlights */}
-          <motion.ul
-            variants={item}
-            className="mt-4 grid grid-cols-3 gap-1.5 rounded-xl border border-white/15 bg-white/10 px-2 py-2.5 backdrop-blur-md sm:mt-7 sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-3 sm:rounded-2xl sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none"
-          >
-            {TRUST.map(({ Icon, title, sub }) => (
-              <li
-                key={title}
-                className="group flex flex-col items-center gap-1.5 text-center sm:flex-row sm:gap-3 sm:text-left"
-              >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#d71920] to-[#b01017] shadow-md shadow-[#d71920]/30 transition-transform duration-200 group-hover:scale-105 sm:h-10 sm:w-10">
-                  <Icon size={16} className="text-white" aria-hidden />
-                </span>
-
-                <span className="leading-tight">
-                  <span className="block text-[11px] font-semibold text-white sm:text-sm">
-                    {title}
-                  </span>
-
-                  <span className="mt-0.5 block text-[10px] text-white/70 sm:text-xs">
-                    {sub}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </motion.ul>
+            <div
+              className="absolute inset-0 bg-no-repeat bg-[length:auto_340px] bg-[position:71%_50%] [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_20%,black_84%,transparent)] [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_84%,transparent)] sm:bg-cover sm:bg-[position:71%_60%]"
+              style={{ backgroundImage: `url(${heroBg})` }}
+            />
           </div>
         </motion.div>
       </div>
