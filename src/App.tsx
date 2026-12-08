@@ -79,6 +79,21 @@ const AdminSellRequests = lazy(
 const VEHICLES_API_URL = `${API_BASE_URL}/vehicles`;
 
 /* ================================================================ */
+/* THEME                                                             */
+/* Palette (from logo): red #d71920, red dark #b01017,               */
+/* black #15171c, white #ffffff, grey #f4f5f7                        */
+/* ================================================================ */
+
+const fontCss = `
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+.home-sans { font-family: 'Inter', system-ui, sans-serif; }
+.home-head { font-family: 'Archivo', 'Inter', system-ui, sans-serif; }
+`;
+
+const viewAllLinkClass =
+  "group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-black/15 bg-white px-6 text-sm font-semibold text-[#15171c] shadow-sm transition-colors duration-200 hover:border-[#d71920] hover:bg-[#d71920] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920]";
+
+/* ================================================================ */
 /* PUBLIC PAGE LOADING                                               */
 /* ================================================================ */
 
@@ -86,16 +101,12 @@ function PublicPageLoading() {
   return (
     <main
       aria-busy="true"
-      className="
-        min-h-[50vh]
-        bg-[#fbfaf7]
-        px-4
-        pt-32
-        text-center
-        text-sm
-        text-[#6e7580]
-      "
+      className="flex min-h-[50vh] flex-col items-center bg-[#f4f5f7] px-4 pt-32 text-center text-sm font-medium text-[#15171c]/60"
     >
+      <span
+        aria-hidden="true"
+        className="mb-4 h-8 w-8 animate-spin rounded-full border-[3px] border-[#d71920]/20 border-t-[#d71920]"
+      />
       Loading vehicles...
     </main>
   );
@@ -109,60 +120,47 @@ function BestSellerSkeleton() {
   return (
     <div
       aria-hidden="true"
-      className="
-        overflow-hidden
-        rounded-[18px]
-        border
-        border-[#e9e6df]
-        bg-[#fffefa]
-        shadow-[0_3px_14px_rgba(11,26,51,0.04)]
-      "
+      className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_2px_12px_rgba(21,23,28,0.05)]"
     >
       {/* Image */}
 
-      <div
-        className="
-          aspect-[16/9]
-          animate-pulse
-          bg-[#f0eee8]
-        "
-      />
+      <div className="aspect-[16/9] animate-pulse bg-[#eceef1]" />
 
       {/* Content */}
 
       <div className="space-y-3 p-4 sm:p-[18px]">
         {/* Category */}
 
-        <div className="h-2.5 w-24 animate-pulse rounded bg-[#eeeae2]" />
+        <div className="h-2.5 w-24 animate-pulse rounded bg-[#e4e6ea]" />
 
         {/* Title */}
 
-        <div className="h-5 w-4/5 animate-pulse rounded bg-[#eeeae2]" />
+        <div className="h-5 w-4/5 animate-pulse rounded bg-[#e4e6ea]" />
 
         {/* Subtitle */}
 
-        <div className="h-3.5 w-3/5 animate-pulse rounded bg-[#f1ede6]" />
+        <div className="h-3.5 w-3/5 animate-pulse rounded bg-[#eceef1]" />
 
         {/* Specs */}
 
         <div className="grid grid-cols-2 gap-2">
-          <div className="h-7 animate-pulse rounded bg-[#f6f3ed]" />
-          <div className="h-7 animate-pulse rounded bg-[#f6f3ed]" />
-          <div className="h-7 animate-pulse rounded bg-[#f6f3ed]" />
-          <div className="h-7 animate-pulse rounded bg-[#f6f3ed]" />
+          <div className="h-7 animate-pulse rounded bg-[#f1f2f4]" />
+          <div className="h-7 animate-pulse rounded bg-[#f1f2f4]" />
+          <div className="h-7 animate-pulse rounded bg-[#f1f2f4]" />
+          <div className="h-7 animate-pulse rounded bg-[#f1f2f4]" />
         </div>
 
         {/* Price */}
 
-        <div className="border-t border-[#eee9df] pt-3">
-          <div className="h-3 w-20 animate-pulse rounded bg-[#f1ede6]" />
+        <div className="border-t border-black/10 pt-3">
+          <div className="h-3 w-20 animate-pulse rounded bg-[#eceef1]" />
 
-          <div className="mt-2 h-6 w-28 animate-pulse rounded bg-[#eeeae2]" />
+          <div className="mt-2 h-6 w-28 animate-pulse rounded bg-[#e4e6ea]" />
         </div>
 
         {/* Button */}
 
-        <div className="h-9 animate-pulse rounded-lg bg-[#eeeae2]" />
+        <div className="h-10 animate-pulse rounded-lg bg-[#e4e6ea]" />
       </div>
     </div>
   );
@@ -291,56 +289,30 @@ function Home() {
         <section
           aria-labelledby="best-selling-vehicles-heading"
           aria-busy={loadingBestSellers}
-          className="relative overflow-hidden bg-[#faf9f6] py-14 sm:py-[4.5rem] lg:py-20"
+          className="home-sans relative overflow-hidden bg-white py-12 sm:py-16 lg:py-20"
         >
+          <style>{fontCss}</style>
+
           {/* ==================================================== */}
           {/* CONTAINER                                             */}
           {/* ==================================================== */}
 
-          <div
-            className="relative mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10"
-          >
+          <div className="relative mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-10">
             {/* ================================================== */}
             {/* SECTION HEADER                                      */}
             {/* ================================================== */}
 
-            <div
-              className="
-                mb-7
-                flex
-                flex-col
-                justify-between
-                gap-4
-                sm:mb-9
-                sm:flex-row
-                sm:items-center
-              "
-            >
+            <div className="mb-7 flex flex-col justify-between gap-4 sm:mb-10 sm:flex-row sm:items-end">
               {/* Heading */}
 
               <div className="max-w-2xl">
                 {/* Eyebrow */}
 
-                <div className="mb-3 flex items-center gap-3">
-                  <span
-                    className="
-                      h-px
-                      w-8
-                      bg-[#c9a24b]
-                    "
-                  />
+                <div className="mb-2.5 flex items-center gap-2.5">
+                  <span className="h-1 w-8 -skew-x-[28deg] bg-[#d71920]" />
 
-                  <span
-                    className="
-                      text-[10px]
-                      font-bold
-                      uppercase
-                      tracking-[0.24em]
-                      text-[#a77f39]
-                      sm:text-[11px]
-                    "
-                  >
-                    Our Best Sellers
+                  <span className="text-xs font-semibold tracking-wide text-[#15171c]/65 sm:text-sm">
+                    Our best sellers
                   </span>
                 </div>
 
@@ -348,37 +320,16 @@ function Home() {
 
                 <h2
                   id="best-selling-vehicles-heading"
-                  className="
-                    font-serif
-                    text-[2rem]
-                    font-bold
-                    leading-[1.1]
-                    tracking-[-0.03em]
-                    text-[#0b1a33]
-                    sm:text-[2.5rem]
-                    lg:text-[2.75rem]
-                  "
+                  className="home-head text-[1.75rem] font-extrabold leading-[1.1] tracking-tight text-[#15171c] sm:text-[2.25rem] lg:text-[2.6rem]"
                 >
                   Best Selling{" "}
-                  <span className="text-[#b18a3d]">
-                    Vehicles
-                  </span>
+                  <span className="text-[#d71920]">Vehicles</span>
                 </h2>
 
                 {/* Description */}
 
-                <p
-                  className="
-                    mt-2
-                    max-w-xl
-                    text-sm
-                    leading-[1.65]
-                    text-[#667080]
-                    sm:text-[15px]
-                  "
-                >
-                  Top commercial vehicles selected
-                  for businesses.
+                <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#15171c]/65 sm:text-[15px]">
+                  Top commercial vehicles selected for businesses.
                 </p>
               </div>
 
@@ -389,44 +340,13 @@ function Home() {
               {!loadingBestSellers && (
                 <Link
                   to="/vehicles"
-                  className="
-                    group
-                    inline-flex
-                    h-10
-                    shrink-0
-                    items-center
-                    justify-center
-                    gap-2
-                    self-start
-                    rounded-full
-                    border
-                    border-[#d8c9aa]
-                    bg-[#fffefa]
-                    px-5
-                    text-[13px]
-                    font-semibold
-                    text-[#0b1a33]
-                    transition-colors
-                    duration-200
-                    hover:border-[#b18a3d]
-                    hover:bg-white
-                    focus-visible:outline
-                    focus-visible:outline-2
-                    focus-visible:outline-offset-2
-                    focus-visible:outline-[#c9a24b]
-                    sm:self-auto
-                  "
+                  className={`${viewAllLinkClass} hidden sm:inline-flex`}
                 >
                   View All Vehicles
 
                   <span
                     aria-hidden="true"
-                    className="
-                      text-[#a77f39]
-                      transition-transform
-                      duration-300
-                      group-hover:translate-x-1
-                    "
+                    className="text-[#d71920] transition-all duration-300 group-hover:translate-x-1 group-hover:text-white"
                   >
                     →
                   </span>
@@ -438,9 +358,7 @@ function Home() {
             {/* BEST SELLER GRID                                    */}
             {/* ================================================== */}
 
-            <div
-              className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4"
-            >
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
               {/* ================================================= */}
               {/* LOADING                                            */}
               {/* ================================================= */}
@@ -477,38 +395,16 @@ function Home() {
             {/* ================================================== */}
 
             {!loadingBestSellers && (
-              <div className="mt-7 flex justify-center sm:hidden">
+              <div className="mt-8 flex justify-center sm:hidden">
                 <Link
                   to="/vehicles"
-                  className="
-                    group
-                    inline-flex
-                    h-10
-                    items-center
-                    justify-center
-                    gap-2
-                    rounded-full
-                    border
-                    border-[#d8c9aa]
-                    bg-[#fffefa]
-                    px-5
-                    text-[13px]
-                    font-semibold
-                    text-[#0b1a33]
-                    transition-colors
-                    hover:border-[#b18a3d]
-                    hover:bg-white
-                  "
+                  className={`${viewAllLinkClass} w-full max-w-sm`}
                 >
                   View All Vehicles
 
                   <span
                     aria-hidden="true"
-                    className="
-                      text-[#a77f39]
-                      transition-transform
-                      group-hover:translate-x-1
-                    "
+                    className="text-[#d71920] transition-all duration-300 group-hover:translate-x-1 group-hover:text-white"
                   >
                     →
                   </span>

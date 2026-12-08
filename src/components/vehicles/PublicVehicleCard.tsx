@@ -7,7 +7,6 @@ import {
   Gauge,
   MapPin,
   Settings2,
-  Star,
   X,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -62,10 +61,18 @@ const formatKilometers = (kilometers: number) =>
   `${kilometers.toLocaleString("en-IN")} km`;
 
 const statusDots: Record<VehicleStatus, string> = {
-  Available: "bg-emerald-400",
-  Reserved: "bg-sky-400",
-  Sold: "bg-slate-300",
+  Available: "bg-emerald-500",
+  Reserved: "bg-amber-500",
+  Sold: "bg-neutral-400",
 };
+
+/* Gallery (dark overlay) controls */
+const galleryButton =
+  "flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition hover:border-[#d71920] hover:bg-[#d71920] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white";
+
+/* Card image arrows: 36px visible, 44px touch area */
+const cardArrowButton =
+  "absolute top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#17171a] shadow-sm transition after:absolute after:-inset-1 hover:bg-[#17171a] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#d71920]";
 
 interface PublicVehicleCardProps {
   vehicle: Vehicle;
@@ -149,21 +156,21 @@ const PublicVehicleCard = ({
 
   return (
     <article
-      className={`group relative flex h-full min-w-0 flex-col overflow-hidden transition ${
+      className={`group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#e7e7ea] bg-white transition duration-200 hover:border-[#cfcfd4] ${
         compact
-          ? "duration-200 rounded-[18px] border border-[#e9e6df] bg-[#fffefa] shadow-[0_3px_14px_rgba(11,26,51,0.045)] hover:-translate-y-0.5 hover:border-[#d8c9aa] hover:shadow-[0_8px_20px_rgba(11,26,51,0.075)]"
-          : "duration-300 rounded-2xl border border-[#eee8da] bg-[#fdfcf9] shadow-[0_8px_26px_-14px_rgba(11,26,51,0.22)] hover:-translate-y-1 hover:border-[#d9c48c] hover:shadow-[0_26px_50px_-24px_rgba(11,26,51,0.38)]"
+          ? "shadow-[0_1px_3px_rgba(23,23,26,0.06)] hover:shadow-[0_6px_16px_-8px_rgba(23,23,26,0.18)]"
+          : "shadow-[0_2px_8px_rgba(23,23,26,0.05)] hover:shadow-[0_14px_30px_-16px_rgba(23,23,26,0.22)]"
       }`}
     >
       {/* ---------- Media ---------- */}
       <div
-        className="relative aspect-[16/9] overflow-hidden bg-[#f1f0ec]"
+        className="relative aspect-[3/2] overflow-hidden border-b border-[#ededf0] bg-white"
       >
         <button
           type="button"
           onClick={() => setActiveImageIndex(cardImageIndex)}
           aria-label={`View vehicle image gallery for ${vehicle.title}`}
-          className="absolute inset-0 flex h-full w-full items-center justify-center p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#c9a24b] sm:p-3"
+          className="absolute inset-0 flex h-full w-full items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#d71920]"
         >
           <img
             src={imageUrl}
@@ -191,7 +198,7 @@ const PublicVehicleCard = ({
                 event.stopPropagation();
                 setCardImageIndex((index) => (index - 1 + imageUrls.length) % imageUrls.length);
               }}
-              className="absolute left-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-[#fffefa]/90 text-[#25354b] shadow-sm transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a24b] sm:left-3"
+              className={`${cardArrowButton} left-2 sm:left-3`}
             >
               <ChevronLeft size={18} aria-hidden="true" />
             </button>
@@ -202,38 +209,21 @@ const PublicVehicleCard = ({
                 event.stopPropagation();
                 setCardImageIndex((index) => (index + 1) % imageUrls.length);
               }}
-              className="absolute right-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-[#fffefa]/90 text-[#25354b] shadow-sm transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a24b] sm:right-3"
+              className={`${cardArrowButton} right-2 sm:right-3`}
             >
               <ChevronRight size={18} aria-hidden="true" />
             </button>
-            <span className="pointer-events-none absolute bottom-2 right-2 z-10 rounded-full bg-[#0b1a33]/75 px-2.5 py-1 text-[10px] font-medium tabular-nums text-white backdrop-blur-sm sm:bottom-3 sm:right-3">
+            <span className="pointer-events-none absolute bottom-2 right-2 z-10 rounded-full bg-[#17171a]/80 px-2.5 py-1 text-[10px] font-semibold tabular-nums text-white backdrop-blur-sm sm:bottom-3 sm:right-3">
               {cardImageIndex + 1} / {imageUrls.length}
             </span>
           </>
         )}
 
-        {showBestSellerBadge && (
-          <span
-            className={`absolute inline-flex items-center gap-1.5 uppercase ${
-              compact
-                ? "left-2.5 top-2.5 rounded-full border border-white/80 bg-[#fffefa]/95 px-2 py-1 text-[9px] font-semibold tracking-[0.12em] text-[#79633d] shadow-sm backdrop-blur-sm"
-                : "left-3 top-3 rounded-md bg-gradient-to-r from-[#e8c46f] to-[#c9a24b] px-2.5 py-1.5 text-[11px] font-extrabold tracking-[0.08em] text-[#0b1a33] shadow-md"
-            }`}
-          >
-            <Star
-              size={compact ? 10 : 12}
-              className={compact ? "text-[#a77f39]" : "fill-[#0b1a33]"}
-              aria-hidden="true"
-            />
-            Best Seller
-          </span>
-        )}
-
         <span
-          className={`absolute inline-flex items-center gap-1.5 rounded-full font-medium ${
+          className={`pointer-events-none absolute inline-flex items-center gap-1.5 rounded-md border border-black/[0.06] bg-white/95 font-medium text-[#17171a] backdrop-blur-sm ${
             compact
-              ? "right-2.5 top-2.5 border border-white/80 bg-[#fffefa]/95 px-2 py-1 text-[10px] text-[#46505d] shadow-sm backdrop-blur-sm"
-              : "right-3 top-3 bg-black/35 px-2.5 py-1 text-xs text-white backdrop-blur-sm"
+              ? "right-2 top-2 px-2 py-1 text-[10px]"
+              : "right-2.5 top-2.5 px-2.5 py-1 text-[11px] sm:right-3 sm:top-3 sm:text-xs"
           }`}
         >
           <span
@@ -250,7 +240,7 @@ const PublicVehicleCard = ({
             aria-modal="true"
             aria-label={`${vehicle.title} image gallery`}
             onClick={() => setActiveImageIndex(null)}
-            className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#080d16]/95 p-3 backdrop-blur-sm sm:p-6"
+            className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0c0c0e]/95 px-3 pb-3 pt-16 backdrop-blur-sm sm:px-6 sm:pb-6 sm:pt-20"
           >
             <button
               type="button"
@@ -259,11 +249,11 @@ const PublicVehicleCard = ({
                 setActiveImageIndex(null);
               }}
               aria-label="Close image preview"
-              className="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:right-6 sm:top-5"
+              className={`${galleryButton} absolute right-3 top-3 z-20 sm:right-6 sm:top-5`}
             >
-              <X size={26} />
+              <X size={24} />
             </button>
-            <span className="absolute right-16 top-5 z-20 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-sm font-medium tabular-nums text-white sm:right-20">
+            <span className="absolute left-3 top-5 z-20 rounded-full bg-[#d71920] px-3 py-1 text-sm font-semibold tabular-nums text-white sm:left-6 sm:top-7">
               {activeImageIndex + 1} / {imageUrls.length}
             </span>
             <div
@@ -282,29 +272,29 @@ const PublicVehicleCard = ({
                   type="button"
                   aria-label="Previous vehicle image"
                   onClick={showPreviousImage}
-                  className="absolute left-0 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:-left-4 sm:h-12 sm:w-12"
+                  className={`${galleryButton} absolute left-0 z-10 sm:-left-4 sm:h-12 sm:w-12`}
                 >
                   <ChevronLeft size={26} aria-hidden="true" />
                 </button>
               )}
-            <img
-              src={imageUrls[activeImageIndex]}
-              alt={vehicle.title}
-              onError={(event) => {
-                if (!event.currentTarget.dataset.fallbackApplied) {
-                  event.currentTarget.dataset.fallbackApplied = "true";
-                  event.currentTarget.src = placeholder;
-                }
-              }}
-              className="max-h-full max-w-[calc(100%-5.5rem)] select-none object-contain sm:max-w-[calc(100%-8rem)]"
-              draggable={false}
-            />
+              <img
+                src={imageUrls[activeImageIndex]}
+                alt={vehicle.title}
+                onError={(event) => {
+                  if (!event.currentTarget.dataset.fallbackApplied) {
+                    event.currentTarget.dataset.fallbackApplied = "true";
+                    event.currentTarget.src = placeholder;
+                  }
+                }}
+                className="max-h-full max-w-[calc(100%-5.5rem)] select-none object-contain sm:max-w-[calc(100%-8rem)]"
+                draggable={false}
+              />
               {hasMultipleImages && (
                 <button
                   type="button"
                   aria-label="Next vehicle image"
                   onClick={showNextImage}
-                  className="absolute right-0 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:-right-4 sm:h-12 sm:w-12"
+                  className={`${galleryButton} absolute right-0 z-10 sm:-right-4 sm:h-12 sm:w-12`}
                 >
                   <ChevronRight size={26} aria-hidden="true" />
                 </button>
@@ -312,7 +302,7 @@ const PublicVehicleCard = ({
             </div>
             {hasMultipleImages && (
               <div
-                className="mt-3 flex max-w-full gap-2 overflow-x-auto px-1 pb-1 sm:mt-4 sm:gap-3"
+                className="mt-3 flex max-w-full gap-2 overflow-x-auto p-1 sm:mt-4 sm:gap-3"
                 onClick={(event) => event.stopPropagation()}
                 aria-label="Vehicle image thumbnails"
               >
@@ -323,9 +313,9 @@ const PublicVehicleCard = ({
                     aria-label={`Show image ${index + 1}`}
                     aria-current={activeImageIndex === index ? "true" : undefined}
                     onClick={() => setActiveImageIndex(index)}
-                    className={`h-14 w-20 shrink-0 overflow-hidden rounded-lg border bg-[#171b22] transition sm:h-16 sm:w-24 ${
+                    className={`h-14 w-20 shrink-0 overflow-hidden rounded-lg border bg-[#1b1b1f] transition sm:h-16 sm:w-24 ${
                       activeImageIndex === index
-                        ? "border-[#d6b66b] ring-2 ring-[#d6b66b]/50"
+                        ? "border-[#d71920] ring-2 ring-[#d71920]/60"
                         : "border-white/20 opacity-70 hover:opacity-100"
                     }`}
                   >
@@ -349,121 +339,112 @@ const PublicVehicleCard = ({
         )}
 
       {/* ---------- Body ---------- */}
-      <div className={`flex flex-1 flex-col ${compact ? "p-4 sm:p-[18px]" : "p-5"}`}>
-        <div className="flex items-center gap-3">
+      <div className={`flex flex-1 flex-col ${compact ? "p-3 sm:p-4" : "p-4 sm:p-5"}`}>
+        {/* Category, with a quiet text tag for best sellers */}
+        <div className="flex min-h-[1.375rem] min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1">
           <p
-            className={`truncate uppercase ${
+            className={`min-w-0 truncate font-semibold uppercase text-[#6b6f78] ${
               compact
-                ? "text-[9px] font-semibold tracking-[0.17em] text-[#8a7654]"
-                : "text-[11px] font-bold tracking-[0.2em] text-[#8a6f3a]"
+                ? "text-[10px] tracking-[0.12em]"
+                : "text-[11px] tracking-[0.14em]"
             }`}
           >
             {getVehicleCategoryLabel(vehicle)}
           </p>
-          <span
-            className={`h-px shrink-0 bg-[#c9a24b] ${
-              compact ? "w-5" : "w-6"
-            }`}
-            aria-hidden="true"
-          />
+          {showBestSellerBadge && (
+            <span
+              className={`shrink-0 whitespace-nowrap rounded bg-[#d71920]/[0.07] font-semibold uppercase tracking-[0.08em] text-[#b5141a] ${
+                compact
+                  ? "px-1.5 py-0.5 text-[9px]"
+                  : "px-2 py-1 text-[10px]"
+              }`}
+            >
+              Best Seller
+            </span>
+          )}
         </div>
 
         <h3
-          className={`line-clamp-1 font-serif ${
+          className={`line-clamp-1 font-bold tracking-tight text-[#17171a] ${
             compact
-              ? "mt-1.5 text-[1.05rem] font-semibold leading-snug text-[#14243b]"
-              : "mt-2 text-[1.35rem] font-bold text-[#0b1a33]"
+              ? "mt-1.5 text-base leading-snug"
+              : "mt-2 text-lg leading-snug sm:text-xl"
           }`}
         >
           {vehicle.title}
         </h3>
         <p
-          className={`mt-1 line-clamp-1 ${
-            compact
-              ? "min-h-[1.1rem] text-xs text-[#737d89]"
-              : "min-h-[1.25rem] text-sm text-[#7a8493]"
+          className={`mt-1 line-clamp-1 text-[#6b6f78] ${
+            compact ? "min-h-[1rem] text-xs" : "min-h-[1.25rem] text-sm"
           }`}
         >
           {tagline}
         </p>
 
-        {/* Specs: two columns with a vertical divider */}
-        <div
-          className={`grid grid-cols-2 border-y ${
-            compact
-              ? "mt-3 border-[#eeece6] py-2.5"
-              : "mt-4 border-[#ece6d6] py-3.5"
+        {/* Specs: 2 x 2, one per row on very narrow cards */}
+        <ul
+          className={`flex flex-wrap border-t border-[#ededf0] ${
+            compact ? "mt-3 gap-x-2 gap-y-2 pt-3" : "mt-4 gap-x-2 gap-y-3 pt-4"
           }`}
         >
-          <ul className={`min-w-0 ${compact ? "space-y-2" : "space-y-3"} pr-3`}>
-            <Spec
-              icon={Gauge}
-              value={formatKilometers(vehicle.kilometers)}
-              compact={compact}
-            />
-            <Spec
-              icon={Settings2}
-              value={vehicle.transmission}
-              compact={compact}
-            />
-          </ul>
-          <ul
-            className={`min-w-0 border-l ${
-              compact
-                ? "space-y-2 border-[#eeece6] pl-3"
-                : "space-y-3 border-[#ece6d6] pl-4"
+          <Spec
+            icon={Gauge}
+            value={formatKilometers(vehicle.kilometers)}
+            compact={compact}
+          />
+          <Spec icon={Fuel} value={vehicle.fuelType} compact={compact} />
+          <Spec
+            icon={Settings2}
+            value={vehicle.transmission}
+            compact={compact}
+          />
+          <Spec icon={MapPin} value={vehicle.location} compact={compact} />
+        </ul>
+
+        {/* Price + CTA pinned to the bottom so every card aligns.
+            The button wraps to full width when the card is narrow. */}
+        <div className={`mt-auto ${compact ? "pt-3" : "pt-4"}`}>
+          <div
+            className={`flex flex-wrap items-end justify-between border-t border-[#ededf0] ${
+              compact ? "gap-x-2 gap-y-2.5 pt-3" : "gap-3 pt-4"
             }`}
           >
-            <Spec icon={Fuel} value={vehicle.fuelType} compact={compact} />
-            <Spec icon={MapPin} value={vehicle.location} compact={compact} />
-          </ul>
-        </div>
+            <div className="shrink-0">
+              <p
+                className={`whitespace-nowrap font-semibold uppercase text-[#80848d] ${
+                  compact
+                    ? "text-[9px] tracking-[0.12em]"
+                    : "text-[10px] tracking-[0.14em]"
+                }`}
+              >
+                Asking price
+              </p>
+              <p
+                title={formatFullPrice(vehicle.price)}
+                className={`mt-1 whitespace-nowrap font-bold leading-none tracking-tight text-[#17171a] ${
+                  compact ? "text-lg sm:text-xl" : "text-2xl"
+                }`}
+              >
+                {formatPrice(vehicle.price)}
+              </p>
+            </div>
 
-        {/* Price + CTA pinned to the bottom so every card aligns */}
-        <div
-          className={`mt-auto flex items-end justify-between gap-2 ${
-            compact ? "pt-3" : "flex-wrap gap-x-3 gap-y-3 pt-4"
-          }`}
-        >
-          <div className="shrink-0">
-            <p
-              className={`whitespace-nowrap uppercase ${
+            <Link
+              to={`/vehicles/${vehicle._id}`}
+              className={`inline-flex h-11 shrink-0 grow items-center justify-center gap-1.5 whitespace-nowrap rounded-lg font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920] active:scale-[0.98] ${
                 compact
-                  ? "text-[9px] font-semibold tracking-[0.15em] text-[#8b8375]"
-                  : "text-[10px] font-bold tracking-[0.18em] text-[#8f8672]"
+                  ? "basis-[7rem] border border-[#dcdce0] bg-white px-3 text-xs text-[#17171a] hover:border-[#17171a]"
+                  : "basis-[9rem] bg-[#17171a] px-4 text-sm text-white hover:bg-[#d71920]"
               }`}
             >
-              Asking price
-            </p>
-            <p
-              title={formatFullPrice(vehicle.price)}
-              className={`mt-1 whitespace-nowrap font-serif leading-none tracking-tight ${
-                compact
-                  ? "text-lg font-semibold text-[#a77f39] sm:text-xl"
-                  : "text-2xl font-bold text-[#b8903f]"
-              }`}
-            >
-              {formatPrice(vehicle.price)}
-            </p>
+              View Details
+              <ArrowRight
+                size={compact ? 13 : 16}
+                className="transition group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
           </div>
-
-          <Link
-            to={`/vehicles/${vehicle._id}`}
-            className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a24b] active:scale-[0.98] ${
-              compact
-                ? "h-11 gap-1.5 border border-[#e8e3d9] bg-white px-2.5 text-[11px] font-semibold text-[#23334b] hover:border-[#c9b98f] hover:bg-[#fcfaf5]"
-                : "h-11 grow basis-[9rem] rounded-lg bg-[#0b1a33] px-4 text-sm font-bold text-[#fffdf7] shadow-[0_10px_20px_-10px_rgba(11,26,51,0.8)] hover:bg-[#13294d]"
-            }`}
-          >
-            View Details
-            <ArrowRight
-              size={compact ? 13 : 15}
-              className={`transition group-hover:translate-x-0.5 ${
-                compact ? "text-[#a77f39]" : "text-[#e3be6a]"
-              }`}
-              aria-hidden="true"
-            />
-          </Link>
         </div>
       </div>
     </article>
@@ -480,18 +461,16 @@ const Spec = ({
   compact?: boolean;
 }) => (
   <li
-    className={`flex min-w-0 items-center ${
+    className={`flex min-w-[6rem] flex-[1_1_calc(50%-0.25rem)] items-center text-[#45474e] ${
       compact
-        ? "gap-2 text-[11px] text-[#505b69]"
-        : "gap-3 text-sm text-[#3f4a5c]"
+        ? "gap-1.5 text-[11px]"
+        : "gap-2 text-[13px]"
     }`}
   >
     <Icon
-      size={compact ? 14 : 17}
-      strokeWidth={1.7}
-      className={`shrink-0 ${
-        compact ? "text-[#9a8259]" : "text-[#a27e3d]"
-      }`}
+      size={compact ? 13 : 15}
+      strokeWidth={1.8}
+      className="shrink-0 text-[#9a9da5]"
       aria-hidden="true"
     />
     <span className="truncate">{value}</span>
