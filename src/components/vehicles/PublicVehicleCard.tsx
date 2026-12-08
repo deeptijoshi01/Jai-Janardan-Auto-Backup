@@ -12,13 +12,13 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
-import carImage from "../../assets/VehicleTypes/Toyota Innova Crysta Studio Showcase.png";
-import miniTruckImage from "../../assets/VehicleTypes/Mini Trucks.png";
-import pickupImage from "../../assets/VehicleTypes/Pickup Trucks.png";
-import tipperImage from "../../assets/VehicleTypes/Tippers.png";
-import trailerImage from "../../assets/VehicleTypes/Trailers.png";
-import mixerImage from "../../assets/VehicleTypes/Transit Mixers.png";
-import truckImage from "../../assets/VehicleTypes/Truck.png";
+import carImage from "../../assets/VehicleTypes/Toyota Innova Crysta Studio Showcase.webp";
+import miniTruckImage from "../../assets/VehicleTypes/Mini Trucks.webp";
+import pickupImage from "../../assets/VehicleTypes/Pickup Trucks.webp";
+import tipperImage from "../../assets/VehicleTypes/Tippers.webp";
+import trailerImage from "../../assets/VehicleTypes/Trailers.webp";
+import mixerImage from "../../assets/VehicleTypes/Transit Mixers.webp";
+import truckImage from "../../assets/VehicleTypes/Truck.webp";
 import {
   getVehicleCategoryLabel,
   type Vehicle,

@@ -12,8 +12,9 @@ import {
 import { useState } from "react";
 import type { FormEvent } from "react";
 
-import heroImage from "../assets/heo-bg.png";
 import { API_BASE_URL } from "../config/api";
+
+const heroImage = "/images/hero-desktop-1a43e2d810.webp";
 
 /* -------------------------------------------------------------------------- */
 /*  CONFIG                                                                    */

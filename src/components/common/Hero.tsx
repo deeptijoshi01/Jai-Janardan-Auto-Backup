@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { memo, useEffect, useState } from "react";
 import {
   Search,
   ArrowRight,
@@ -10,7 +9,6 @@ import {
   Headset,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import heroBg from "../../assets/heo-bg.png";
 import { fetchCategories } from "../../services/categoryBrandApi";
 import type { Category } from "../../types/categoryBrand";
 
@@ -35,10 +33,12 @@ const TRUST = [
 ];
 
 const fontCss = `
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
 .hero-head { font-family: 'Archivo', 'Inter', system-ui, sans-serif; }
 .hero-sans { font-family: 'Inter', system-ui, sans-serif; }
 `;
+
+const desktopHeroImage = "/images/hero-desktop-1a43e2d810.webp";
+const mobileHeroImage = "/images/hero-mobile-a814227d05.webp";
 
 const focusRingDark =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920]";
@@ -46,9 +46,8 @@ const focusRingDark =
 const redBtn =
   "bg-[#d71920] text-white shadow-lg shadow-[#d71920]/30 hover:bg-[#b01017]";
 
-export default function Hero() {
+function Hero() {
   const navigate = useNavigate();
-  const reduce = useReducedMotion();
 
   const [keyword, setKeyword] = useState("");
   const [category, setCategory] = useState("");
@@ -82,29 +81,6 @@ export default function Hero() {
     navigate(`/vehicles?${params.toString()}`);
   };
 
-  // Explicit Variants typing fixes the Framer Motion TypeScript error.
-  const container: Variants = {
-    hidden: {},
-    show: {
-      transition: {
-        staggerChildren: reduce ? 0 : 0.12,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const item: Variants = {
-    hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 18 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: reduce ? 0 : 0.7,
-        ease: "easeOut",
-      },
-    },
-  };
-
   return (
     <section className="hero-sans relative isolate flex items-stretch overflow-hidden bg-[#15171c] md:min-h-[100svh] md:items-center">
       <style>{fontCss}</style>
@@ -112,7 +88,7 @@ export default function Hero() {
       {/* Desktop background: full-screen image with a left-to-right shade */}
       <div
         className="absolute inset-0 -z-20 hidden md:block md:bg-cover md:bg-center"
-        style={{ backgroundImage: `url(${heroBg})` }}
+        style={{ backgroundImage: `url(${desktopHeroImage})` }}
       />
       <div className="absolute inset-0 -z-10 hidden md:block md:bg-[linear-gradient(to_right,rgba(21,23,28,0.9)_0%,rgba(21,23,28,0.55)_45%,rgba(21,23,28,0)_100%)]" />
 
@@ -140,17 +116,13 @@ export default function Hero() {
 
       {/* Main content */}
       <div className="mx-auto flex w-full max-w-7xl px-4 pb-20 pt-[84px] sm:px-8 sm:pt-28 md:pb-12 md:pt-32 lg:px-12">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="show"
+        <div
           className="flex max-w-3xl flex-1 flex-col md:block md:flex-none"
         >
           {/* Top group: eyebrow, heading, text, trust highlights, search */}
           <div className="relative z-10">
           {/* Eyebrow */}
-          <motion.div
-            variants={item}
+          <div
             className="mb-3 flex items-center gap-2.5 text-white/90 sm:mb-5 sm:gap-3"
           >
             <span className="h-1 w-6 shrink-0 -skew-x-[28deg] bg-[#d71920] sm:w-8" />
@@ -158,13 +130,12 @@ export default function Hero() {
             <span className="text-[12px] font-semibold tracking-wide sm:text-sm">
               Your Trusted Commercial Vehicle Partner
             </span>
-          </motion.div>
+          </div>
 
           {/* Main heading
               Solid colour (no gradient text) so the red line stays bright and
               never breaks into two lines on small phones. */}
-          <motion.h1
-            variants={item}
+          <h1
             className="hero-head text-[clamp(1.6rem,7.6vw,2.4rem)] font-extrabold leading-[1.1] tracking-tight text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.45)] sm:text-5xl lg:text-[3.75rem]"
           >
             Find the Right
@@ -172,20 +143,18 @@ export default function Hero() {
               Commercial Vehicle
             </span>
             for Your Business
-          </motion.h1>
+          </h1>
 
           {/* Description */}
-          <motion.p
-            variants={item}
+          <p
             className="mt-3 max-w-lg text-[14px] leading-6 text-white/85 sm:mt-4 sm:text-base sm:leading-7"
           >
             Explore quality used trucks, tippers and commercial vehicles. Buy,
             sell or find the right vehicle for your next journey.
-          </motion.p>
+          </p>
 
           {/* Trust highlights */}
-          <motion.ul
-            variants={item}
+          <ul
             className="mt-5 grid grid-cols-3 gap-1.5 rounded-xl border border-white/15 bg-white/10 px-2 py-2.5 backdrop-blur-md sm:mt-7 sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-3 sm:rounded-2xl sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none"
           >
             {TRUST.map(({ Icon, title, sub }) => (
@@ -208,11 +177,10 @@ export default function Hero() {
                 </span>
               </li>
             ))}
-          </motion.ul>
+          </ul>
 
           {/* Search card */}
-          <motion.div
-            variants={item}
+          <div
             className="mt-3 max-w-[760px] rounded-2xl border border-white/10 bg-white/95 p-3 shadow-[0_24px_60px_-18px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:mt-4 sm:p-4"
           >
             <label htmlFor="hero-search" className="sr-only">
@@ -283,7 +251,7 @@ export default function Hero() {
                 />
               </button>
             </div>
-          </motion.div>
+          </div>
 
           </div>
 
@@ -296,11 +264,13 @@ export default function Hero() {
           >
             <div
               className="absolute inset-0 bg-no-repeat bg-[length:auto_340px] bg-[position:71%_50%] [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_20%,black_84%,transparent)] [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_84%,transparent)] sm:bg-cover sm:bg-[position:71%_60%]"
-              style={{ backgroundImage: `url(${heroBg})` }}
+              style={{ backgroundImage: `url(${mobileHeroImage})` }}
             />
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
 }
+
+export default memo(Hero);

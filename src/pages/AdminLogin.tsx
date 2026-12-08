@@ -14,9 +14,10 @@ import {
   Check,
 } from "lucide-react";
 
-import heroBg from "../assets/heo-bg.png";
-import logo from "../assets/logo.jpeg";
+import logo from "../assets/logo.webp";
 import { loginAdmin } from "../services/adminAuth";
+
+const heroBg = "/images/hero-desktop-1a43e2d810.webp";
 
 /* Tokens: ink #0f0e0c · gold #c9a050 · light gold #e0b866 */
 

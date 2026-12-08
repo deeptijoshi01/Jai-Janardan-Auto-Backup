@@ -16,8 +16,8 @@ import {
 } from "lucide-react";
 
 // Adjust these two paths if this file lives in a different folder.
-import logo from "../assets/logo.jpeg";
-import bg2 from "../assets/admindashboard/bg2.png";
+import logo from "../assets/logo.webp";
+import bg2 from "../assets/admindashboard/bg2.webp";
 import { clearAdminSession } from "../services/adminAuth";
 
 interface AdminSidebarProps {

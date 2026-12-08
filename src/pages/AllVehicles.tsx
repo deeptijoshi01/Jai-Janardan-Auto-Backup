@@ -11,7 +11,7 @@ import {
   Truck,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import bg2 from "../assets/admindashboard/bg2.png";
+import bg2 from "../assets/admindashboard/bg2.webp";
 import { adminFetch } from "../services/adminAuth";
 import { getVehicleCategoryLabel, type Vehicle } from "../types/vehicle";
 import { API_BASE_URL } from "../config/api";

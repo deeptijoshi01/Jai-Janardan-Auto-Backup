@@ -21,8 +21,8 @@ import {
   Wallet,
 } from "lucide-react";
 
-import financeBackground from "../assets/why_to_choose/finance.png";
-import topBackground from "../assets/fiance/top-bg.png";
+import financeBackground from "../assets/why_to_choose/finance.webp";
+import topBackground from "../assets/fiance/top-bg.webp";
 
 /* Finance partner logos (PNG: au, chola, hdb, shreram, tata_capital — rest are JPG) */
 import auLogo from "../assets/fiance/finance_logo/au.png";

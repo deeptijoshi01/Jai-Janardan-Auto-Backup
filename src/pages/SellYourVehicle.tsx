@@ -30,13 +30,13 @@ import type { Brand, Category } from "../types/categoryBrand";
 import { API_BASE_URL } from "../config/api";
 
 /* Vehicle images (src/assets/VehicleTypes) */
-import miniTrucksImg from "../assets/VehicleTypes/Mini Trucks.png";
-import pickupTrucksImg from "../assets/VehicleTypes/Pickup Trucks.png";
-import tippersImg from "../assets/VehicleTypes/Tippers.png";
-import innovaImg from "../assets/VehicleTypes/Toyota Innova Crysta Studio Showcase.png";
-import trailersImg from "../assets/VehicleTypes/Trailers.png";
-import transitMixersImg from "../assets/VehicleTypes/Transit Mixers.png";
-import truckImg from "../assets/VehicleTypes/Truck.png";
+import miniTrucksImg from "../assets/VehicleTypes/Mini Trucks.webp";
+import pickupTrucksImg from "../assets/VehicleTypes/Pickup Trucks.webp";
+import tippersImg from "../assets/VehicleTypes/Tippers.webp";
+import innovaImg from "../assets/VehicleTypes/Toyota Innova Crysta Studio Showcase.webp";
+import trailersImg from "../assets/VehicleTypes/Trailers.webp";
+import transitMixersImg from "../assets/VehicleTypes/Transit Mixers.webp";
+import truckImg from "../assets/VehicleTypes/Truck.webp";
 
 const MAX_IMAGES = 8;
 const MAX_IMAGE_SIZE = 10 * 1024 * 1024;

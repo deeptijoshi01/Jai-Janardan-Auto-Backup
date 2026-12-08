@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 
 import {
   BadgeCheck,
@@ -17,10 +17,10 @@ import {
 } from "lucide-react";
 
 // File location: src/components/home/WhyChooseAndHowItWorks.tsx
-// Images: src/assets/why_to_choose/sell.png, finance.png
+// Images: src/assets/why_to_choose/sell.webp, finance.webp
 
-import sellImage from "../../assets/why_to_choose/sell.png";
-import financeImage from "../../assets/why_to_choose/finance.png";
+import sellImage from "../../assets/why_to_choose/sell.webp";
+import financeImage from "../../assets/why_to_choose/finance.webp";
 
 type FeatureItem = {
   title: string;
@@ -149,9 +149,9 @@ function SectionHeading({
   );
 }
 
-export default function WhyChooseAndHowItWorks() {
+function WhyChooseAndHowItWorks() {
   return (
-    <section className="relative overflow-hidden bg-[#f7f7f8] py-12 sm:py-16 lg:py-20">
+    <section className="relative overflow-hidden bg-[#f7f7f8] py-12 sm:py-16 lg:py-20 [content-visibility:auto] [contain-intrinsic-size:auto_1900px] lg:[contain-intrinsic-size:auto_1500px]">
       <div className="relative mx-auto max-w-7xl space-y-14 px-4 sm:space-y-20 sm:px-6 lg:space-y-24 lg:px-10">
 
         {/* ================= WHY CHOOSE ================= */}
@@ -279,6 +279,8 @@ export default function WhyChooseAndHowItWorks() {
               src={sellImage}
               alt=""
               loading="lazy"
+              decoding="async"
+              fetchPriority="low"
               className={bannerImageClass}
             />
 
@@ -311,6 +313,8 @@ export default function WhyChooseAndHowItWorks() {
               src={financeImage}
               alt=""
               loading="lazy"
+              decoding="async"
+              fetchPriority="low"
               className={bannerImageClass}
             />
 
@@ -355,3 +359,5 @@ export default function WhyChooseAndHowItWorks() {
     </section>
   );
 }
+
+export default memo(WhyChooseAndHowItWorks);

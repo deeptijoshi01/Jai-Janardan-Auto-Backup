@@ -19,8 +19,8 @@ import {
   BarChart3,
 } from "lucide-react";
 
-import bg1 from "../assets/admindashboard/bg1.png";
-import bg2 from "../assets/admindashboard/bg2.png";
+import bg1 from "../assets/admindashboard/bg1.webp";
+import bg2 from "../assets/admindashboard/bg2.webp";
 import { adminFetch } from "../services/adminAuth";
 import { API_BASE_URL } from "../config/api";
 

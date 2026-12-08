@@ -13,7 +13,7 @@ import {
 import { useSearchParams } from "react-router-dom";
 
 import { fallbackVehicles } from "../data/vehicleFallback";
-import heroImage from "../assets/admindashboard/bg1.png";
+import heroImage from "../assets/admindashboard/bg1.webp";
 
 import PublicVehicleCard from "../components/vehicles/PublicVehicleCard";
 
@@ -118,8 +118,6 @@ interface Chip {
 /* ================================================================ */
 
 const fontCss = `
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
-
 .market-sans {
   font-family: 'Inter', system-ui, sans-serif;
 }

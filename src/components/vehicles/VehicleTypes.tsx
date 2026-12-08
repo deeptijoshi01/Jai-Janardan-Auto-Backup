@@ -1,18 +1,16 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { memo, useEffect, useRef } from "react";
 
-import miniTruckImg from "../../assets/VehicleTypes/Mini Trucks.png";
-import pickupTruckImg from "../../assets/VehicleTypes/Pickup Trucks.png";
-import tipperImg from "../../assets/VehicleTypes/Tippers.png";
-import carImg from "../../assets/VehicleTypes/Toyota Innova Crysta Studio Showcase.png";
-import trailerImg from "../../assets/VehicleTypes/Trailers.png";
-import transitMixerImg from "../../assets/VehicleTypes/Transit Mixers.png";
-import truckImg from "../../assets/VehicleTypes/Truck.png";
+import miniTruckImg from "../../assets/VehicleTypes/Mini Trucks.webp";
+import pickupTruckImg from "../../assets/VehicleTypes/Pickup Trucks.webp";
+import tipperImg from "../../assets/VehicleTypes/Tippers.webp";
+import carImg from "../../assets/VehicleTypes/Toyota Innova Crysta Studio Showcase.webp";
+import trailerImg from "../../assets/VehicleTypes/Trailers.webp";
+import transitMixerImg from "../../assets/VehicleTypes/Transit Mixers.webp";
+import truckImg from "../../assets/VehicleTypes/Truck.webp";
 
 /* Palette (from logo): red #d71920, red dark #b01017, black #15171c, white #ffffff, grey #f4f5f7 */
 
 const fontCss = `
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
-
 .vt-sans {
   font-family: 'Inter', system-ui, sans-serif;
 }
@@ -74,8 +72,41 @@ const vehicleCategories: VehicleCategory[] = [
   },
 ];
 
-export default function VehicleTypes() {
-  const reduceMotion = useReducedMotion();
+function VehicleTypes() {
+  const categoryScrollerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const scroller = categoryScrollerRef.current;
+    if (!scroller) return;
+
+    const images = scroller.querySelectorAll<HTMLImageElement>("img[data-src]");
+    if (!("IntersectionObserver" in window)) {
+      images.forEach((image) => {
+        const source = image.dataset.src;
+        if (source) image.src = source;
+      });
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting || !(entry.target instanceof HTMLImageElement)) {
+            return;
+          }
+
+          const source = entry.target.dataset.src;
+          if (source) entry.target.src = source;
+          entry.target.removeAttribute("data-src");
+          currentObserver.unobserve(entry.target);
+        });
+      },
+      { root: scroller, rootMargin: "0px 160px" }
+    );
+
+    images.forEach((image) => observer.observe(image));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section className="vt-sans relative overflow-hidden bg-[#f4f5f7] py-10 sm:py-12 lg:py-16">
@@ -118,41 +149,13 @@ export default function VehicleTypes() {
         {/* =========================================================
             CATEGORY CARDS
         ========================================================= */}
-        <div className="vt-scroll -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-7 lg:gap-4 lg:overflow-visible lg:pb-0">
-          {vehicleCategories.map((category, index) => (
-            <motion.div
+        <div
+          ref={categoryScrollerRef}
+          className="vt-scroll -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-7 lg:gap-4 lg:overflow-visible lg:pb-0"
+        >
+          {vehicleCategories.map((category) => (
+            <div
               key={category.id}
-              initial={
-                reduceMotion
-                  ? false
-                  : {
-                      opacity: 0,
-                      y: 12,
-                    }
-              }
-              whileInView={
-                reduceMotion
-                  ? undefined
-                  : {
-                      opacity: 1,
-                      y: 0,
-                    }
-              }
-              viewport={{
-                once: true,
-                amount: 0.15,
-              }}
-              transition={{
-                duration: 0.35,
-                delay: reduceMotion ? 0 : index * 0.04,
-              }}
-              whileHover={
-                reduceMotion
-                  ? undefined
-                  : {
-                      y: -4,
-                    }
-              }
               className="group relative flex min-w-[152px] flex-1 snap-start flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_2px_10px_rgba(21,23,28,0.05)] transition-all duration-300 hover:border-[#d71920] hover:shadow-[0_14px_30px_-12px_rgba(215,25,32,0.35)] sm:min-w-[170px] lg:min-w-0"
             >
               {/* =====================================================
@@ -160,9 +163,11 @@ export default function VehicleTypes() {
               ===================================================== */}
               <div className="relative h-[112px] w-full overflow-hidden bg-[#eceef1] sm:h-[124px] lg:h-[126px]">
                 <img
-                  src={category.image}
+                  data-src={category.image}
                   alt={category.name}
                   loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
                   className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.05]"
                 />
 
@@ -189,7 +194,7 @@ export default function VehicleTypes() {
                   →
                 </span>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
@@ -205,3 +210,5 @@ export default function VehicleTypes() {
     </section>
   );
 }
+
+export default memo(VehicleTypes);

@@ -1,7 +1,7 @@
 import type { Vehicle } from "../types/vehicle";
-import truckImage from "../assets/VehicleTypes/Truck.png";
-import trailerImage from "../assets/VehicleTypes/Trailers.png";
-import tipperImage from "../assets/VehicleTypes/Tippers.png";
+import truckImage from "../assets/VehicleTypes/Truck.webp";
+import trailerImage from "../assets/VehicleTypes/Trailers.webp";
+import tipperImage from "../assets/VehicleTypes/Tippers.webp";
 
 const createdAt = "2025-01-01T00:00:00.000Z";
 

@@ -11,54 +11,67 @@ export default function FloatingWhatsApp() {
   const [lift, setLift] = useState(0);
 
   useEffect(() => {
+    let frame = 0;
+    let footer: HTMLElement | null = null;
+    let footerTargets: HTMLElement[] = [];
+    let currentLift = 0;
+
     const updatePosition = () => {
-      const floating = floatingRef.current?.getBoundingClientRect();
-      const footer = document.querySelector("footer");
-      const footerTargets = [
-        footer
-          ?.querySelector<HTMLElement>('button[aria-label="Back to top"]')
-          ?.getBoundingClientRect(),
-        [...(footer?.querySelectorAll("p") ?? [])]
-          .find((paragraph) =>
-            paragraph.textContent?.includes("All rights reserved")
-          )
-          ?.getBoundingClientRect(),
-      ]
-        .filter((target) => target !== undefined)
-        .sort((first, second) => second.top - first.top);
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const floating = floatingRef.current?.getBoundingClientRect();
+        if (!floating) return;
 
-      if (!floating) {
-        setLift(0);
-        return;
-      }
-
-      const defaultTop = floating.top + lift;
-      let requiredLift = 0;
-
-      for (const target of footerTargets) {
-        const candidateTop = defaultTop - requiredLift;
-        const overlaps =
-          floating.left < target.right &&
-          floating.right > target.left &&
-          candidateTop < target.bottom &&
-          candidateTop + floating.height > target.top;
-
-        if (overlaps) {
-          requiredLift = defaultTop + floating.height - target.top + 8;
+        const currentFooter = document.querySelector("footer");
+        if (currentFooter !== footer) {
+          footer = currentFooter;
+          const backToTop = footer?.querySelector<HTMLElement>(
+            'button[aria-label="Back to top"]'
+          );
+          const copyright = [...(footer?.querySelectorAll("p") ?? [])].find(
+            (paragraph) =>
+              paragraph.textContent?.includes("All rights reserved")
+          );
+          footerTargets = [copyright, backToTop].filter(
+            (target): target is HTMLElement =>
+              target !== null && target !== undefined
+          );
         }
-      }
 
-      setLift(requiredLift);
+        const defaultTop = floating.top + currentLift;
+        let requiredLift = 0;
+
+        for (const target of footerTargets) {
+          const targetBounds = target.getBoundingClientRect();
+          const candidateTop = defaultTop - requiredLift;
+          const overlaps =
+            floating.left < targetBounds.right &&
+            floating.right > targetBounds.left &&
+            candidateTop < targetBounds.bottom &&
+            candidateTop + floating.height > targetBounds.top;
+
+          if (overlaps) {
+            requiredLift =
+              defaultTop + floating.height - targetBounds.top + 8;
+          }
+        }
+
+        if (requiredLift !== currentLift) {
+          currentLift = requiredLift;
+          setLift(requiredLift);
+        }
+      });
     };
 
     updatePosition();
     window.addEventListener("scroll", updatePosition, { passive: true });
     window.addEventListener("resize", updatePosition);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", updatePosition);
       window.removeEventListener("resize", updatePosition);
     };
-  }, [lift]);
+  }, []);
 
   return (
     <div

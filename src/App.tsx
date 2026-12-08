@@ -22,28 +22,23 @@ import type { Vehicle } from "./types/vehicle";
 import { API_BASE_URL } from "./config/api";
 
 /* ================================================================ */
-/* ADMIN IMPORTS                                                     */
-/* ================================================================ */
-
-import AdminLayout from "./admin/AdminLayout";
-import AdminDashboard from "./pages/AdminDashboard";
-import AdminLogin from "./pages/AdminLogin";
-import AdminForgotPassword from "./pages/AdminForgotPassword";
-import AdminResetPassword from "./pages/AdminResetPassword";
-import AddVehicle from "./pages/AddVehicle";
-import AllVehicles from "./pages/AllVehicles";
-import AdminCategories from "./pages/Categories";
-import AdminEnquiries from "./pages/Enquiries";
-import AdminCustomers from "./pages/Customers";
-import AdminSales from "./pages/Sales";
-import AdminReports from "./pages/Reports";
-import AdminSettings from "./pages/Settings";
-import VehicleDetails from "./pages/VehicleDetails";
-
-/* ================================================================ */
 /* LAZY PUBLIC / ADMIN PAGES                                        */
 /* ================================================================ */
 
+const AdminLayout = lazy(() => import("./admin/AdminLayout"));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const AdminLogin = lazy(() => import("./pages/AdminLogin"));
+const AdminForgotPassword = lazy(() => import("./pages/AdminForgotPassword"));
+const AdminResetPassword = lazy(() => import("./pages/AdminResetPassword"));
+const AddVehicle = lazy(() => import("./pages/AddVehicle"));
+const AllVehicles = lazy(() => import("./pages/AllVehicles"));
+const AdminCategories = lazy(() => import("./pages/Categories"));
+const AdminEnquiries = lazy(() => import("./pages/Enquiries"));
+const AdminCustomers = lazy(() => import("./pages/Customers"));
+const AdminSales = lazy(() => import("./pages/Sales"));
+const AdminReports = lazy(() => import("./pages/Reports"));
+const AdminSettings = lazy(() => import("./pages/Settings"));
+const VehicleDetails = lazy(() => import("./pages/VehicleDetails"));
 const PublicVehicles = lazy(
   () => import("./pages/PublicVehicles")
 );
@@ -85,7 +80,6 @@ const VEHICLES_API_URL = `${API_BASE_URL}/vehicles`;
 /* ================================================================ */
 
 const fontCss = `
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 .home-sans { font-family: 'Inter', system-ui, sans-serif; }
 .home-head { font-family: 'Archivo', 'Inter', system-ui, sans-serif; }
 `;
@@ -447,6 +441,7 @@ function PublicLayout() {
 function App() {
   return (
     <BrowserRouter>
+      <Suspense fallback={<PublicPageLoading />}>
       <Routes>
 
         {/* ====================================================== */}
@@ -703,6 +698,7 @@ function App() {
           }
         />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

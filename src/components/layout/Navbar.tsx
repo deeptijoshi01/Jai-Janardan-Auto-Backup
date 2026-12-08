@@ -1,15 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-} from "framer-motion";
 import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { createPortal } from "react-dom";
-import logo from "../../assets/logo.jpeg";
+import logo from "../../assets/logo.webp";
 
 /* Palette (from logo): red #d71920, red dark #b01017, black #15171c, white #ffffff, grey #f4f5f7 */
 
@@ -25,9 +18,15 @@ const navLinks = [
 const assurances = ["Verified Documents", "Finance Support", "Expert Guidance"];
 
 const fontCss = `
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
 .nav-sans{font-family:'Inter',system-ui,sans-serif}
 .nav-head{font-family:'Archivo','Inter',system-ui,sans-serif}
+@keyframes nav-menu-enter{from{opacity:0}to{opacity:1}}
+@keyframes nav-menu-item-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nav-indicator-enter{from{opacity:.5;transform:scaleX(.7)}to{opacity:1;transform:scaleX(1)}}
+.nav-menu-enter{animation:nav-menu-enter .2s ease-out both}
+.nav-menu-item{animation:nav-menu-item-enter .28s ease-out both}
+.nav-indicator{animation:nav-indicator-enter .18s ease-out both}
+@media(prefers-reduced-motion:reduce){.nav-menu-enter,.nav-menu-item,.nav-indicator{animation:none}}
 `;
 
 const focusRing =
@@ -41,25 +40,35 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const scrollProgressRef = useRef<HTMLDivElement>(null);
   const wasMenuOpen = useRef(false);
   const { pathname } = useLocation();
-  const reduceMotion = useReducedMotion();
-
-  // Scroll progress line along the bottom edge of the header
-  const { scrollYProgress } = useScroll();
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 32,
-    restDelta: 0.001,
-  });
-  const progress = reduceMotion ? scrollYProgress : smoothProgress;
 
   // Header compacts slightly once the page scrolls
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const scrollableHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const progress =
+          scrollableHeight > 0
+            ? Math.min(Math.max(window.scrollY / scrollableHeight, 0), 1)
+            : 0;
+        if (scrollProgressRef.current) {
+          scrollProgressRef.current.style.transform = `scaleX(${progress})`;
+        }
+        setScrolled(window.scrollY > 16);
+      });
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   // Close menu on route change
@@ -163,6 +172,8 @@ export default function Navbar() {
           <img
             src={logo}
             alt="Jai Janardan Auto"
+              width={384}
+              height={256}
             className={`object-contain transition-[height,width] duration-300 ${
               scrolled
                 ? "h-9 w-[54px] sm:h-10 sm:w-[60px] lg:h-12 lg:w-[72px]"
@@ -195,15 +206,9 @@ export default function Navbar() {
                   {link.name}
                 </NavLink>
                 {indicator === link.path && (
-                  <motion.span
-                    layoutId="nav-indicator"
+                  <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-3 -bottom-px h-[3px] rounded-full bg-[#d71920] xl:inset-x-4"
-                    transition={
-                      reduceMotion
-                        ? { duration: 0 }
-                        : { type: "spring", stiffness: 520, damping: 42 }
-                    }
+                    className="nav-indicator pointer-events-none absolute inset-x-3 -bottom-px h-[3px] rounded-full bg-[#d71920] xl:inset-x-4"
                   />
                 )}
               </li>
@@ -238,26 +243,21 @@ export default function Navbar() {
       </nav>
 
       {/* Scroll progress */}
-      <motion.div
+      <div
+        ref={scrollProgressRef}
         aria-hidden="true"
-        style={{ scaleX: progress }}
         className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-[#d71920]"
+        style={{ transform: "scaleX(0)" }}
       />
 
       {/* Mobile menu: full-height panel under the bar */}
       {createPortal(
-        <AnimatePresence>
-          {menuOpen && (
-            <motion.div
+        menuOpen && (
+            <div
               id="mobile-menu"
-              key="mobile-menu"
               role="region"
               aria-label="Mobile navigation"
-              initial={reduceMotion ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: reduceMotion ? 0 : 0.2, ease: "easeOut" }}
-              className={`nav-sans fixed inset-x-0 bottom-0 z-[70] overflow-y-auto overscroll-contain bg-white lg:hidden ${
+              className={`nav-menu-enter nav-sans fixed inset-x-0 bottom-0 z-[70] overflow-y-auto overscroll-contain bg-white lg:hidden ${
                 scrolled ? "top-[60px]" : "top-[68px]"
               }`}
             >
@@ -266,16 +266,10 @@ export default function Navbar() {
                   {navLinks.map((link, i) => {
                     const active = isActivePath(link.path, pathname);
                     return (
-                      <motion.li
+                      <li
                         key={link.path}
-                        initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{
-                          duration: reduceMotion ? 0 : 0.28,
-                          delay: reduceMotion ? 0 : 0.04 + i * 0.045,
-                          ease: "easeOut",
-                        }}
-                        className="border-b border-black/10"
+                        style={{ animationDelay: `${0.04 + i * 0.045}s` }}
+                        className="nav-menu-item border-b border-black/10"
                       >
                         <NavLink
                           to={link.path}
@@ -303,7 +297,7 @@ export default function Navbar() {
                             }`}
                           />
                         </NavLink>
-                      </motion.li>
+                      </li>
                     );
                   })}
                 </ul>
@@ -343,9 +337,8 @@ export default function Navbar() {
                   </ul>
                 </div>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>,
+            </div>
+        ),
         document.body
       )}
     </header>
