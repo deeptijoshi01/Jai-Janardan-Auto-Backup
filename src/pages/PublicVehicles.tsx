@@ -118,20 +118,20 @@ interface Chip {
 /* ================================================================ */
 
 const fontCss = `
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 .market-sans {
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
 }
 
-.market-serif {
-  font-family: 'Playfair Display', Georgia, serif;
+.market-head {
+  font-family: 'Archivo', 'Inter', system-ui, sans-serif;
 }
 
 @keyframes market-rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(8px);
   }
 
   to {
@@ -151,7 +151,7 @@ const fontCss = `
 }
 
 .market-rise {
-  animation: market-rise 0.7s cubic-bezier(.2,.7,.2,1) both;
+  animation: market-rise 0.4s cubic-bezier(.2,.7,.2,1) both;
 }
 
 .market-fade {
@@ -697,14 +697,14 @@ const PublicVehicles = () => {
   /* ============================================================ */
 
   return (
-    <main className="market-sans min-h-screen overflow-x-hidden bg-[#fbfaf7] pb-16 text-[#101827]">
+    <main className="market-sans min-h-screen overflow-x-hidden bg-[#f7f7f8] pb-16 text-[#17171a]">
       <style>{fontCss}</style>
 
       {/* ======================================================== */}
       {/* HERO                                                     */}
       {/* ======================================================== */}
 
-      <section className="relative isolate flex min-h-[320px] items-center overflow-hidden bg-[#071326] pt-20 sm:min-h-[360px]">
+      <section className="relative isolate flex min-h-[320px] items-center overflow-hidden bg-[#111113] pt-20 sm:min-h-[360px]">
         <img
           src={heroImage}
           alt=""
@@ -724,31 +724,29 @@ const PublicVehicles = () => {
           "
         />
 
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071326] via-[#071326]/92 to-[#071326]/35" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#111113] via-[#111113]/90 to-[#111113]/35" />
 
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#071326] via-transparent to-transparent sm:hidden" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#111113] via-transparent to-transparent sm:hidden" />
 
-        <div className="absolute inset-x-0 top-0 -z-10 h-28 bg-gradient-to-b from-[#060d1a]/70 to-transparent" />
+        <div className="absolute inset-x-0 top-0 -z-10 h-28 bg-gradient-to-b from-[#111113]/70 to-transparent" />
 
-        <div className="absolute -left-24 bottom-0 -z-10 h-72 w-72 rounded-full bg-[#c9a24b]/15 blur-[110px]" />
-
-        <div className="mx-auto w-full max-w-7xl px-5 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-12 lg:px-12">
+        <div className="mx-auto w-full max-w-[1320px] px-4 pb-16 pt-8 sm:px-6 sm:pb-20 sm:pt-12 lg:px-10">
           <div className="market-rise max-w-3xl">
-            <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.14em] text-[#e4be69] sm:text-sm">
-              <span className="h-px w-8 bg-[#c9a24b]" />
+            <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.04em] text-white/90 sm:text-sm">
+              <span className="h-[3px] w-8 shrink-0 rounded-full bg-[#d71920]" />
 
               Jai Janardan Auto marketplace
             </p>
 
-            <h1 className="market-serif mt-4 text-[2rem] font-semibold leading-[1.12] text-[#fffdf7] sm:text-4xl lg:text-5xl">
+            <h1 className="market-head mt-4 text-[2rem] font-extrabold leading-[1.12] tracking-tight text-[#ffffff] sm:text-4xl lg:text-5xl">
               Find the Right Vehicle
               <br className="hidden sm:block" />{" "}
-              <span className="italic text-[#e4be69]">
+              <span className="text-[#ff4d57]">
                 for Your Business
               </span>
             </h1>
 
-            <p className="mt-4 max-w-xl text-sm leading-6 text-[#f5efe0]/75 sm:text-base sm:leading-7">
+            <p className="mt-4 max-w-xl text-sm leading-6 text-[#ffffff]/75 sm:text-base sm:leading-7">
               Explore quality used commercial
               vehicles from trusted sellers.
               Find the right vehicle for your
@@ -758,10 +756,10 @@ const PublicVehicles = () => {
             {!loading &&
               vehicles.length > 0 && (
                 <div className="market-fade mt-6 flex flex-wrap gap-2.5">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-md">
+                  <span className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-3 py-2 text-xs font-semibold text-white backdrop-blur-md">
                     <Truck
                       size={14}
-                      className="text-[#e4be69]"
+                      className="text-[#ff4d57]"
                     />
 
                     {vehicles.length}{" "}
@@ -772,10 +770,10 @@ const PublicVehicles = () => {
                   </span>
 
                   {locations.length > 0 && (
-                    <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-md">
+                    <span className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-3 py-2 text-xs font-semibold text-white backdrop-blur-md">
                       <MapPin
                         size={14}
-                        className="text-[#e4be69]"
+                        className="text-[#ff4d57]"
                       />
 
                       {locations.length}{" "}
@@ -794,7 +792,7 @@ const PublicVehicles = () => {
       {/* MAIN CONTENT                                              */}
       {/* ======================================================== */}
 
-      <div className="relative z-10 mx-auto -mt-10 w-full max-w-7xl px-4 sm:px-7 lg:px-10">
+      <div className="relative z-10 mx-auto -mt-10 w-full max-w-[1320px] px-4 sm:px-6 lg:px-10">
 
         {/* ====================================================== */}
         {/* FILTER PANEL                                            */}
@@ -803,14 +801,14 @@ const PublicVehicles = () => {
         <section
           className="
             market-rise
-            rounded-3xl
+            rounded-2xl
             border
-            border-[#ece6d8]
+            border-[#e4e4e7]
             bg-white
             p-4
-            shadow-[0_24px_60px_-32px_rgba(9,19,36,0.4)]
+            shadow-[0_14px_36px_-22px_rgba(23,23,26,0.3)]
             sm:p-6
-            lg:p-7
+            lg:p-6
           "
           style={{
             animationDelay: ".1s",
@@ -820,16 +818,16 @@ const PublicVehicles = () => {
 
           <div className="mb-4 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f7f1e3] text-[#aa8031]">
+              <span className="hidden h-10 w-10 items-center justify-center rounded-lg bg-[#17171a] text-white sm:flex">
                 <SlidersHorizontal size={18} />
               </span>
 
               <div>
-                <h2 className="text-base font-bold text-[#101827] sm:text-lg">
+                <h2 className="text-base font-bold text-[#17171a] sm:text-lg">
                   Find your vehicle
                 </h2>
 
-                <p className="hidden text-xs text-[#7c8490] sm:block">
+                <p className="hidden text-xs text-[#6b6f78] sm:block">
                   Refine the inventory to match
                   your needs.
                 </p>
@@ -850,9 +848,9 @@ const PublicVehicles = () => {
                   px-2.5
                   text-xs
                   font-semibold
-                  text-[#8b6722]
+                  text-[#b5141a]
                   transition
-                  hover:bg-[#faf6eb]
+                  hover:bg-[#d71920]/[0.06]
                   sm:text-sm
                 "
               >
@@ -874,7 +872,7 @@ const PublicVehicles = () => {
                   left-4
                   top-1/2
                   -translate-y-1/2
-                  text-[#9b8353]
+                  text-[#6b6f78]
                 "
               />
 
@@ -893,19 +891,20 @@ const PublicVehicles = () => {
                   w-full
                   rounded-xl
                   border
-                  border-[#e6e1d6]
-                  bg-[#fdfcf9]
+                  border-[#e4e4e7]
+                  bg-[#ffffff]
                   pl-11
                   pr-4
                   text-base
-                  text-[#101827]
+                  text-ellipsis
+                  text-[#17171a]
                   outline-none
                   transition
-                  placeholder:text-[#9a9da2]
-                  focus:border-[#c9a24b]
+                  placeholder:text-[#9a9da5]
+                  focus:border-[#d71920]
                   focus:bg-white
-                  focus:ring-4
-                  focus:ring-[#c9a24b]/10
+                  focus:ring-2
+                  focus:ring-[#d71920]/10
                   sm:h-[54px]
                 "
               />
@@ -938,8 +937,8 @@ const PublicVehicles = () => {
                 lg:hidden
                 ${
                   filtersOpen
-                    ? "border-[#0b1a33] bg-[#0b1a33] text-white"
-                    : "border-[#e6e1d6] bg-white text-[#263143] hover:border-[#c9a24b]"
+                    ? "border-[#17171a] bg-[#17171a] text-white"
+                    : "border-[#e4e4e7] bg-white text-[#27282d] hover:border-[#d71920]"
                 }
               `}
             >
@@ -950,7 +949,7 @@ const PublicVehicles = () => {
               </span>
 
               {filterCount > 0 && (
-                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#c9a24b] px-1.5 text-[11px] font-bold text-[#101827]">
+                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#d71920] px-1.5 text-[11px] font-bold text-white">
                   {filterCount}
                 </span>
               )}
@@ -964,6 +963,7 @@ const PublicVehicles = () => {
           <div
             id="vehicle-filters"
             className={`
+              -mx-0.5
               grid
               transition-[grid-template-rows]
               duration-300
@@ -977,7 +977,7 @@ const PublicVehicles = () => {
             `}
           >
             <div className="overflow-hidden">
-              <div className="grid grid-cols-1 gap-2.5 pb-1 pt-3 sm:grid-cols-2 sm:gap-3 sm:pt-4 md:grid-cols-3 lg:grid-cols-7">
+              <div className="grid grid-cols-2 gap-2.5 px-0.5 pb-1 pt-3 sm:gap-3 sm:pt-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 [&>label:last-child]:col-span-2 md:[&>label:last-child]:col-span-1">
 
                 {/* Category */}
 
@@ -1155,19 +1155,19 @@ const PublicVehicles = () => {
                       max-w-[220px]
                       items-center
                       gap-1.5
-                      rounded-full
+                      rounded-lg
                       border
-                      border-[#eadfbe]
-                      bg-[#fbf6e9]
+                      border-[#e4e4e7]
+                      bg-[#f5f5f6]
                       py-1.5
                       pl-3
                       pr-2
                       text-xs
                       font-semibold
-                      text-[#71571f]
+                      text-[#17171a]
                       transition
-                      hover:border-[#c9a24b]
-                      hover:bg-[#f7edd0]
+                      hover:border-[#d71920]
+                      hover:bg-white
                     "
                   >
                     <span className="truncate">
@@ -1179,9 +1179,9 @@ const PublicVehicles = () => {
                       className="
                         shrink-0
                         rounded-full
-                        text-[#9b7a2e]
+                        text-[#6b6f78]
                         transition
-                        group-hover:text-[#101827]
+                        group-hover:text-[#d71920]
                       "
                     />
                   </button>
@@ -1216,12 +1216,12 @@ const PublicVehicles = () => {
               gap-2.5
               rounded-xl
               border
-              border-[#eadfbe]
-              bg-[#fbf6e9]
+              border-amber-200
+              bg-amber-50
               px-4
               py-3
               text-sm
-              text-[#71571f]
+              text-amber-900
             "
           >
             <AlertCircle
@@ -1252,7 +1252,7 @@ const PublicVehicles = () => {
               flex-col
               gap-4
               border-b
-              border-[#e9e4da]
+              border-[#e4e4e7]
               pb-5
               sm:flex-row
               sm:items-end
@@ -1262,11 +1262,11 @@ const PublicVehicles = () => {
           >
             <div>
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <h2 className="market-serif text-[1.65rem] font-semibold leading-tight text-[#101827] sm:text-3xl">
+                <h2 className="market-head text-[1.5rem] font-extrabold leading-tight tracking-tight text-[#17171a] sm:text-3xl">
                   Available Vehicles
                 </h2>
 
-                <span className="rounded-full bg-[#f3efe5] px-3 py-1 text-xs font-semibold text-[#78633b]">
+                <span className="rounded-md border border-[#e4e4e7] bg-white px-2.5 py-1 text-xs font-semibold text-[#45474e]">
                   {loading
                     ? "Loading..."
                     : `${filteredVehicles.length} ${
@@ -1278,7 +1278,7 @@ const PublicVehicles = () => {
                 </span>
               </div>
 
-              <p className="mt-1.5 text-sm text-[#7c8490]">
+              <p className="mt-1.5 text-sm text-[#6b6f78]">
                 Find a reliable vehicle that
                 works as hard as you do.
               </p>
@@ -1287,7 +1287,7 @@ const PublicVehicles = () => {
             {/* Sort */}
 
             <label className="flex min-h-11 w-full items-center gap-2.5 text-sm sm:w-auto">
-              <span className="shrink-0 font-medium text-[#6e7580]">
+              <span className="shrink-0 font-medium text-[#6b6f78]">
                 Sort by
               </span>
 
@@ -1307,19 +1307,19 @@ const PublicVehicles = () => {
                     appearance-none
                     rounded-xl
                     border
-                    border-[#e6e1d6]
+                    border-[#e4e4e7]
                     bg-white
                     py-2
                     pl-3.5
                     pr-9
                     text-sm
                     font-semibold
-                    text-[#263143]
+                    text-[#27282d]
                     outline-none
                     transition
-                    focus:border-[#c9a24b]
-                    focus:ring-4
-                    focus:ring-[#c9a24b]/10
+                    focus:border-[#d71920]
+                    focus:ring-2
+                    focus:ring-[#d71920]/10
                     sm:w-[220px]
                   "
                 >
@@ -1343,7 +1343,7 @@ const PublicVehicles = () => {
                     right-3
                     top-1/2
                     -translate-y-1/2
-                    text-[#7c8490]
+                    text-[#6b6f78]
                   "
                 />
               </span>
@@ -1364,32 +1364,32 @@ const PublicVehicles = () => {
                       overflow-hidden
                       rounded-2xl
                       border
-                      border-[#ece6d8]
+                      border-[#e4e4e7]
                       bg-white
                     "
                   >
-                    <div className="aspect-[4/3] animate-pulse bg-[#f1ede3]" />
+                    <div className="aspect-[3/2] animate-pulse bg-[#ececef]" />
 
                     <div className="space-y-4 p-4 sm:p-5">
-                      <div className="h-3.5 w-1/2 animate-pulse rounded bg-[#f1ede3]" />
+                      <div className="h-3.5 w-1/2 animate-pulse rounded bg-[#ececef]" />
 
-                      <div className="h-6 w-4/5 animate-pulse rounded bg-[#f1ede3]" />
+                      <div className="h-6 w-4/5 animate-pulse rounded bg-[#ececef]" />
 
                       <div className="grid grid-cols-2 gap-2">
                         {[1, 2, 3, 4].map(
                           (tile) => (
                             <div
                               key={tile}
-                              className="h-9 animate-pulse rounded-lg bg-[#f6f2e8]"
+                              className="h-9 animate-pulse rounded-lg bg-[#f3f3f5]"
                             />
                           )
                         )}
                       </div>
 
-                      <div className="flex items-end justify-between border-t border-dashed border-[#e9e2d0] pt-4">
-                        <div className="h-8 w-24 animate-pulse rounded bg-[#f1ede3]" />
+                      <div className="flex items-end justify-between border-t border-dashed border-[#e4e4e7] pt-4">
+                        <div className="h-8 w-24 animate-pulse rounded bg-[#ececef]" />
 
-                        <div className="h-11 w-32 animate-pulse rounded-xl bg-[#f1ede3]" />
+                        <div className="h-11 w-32 animate-pulse rounded-xl bg-[#ececef]" />
                       </div>
                     </div>
                   </div>
@@ -1405,9 +1405,9 @@ const PublicVehicles = () => {
 
             <div className="
               market-fade
-              rounded-3xl
+              rounded-2xl
               border
-              border-[#ece6d8]
+              border-[#e4e4e7]
               bg-white
               px-5
               py-14
@@ -1423,8 +1423,8 @@ const PublicVehicles = () => {
                 items-center
                 justify-center
                 rounded-2xl
-                bg-[#f7f1e3]
-                text-[#aa8031]
+                bg-[#f1f1f3]
+                text-[#6b6f78]
               ">
                 <Truck
                   size={30}
@@ -1432,11 +1432,11 @@ const PublicVehicles = () => {
                 />
               </div>
 
-              <h3 className="market-serif mt-5 text-2xl font-semibold text-[#101827]">
+              <h3 className="market-head mt-5 text-xl font-bold text-[#17171a]">
                 No vehicles found
               </h3>
 
-              <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#7c8490]">
+              <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#6b6f78]">
                 Try adjusting your search or
                 filters.
               </p>
@@ -1452,20 +1452,18 @@ const PublicVehicles = () => {
                     items-center
                     gap-2
                     rounded-xl
-                    bg-[#0b1a33]
+                    bg-[#17171a]
                     px-5
                     text-sm
                     font-semibold
-                    text-[#fffdf7]
-                    ring-1
-                    ring-[#c9a24b]/40
+                    text-[#ffffff]
                     transition
-                    hover:bg-[#152847]
+                    hover:bg-[#d71920]
                   "
                 >
                   <X
                     size={16}
-                    className="text-[#e4be69]"
+                    className="text-white"
                   />
 
                   Clear Filters
@@ -1541,7 +1539,7 @@ const FilterSelect = ({
   disabled = false,
 }: FilterSelectProps) => (
   <label className="min-w-0">
-    <span className="mb-1.5 block text-xs font-semibold text-[#626c78]">
+    <span className="mb-1.5 block truncate text-xs font-semibold text-[#6b6f78]">
       {label}
     </span>
 
@@ -1560,7 +1558,7 @@ const FilterSelect = ({
           truncate
           rounded-xl
           border
-          bg-[#fdfcf9]
+          bg-[#ffffff]
           py-2
           pl-3
           pr-8
@@ -1568,16 +1566,16 @@ const FilterSelect = ({
           font-medium
           outline-none
           transition
-          focus:border-[#c9a24b]
+          focus:border-[#d71920]
           focus:bg-white
-          focus:ring-4
-          focus:ring-[#c9a24b]/10
+          focus:ring-2
+          focus:ring-[#d71920]/10
           disabled:cursor-wait
           disabled:opacity-60
           ${
             value
-              ? "border-[#e2cf9c] text-[#101827]"
-              : "border-[#e6e1d6] text-[#273346]"
+              ? "border-[#17171a] text-[#17171a]"
+              : "border-[#e4e4e7] text-[#27282d]"
           }
         `}
       >
@@ -1604,7 +1602,7 @@ const FilterSelect = ({
           right-2.5
           top-1/2
           -translate-y-1/2
-          text-[#818895]
+          text-[#6b6f78]
         "
       />
     </span>
