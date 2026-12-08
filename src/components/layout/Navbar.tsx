@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
@@ -12,7 +11,7 @@ import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import logo from "../../assets/logo.jpeg";
 
-/* Palette: navy #0b1a33, ink #060d1a, gold #c9a24b, gold light #e6c97a, ivory #f5efe0 */
+/* Palette (from logo): red #d71920, red dark #b01017, black #15171c, white #ffffff, grey #f4f5f7 */
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -26,13 +25,13 @@ const navLinks = [
 const assurances = ["Verified Documents", "Finance Support", "Expert Guidance"];
 
 const fontCss = `
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
-.nav-sans{font-family:'Manrope',system-ui,sans-serif}
-.nav-serif{font-family:'Playfair Display',Georgia,serif}
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+.nav-sans{font-family:'Inter',system-ui,sans-serif}
+.nav-head{font-family:'Archivo','Inter',system-ui,sans-serif}
 `;
 
 const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e6c97a]";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920]";
 
 const isActivePath = (path: string, pathname: string) =>
   path === "/" ? pathname === "/" : pathname.startsWith(path);
@@ -135,18 +134,18 @@ export default function Navbar() {
 
   return (
     <header
-      className={`nav-sans fixed inset-x-0 top-0 z-50 w-full border-b border-white/10 bg-[#0b1a33]/95 backdrop-blur-md transition-shadow duration-300 ${
+      className={`nav-sans fixed inset-x-0 top-0 z-50 w-full border-b border-black/10 bg-white/95 backdrop-blur-md transition-shadow duration-300 ${
         scrolled || menuOpen
-          ? "shadow-[0_10px_30px_-14px_rgba(0,0,0,0.6)]"
+          ? "shadow-[0_10px_30px_-16px_rgba(0,0,0,0.35)]"
           : "shadow-none"
       }`}
     >
       <style>{fontCss}</style>
 
-      {/* Fine gold rule along the very top edge */}
+      {/* Red accent rule along the very top edge */}
       <div
         aria-hidden="true"
-        className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#c9a24b] to-transparent"
+        className="h-[3px] w-full bg-gradient-to-r from-[#b01017] via-[#d71920] to-[#b01017]"
       />
 
       <nav
@@ -155,26 +154,24 @@ export default function Navbar() {
         }`}
         aria-label="Main"
       >
-        {/* Logo */}
+        {/* Logo (logo background is white, so it sits flush on the white bar) */}
         <Link
           to="/"
           className={`flex shrink-0 items-center rounded-md ${focusRing}`}
           aria-label="Jai Janardan Auto home"
         >
-          <span className="rounded-md bg-white p-1 ring-1 ring-[#c9a24b]/60 ring-offset-2 ring-offset-[#0b1a33]">
-            <img
-              src={logo}
-              alt="Jai Janardan Auto"
-              className={`object-contain transition-[height,width] duration-300 ${
-                scrolled
-                  ? "h-9 w-[54px] sm:h-10 sm:w-[60px] lg:h-12 lg:w-[72px]"
-                  : "h-10 w-[60px] sm:h-11 sm:w-[66px] lg:h-14 lg:w-[84px]"
-              }`}
-            />
-          </span>
+          <img
+            src={logo}
+            alt="Jai Janardan Auto"
+            className={`object-contain transition-[height,width] duration-300 ${
+              scrolled
+                ? "h-9 w-[54px] sm:h-10 sm:w-[60px] lg:h-12 lg:w-[72px]"
+                : "h-10 w-[60px] sm:h-11 sm:w-[66px] lg:h-14 lg:w-[84px]"
+            }`}
+          />
         </Link>
 
-        {/* Desktop navigation with a sliding gold indicator */}
+        {/* Desktop navigation with a sliding red indicator */}
         <ul
           className="hidden flex-1 items-center justify-center lg:flex"
           onMouseLeave={() => setHovered(null)}
@@ -189,11 +186,11 @@ export default function Navbar() {
                   onMouseEnter={() => setHovered(link.path)}
                   onFocus={() => setHovered(link.path)}
                   onBlur={() => setHovered(null)}
-                  className={`relative block whitespace-nowrap px-3 py-3 text-[13.5px] font-semibold tracking-[0.02em] transition-colors duration-200 xl:px-4 xl:text-sm ${focusRing} ${
+                  className={`relative block whitespace-nowrap px-3 py-3 text-[13.5px] font-semibold transition-colors duration-200 xl:px-4 xl:text-[15px] ${focusRing} ${
                     active || hovered === link.path
-                      ? "text-[#f5efe0]"
-                      : "text-[#f5efe0]/65"
-                  } ${active ? "!text-[#e6c97a]" : ""}`}
+                      ? "text-[#d71920]"
+                      : "text-[#15171c]/80"
+                  }`}
                 >
                   {link.name}
                 </NavLink>
@@ -201,7 +198,7 @@ export default function Navbar() {
                   <motion.span
                     layoutId="nav-indicator"
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-3 -bottom-px h-[2px] bg-[#c9a24b] xl:inset-x-4"
+                    className="pointer-events-none absolute inset-x-3 -bottom-px h-[3px] rounded-full bg-[#d71920] xl:inset-x-4"
                     transition={
                       reduceMotion
                         ? { duration: 0 }
@@ -217,7 +214,7 @@ export default function Navbar() {
         {/* Desktop CTA */}
         <Link
           to="/sell-your-vehicle"
-          className={`group hidden h-11 shrink-0 items-center gap-2 rounded-md bg-[#e6c97a] px-5 text-sm font-bold text-[#0b1a33] transition-colors hover:bg-[#f2d98f] lg:inline-flex ${focusRing}`}
+          className={`group hidden h-11 shrink-0 items-center gap-2 rounded-lg bg-[#d71920] px-5 text-sm font-semibold text-white shadow-md shadow-[#d71920]/25 transition-colors hover:bg-[#b01017] lg:inline-flex ${focusRing}`}
         >
           List your vehicle
           <ArrowUpRight
@@ -231,7 +228,7 @@ export default function Navbar() {
           ref={menuButtonRef}
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
-          className={`flex h-11 w-11 items-center justify-center rounded-md border border-[#c9a24b]/50 text-[#e6c97a] transition-colors hover:bg-[#c9a24b]/10 lg:hidden ${focusRing}`}
+          className={`flex h-11 w-11 items-center justify-center rounded-lg border border-[#15171c]/15 text-[#15171c] transition-colors hover:border-[#d71920] hover:text-[#d71920] lg:hidden ${focusRing}`}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
@@ -244,7 +241,7 @@ export default function Navbar() {
       <motion.div
         aria-hidden="true"
         style={{ scaleX: progress }}
-        className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-gradient-to-r from-[#c9a24b] to-[#e6c97a]"
+        className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-[#d71920]"
       />
 
       {/* Mobile menu: full-height panel under the bar */}
@@ -260,12 +257,12 @@ export default function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.2, ease: "easeOut" }}
-              className={`fixed inset-x-0 bottom-0 z-[70] overflow-y-auto overscroll-contain bg-[#0b1a33] lg:hidden ${
-                scrolled ? "top-[59px]" : "top-[67px]"
+              className={`nav-sans fixed inset-x-0 bottom-0 z-[70] overflow-y-auto overscroll-contain bg-white lg:hidden ${
+                scrolled ? "top-[60px]" : "top-[68px]"
               }`}
             >
               <div className="mx-auto flex min-h-full max-w-[1320px] flex-col px-5 pb-8 pt-2 sm:px-8">
-                <ul className="border-t border-white/10">
+                <ul className="border-t border-black/10">
                   {navLinks.map((link, i) => {
                     const active = isActivePath(link.path, pathname);
                     return (
@@ -278,28 +275,31 @@ export default function Navbar() {
                           delay: reduceMotion ? 0 : 0.04 + i * 0.045,
                           ease: "easeOut",
                         }}
-                        className="border-b border-white/10"
+                        className="border-b border-black/10"
                       >
                         <NavLink
                           to={link.path}
                           end={link.path === "/"}
                           onClick={() => setMenuOpen(false)}
-                          className={`group flex min-h-[60px] items-center gap-4 py-3 ${focusRing} ${
-                            active ? "text-[#e6c97a]" : "text-[#f5efe0]"
+                          className={`group flex min-h-[58px] items-center gap-3 py-3 ${focusRing} ${
+                            active ? "text-[#d71920]" : "text-[#15171c]"
                           }`}
                         >
-                          <span className="w-6 text-xs font-bold tracking-widest text-[#c9a24b]">
-                            {String(i + 1).padStart(2, "0")}
-                          </span>
-                          <span className="nav-serif flex-1 text-[1.2rem] font-medium leading-tight">
+                          <span
+                            aria-hidden="true"
+                            className={`h-6 w-1 rounded-full transition-all duration-200 ${
+                              active ? "bg-[#d71920]" : "bg-transparent"
+                            }`}
+                          />
+                          <span className="nav-head flex-1 text-[1.1rem] font-semibold leading-tight">
                             {link.name}
                           </span>
                           <ArrowRight
                             size={18}
                             className={`transition-all duration-200 ${
                               active
-                                ? "translate-x-0 text-[#e6c97a] opacity-100"
-                                : "-translate-x-1 text-[#c9a24b] opacity-0 group-hover:translate-x-0 group-hover:opacity-100"
+                                ? "translate-x-0 text-[#d71920] opacity-100"
+                                : "-translate-x-1 text-[#d71920] opacity-40 group-hover:translate-x-0 group-hover:opacity-100"
                             }`}
                           />
                         </NavLink>
@@ -310,17 +310,17 @@ export default function Navbar() {
 
                 {/* Bottom block: CTA + assurances */}
                 <div className="mt-auto pt-8">
-                  <div className="rounded-md border border-[#c9a24b]/30 bg-white/[0.03] p-5">
-                    <p className="nav-serif text-xl font-medium text-[#f5efe0]">
+                  <div className="rounded-xl border border-black/10 bg-[#f4f5f7] p-5">
+                    <p className="nav-head text-lg font-bold text-[#15171c]">
                       Have a vehicle to sell?
                     </p>
-                    <p className="mt-1 text-sm text-[#f5efe0]/60">
+                    <p className="mt-1 text-sm text-[#15171c]/65">
                       List it with Jai Janardan Auto.
                     </p>
                     <Link
                       to="/sell-your-vehicle"
                       onClick={() => setMenuOpen(false)}
-                      className={`mt-4 flex h-12 items-center justify-center gap-2 rounded-md bg-[#e6c97a] text-sm font-bold text-[#0b1a33] transition-colors hover:bg-[#f2d98f] ${focusRing}`}
+                      className={`mt-4 flex h-12 items-center justify-center gap-2 rounded-lg bg-[#d71920] text-sm font-semibold text-white transition-colors hover:bg-[#b01017] ${focusRing}`}
                     >
                       List your vehicle
                       <ArrowUpRight size={16} />
@@ -331,11 +331,11 @@ export default function Navbar() {
                     {assurances.map((a) => (
                       <li
                         key={a}
-                        className="flex items-center gap-2 text-xs font-medium text-[#f5efe0]/60"
+                        className="flex items-center gap-2 text-xs font-medium text-[#15171c]/65"
                       >
                         <span
                           aria-hidden="true"
-                          className="h-1 w-1 rotate-45 bg-[#c9a24b]"
+                          className="h-1.5 w-1.5 rounded-full bg-[#d71920]"
                         />
                         {a}
                       </li>

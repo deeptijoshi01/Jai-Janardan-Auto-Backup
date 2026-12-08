@@ -8,15 +8,25 @@ import trailerImg from "../../assets/VehicleTypes/Trailers.png";
 import transitMixerImg from "../../assets/VehicleTypes/Transit Mixers.png";
 import truckImg from "../../assets/VehicleTypes/Truck.png";
 
+/* Palette (from logo): red #d71920, red dark #b01017, black #15171c, white #ffffff, grey #f4f5f7 */
+
 const fontCss = `
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 .vt-sans {
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
 }
 
-.vt-serif {
-  font-family: 'DM Serif Display', Georgia, serif;
+.vt-head {
+  font-family: 'Archivo', 'Inter', system-ui, sans-serif;
+}
+
+.vt-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.vt-scroll::-webkit-scrollbar {
+  display: none;
 }
 `;
 
@@ -68,87 +78,38 @@ export default function VehicleTypes() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="vt-sans relative overflow-hidden bg-[#f7f5ef] py-8 sm:py-10 lg:py-12">
+    <section className="vt-sans relative overflow-hidden bg-[#f4f5f7] py-10 sm:py-12 lg:py-16">
       <style>{fontCss}</style>
 
       <div className="mx-auto max-w-[1450px] px-4 sm:px-6 lg:px-10">
-
         {/* =========================================================
             HEADER
         ========================================================= */}
-        <div className="mb-5 flex items-end justify-between sm:mb-6">
-
+        <div className="mb-6 flex items-end justify-between sm:mb-8">
           <div>
             {/* Small eyebrow */}
-            <div className="mb-1.5 flex items-center gap-2">
-              <span className="h-[1.5px] w-7 bg-[#d99a20]" />
+            <div className="mb-2 flex items-center gap-2.5">
+              <span className="h-1 w-8 -skew-x-[28deg] bg-[#d71920]" />
 
-              <span
-                className="
-                  text-[8px]
-                  font-extrabold
-                  uppercase
-                  tracking-[0.28em]
-                  text-[#7d6b4b]
-                  sm:text-[9px]
-                "
-              >
-                Explore Our Range
+              <span className="text-xs font-semibold tracking-wide text-[#15171c]/65 sm:text-sm">
+                Explore our range
               </span>
             </div>
 
             {/* Main heading */}
-            <h2
-              className="
-                vt-serif
-                text-[25px]
-                leading-[1.05]
-                tracking-[-0.02em]
-                text-[#14243d]
-                sm:text-[30px]
-                lg:text-[34px]
-              "
-            >
+            <h2 className="vt-head text-[1.75rem] font-extrabold leading-[1.1] tracking-tight text-[#15171c] sm:text-[2rem] lg:text-[2.35rem]">
               Vehicle Categories
             </h2>
           </div>
 
           {/* Decorative navigation controls
               Visual only — no functionality changed */}
-          <div className="hidden items-center gap-2 sm:flex">
-            <span
-              className="
-                flex
-                h-7
-                w-7
-                items-center
-                justify-center
-                rounded-full
-                border
-                border-[#ddd8cc]
-                bg-white/70
-                text-sm
-                text-[#26364c]
-              "
-            >
+          <div className="hidden items-center gap-2 sm:flex" aria-hidden="true">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-white text-base text-[#15171c]">
               ←
             </span>
 
-            <span
-              className="
-                flex
-                h-7
-                w-7
-                items-center
-                justify-center
-                rounded-full
-                bg-[#d89b25]
-                text-sm
-                font-semibold
-                text-white
-                shadow-sm
-              "
-            >
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#d71920] text-base font-semibold text-white shadow-md shadow-[#d71920]/30">
               →
             </span>
           </div>
@@ -157,20 +118,7 @@ export default function VehicleTypes() {
         {/* =========================================================
             CATEGORY CARDS
         ========================================================= */}
-        <div
-          className="
-            flex
-            gap-1.5
-            overflow-x-auto
-            pb-2
-            scrollbar-hide
-            sm:gap-2
-            lg:grid
-            lg:grid-cols-7
-            lg:overflow-visible
-            lg:pb-0
-          "
-        >
+        <div className="vt-scroll -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-7 lg:gap-4 lg:overflow-visible lg:pb-0">
           {vehicleCategories.map((category, index) => (
             <motion.div
               key={category.id}
@@ -202,152 +150,41 @@ export default function VehicleTypes() {
                 reduceMotion
                   ? undefined
                   : {
-                      y: -3,
+                      y: -4,
                     }
               }
-              className="
-                group
-                relative
-                flex
-                min-w-[126px]
-                flex-1
-                flex-col
-                overflow-hidden
-                rounded-[11px]
-                border
-                border-[#ded9ce]
-                bg-[#fdfcf9]
-                shadow-[0_2px_8px_rgba(30,41,59,0.035)]
-                transition-all
-                duration-300
-                hover:border-[#d8b56a]
-                hover:bg-white
-                hover:shadow-[0_8px_22px_rgba(30,41,59,0.10)]
-                sm:min-w-[140px]
-                lg:min-w-0
-              "
+              className="group relative flex min-w-[152px] flex-1 snap-start flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_2px_10px_rgba(21,23,28,0.05)] transition-all duration-300 hover:border-[#d71920] hover:shadow-[0_14px_30px_-12px_rgba(215,25,32,0.35)] sm:min-w-[170px] lg:min-w-0"
             >
-
               {/* =====================================================
                   IMAGE
               ===================================================== */}
-              <div
-                className="
-                  relative
-                  h-[78px]
-                  w-full
-                  overflow-hidden
-                  bg-[#eeeae1]
-                  sm:h-[88px]
-                  lg:h-[92px]
-                "
-              >
+              <div className="relative h-[112px] w-full overflow-hidden bg-[#eceef1] sm:h-[124px] lg:h-[126px]">
                 <img
                   src={category.image}
                   alt={category.name}
                   loading="lazy"
-                  className="
-                    h-full
-                    w-full
-                    object-cover
-                    object-center
-                    transition-transform
-                    duration-500
-                    ease-out
-                    group-hover:scale-[1.045]
-                  "
+                  className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.05]"
                 />
 
                 {/* Soft image overlay */}
-                <div
-                  className="
-                    pointer-events-none
-                    absolute
-                    inset-0
-                    bg-gradient-to-t
-                    from-black/[0.08]
-                    via-transparent
-                    to-white/[0.04]
-                  "
-                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/[0.10] via-transparent to-transparent" />
 
-                {/* Tiny premium accent */}
-                <span
-                  className="
-                    absolute
-                    left-2
-                    top-2
-                    h-[3px]
-                    w-5
-                    rounded-full
-                    bg-[#dca329]
-                    transition-all
-                    duration-300
-                    group-hover:w-7
-                  "
-                />
+                {/* Red accent bar */}
+                <span className="absolute left-0 top-3 h-[4px] w-7 rounded-r-full bg-[#d71920] transition-all duration-300 group-hover:w-12" />
               </div>
 
               {/* =====================================================
                   CATEGORY FOOTER
               ===================================================== */}
-              <div
-                className="
-                  relative
-                  flex
-                  min-h-[43px]
-                  items-center
-                  justify-between
-                  gap-1
-                  border-t
-                  border-[#e8e3d9]
-                  bg-[#fdfcf9]
-                  px-2
-                  py-2
-                  sm:min-h-[45px]
-                  sm:px-2.5
-                "
-              >
-                <span
-                  className="
-                    min-w-0
-                    truncate
-                    text-[8px]
-                    font-bold
-                    leading-tight
-                    text-[#27364b]
-                    transition-colors
-                    duration-300
-                    group-hover:text-[#b77a0b]
-                    sm:text-[9px]
-                    lg:text-[9px]
-                  "
-                >
+              <div className="relative flex min-h-[54px] items-center justify-between gap-2 border-t border-black/10 bg-white px-3.5 py-3">
+                <span className="vt-head min-w-0 truncate text-[14px] font-bold leading-tight text-[#15171c] transition-colors duration-300 group-hover:text-[#d71920] sm:text-[15px]">
                   {category.name}
                 </span>
 
                 {/* Circular arrow — visual only */}
                 <span
-                  className="
-                    flex
-                    h-[20px]
-                    w-[20px]
-                    shrink-0
-                    items-center
-                    justify-center
-                    rounded-full
-                    border
-                    border-[#d8d3c9]
-                    bg-white
-                    text-[11px]
-                    font-medium
-                    text-[#4b5563]
-                    transition-all
-                    duration-300
-                    group-hover:border-[#d6a12e]
-                    group-hover:bg-[#d6a12e]
-                    group-hover:text-white
-                  "
+                  aria-hidden="true"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-black/15 bg-white text-[13px] font-medium text-[#15171c] transition-all duration-300 group-hover:border-[#d71920] group-hover:bg-[#d71920] group-hover:text-white"
                 >
                   →
                 </span>
@@ -359,12 +196,11 @@ export default function VehicleTypes() {
         {/* =========================================================
             BOTTOM ACCENT
         ========================================================= */}
-        <div className="mt-5 flex items-center justify-center sm:mt-6">
-          <span className="h-px w-9 bg-[#ded9ce]" />
-          <span className="mx-2 h-[4px] w-[4px] rounded-full bg-[#dba126]" />
-          <span className="h-px w-9 bg-[#ded9ce]" />
+        <div className="mt-6 flex items-center justify-center sm:mt-8">
+          <span className="h-px w-10 bg-black/15" />
+          <span className="mx-2 h-1.5 w-1.5 rotate-45 bg-[#d71920]" />
+          <span className="h-px w-10 bg-black/15" />
         </div>
-
       </div>
     </section>
   );
