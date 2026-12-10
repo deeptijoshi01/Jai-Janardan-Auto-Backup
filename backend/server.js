@@ -30,6 +30,7 @@ const brandRoutes = require("./routes/brandRoutes");
 const adminAuthRoutes = require("./routes/adminAuthRoutes");
 const enquiryRoutes = require("./routes/enquiryRoutes");
 const sellRequestRoutes = require("./routes/sellRequestRoutes");
+const settingsRoutes = require("./routes/settingsRoutes");
 const { requireAdmin } = require("./middleware/requireAdmin");
 const { ensureCategoryBrandSeed } = require("./utils/categoryBrandSeed");
 
@@ -572,6 +573,7 @@ app.use("/api/auth", adminAuthRoutes);
 app.use("/api/admin-auth", adminAuthRoutes);
 app.use("/api/enquiries", enquiryRoutes);
 app.use("/api/sell-requests", sellRequestRoutes);
+app.use("/api/settings", settingsRoutes);
 
 // ======================================================
 // GLOBAL ERROR HANDLER

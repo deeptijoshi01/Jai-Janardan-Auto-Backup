@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Menu, Bell, ChevronDown, LogOut, User } from "lucide-react";
 import { Link, Outlet, useNavigate } from "react-router-dom";
 import AdminSidebar from "../components/AdminSidebar";
+import { AdminThemeProvider, useAdminTheme } from "./AdminThemeContext";
+import "./adminTheme.css";
 import {
   clearAdminSession,
   logoutAdmin,
@@ -9,7 +11,7 @@ import {
 } from "../services/adminAuth";
 import type { AdminUser } from "../services/adminAuth";
 
-const AdminLayout = () => {
+const AdminLayoutContent = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
   const [admin, setAdmin] = useState<AdminUser | null>(null);
@@ -17,6 +19,7 @@ const AdminLayout = () => {
   const [logoutError, setLogoutError] = useState("");
   const [loggingOut, setLoggingOut] = useState(false);
   const navigate = useNavigate();
+  const { theme } = useAdminTheme();
 
   useEffect(() => {
     let active = true;
@@ -67,7 +70,10 @@ const AdminLayout = () => {
   }
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-gray-50">
+    <div
+      className="admin-shell min-h-screen overflow-x-hidden"
+      data-admin-theme={theme}
+    >
       {/* Sidebar */}
       <AdminSidebar
         mobileOpen={mobileOpen}
@@ -192,5 +198,11 @@ const AdminLayout = () => {
     </div>
   );
 };
+
+const AdminLayout = () => (
+  <AdminThemeProvider>
+    <AdminLayoutContent />
+  </AdminThemeProvider>
+);
 
 export default AdminLayout;

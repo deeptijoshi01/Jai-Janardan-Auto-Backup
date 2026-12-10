@@ -27,6 +27,7 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 import { fetchBrands, fetchCategories } from "../services/categoryBrandApi";
 import { adminFetch } from "../services/adminAuth";
+import { fetchBusinessSettings } from "../services/businessSettings";
 import { BACKEND_ORIGIN } from "../config/api";
 import {
   brandCategoryTypeFor,
@@ -257,6 +258,28 @@ const AddVehicle = () => {
       })
       .finally(() => {
         if (isMounted) setIsLoadingCategories(false);
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let isMounted = true;
+    fetchBusinessSettings()
+      .then(({ inventoryPreferences }) => {
+        if (!isMounted) return;
+        setLocation(inventoryPreferences.defaultLocation);
+        setFuelType(inventoryPreferences.defaultFuelType);
+        setTransmission(inventoryPreferences.defaultTransmission);
+        setStatus(inventoryPreferences.defaultStatus);
+        setIsBestSeller(inventoryPreferences.defaultBestSeller);
+      })
+      .catch((settingsError: unknown) => {
+        console.error("Load inventory preferences error:", settingsError);
+        if (isMounted) {
+          setError("Saved inventory preferences could not be loaded. You can still enter the vehicle details manually.");
+        }
       });
     return () => {
       isMounted = false;

@@ -76,6 +76,23 @@ export async function logoutAdmin(): Promise<void> {
   clearAdminSession();
 }
 
+export async function changeAdminPassword(
+  currentPassword: string,
+  newPassword: string,
+  confirmPassword: string
+): Promise<void> {
+  const response = await adminFetch(`${AUTH_API_BASE_URL}/auth/change-password`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ currentPassword, newPassword, confirmPassword }),
+  });
+  const data = await readResponse(response);
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || "Unable to change the password.");
+  }
+  clearAdminSession();
+}
+
 export async function adminFetch(
   input: RequestInfo | URL,
   init: RequestInit = {}

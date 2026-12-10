@@ -1,0 +1,121 @@
+.admin-shell {
+  --admin-page: #f4f5f7;
+  --admin-surface: #ffffff;
+  --admin-surface-muted: #fafafb;
+  --admin-text: #15171c;
+  --admin-text-muted: #62666f;
+  --admin-border: rgb(21 23 28 / 12%);
+  min-height: 100vh;
+  background-color: var(--admin-page);
+  color: var(--admin-text);
+}
+
+.admin-shell[data-admin-theme="dark"] {
+  --admin-page: #111318;
+  --admin-surface: #1b1e25;
+  --admin-surface-muted: #242832;
+  --admin-text: #f2f3f5;
+  --admin-text-muted: #b0b5bf;
+  --admin-border: #343a46;
+  color-scheme: dark;
+}
+
+.admin-settings-card {
+  background-color: var(--admin-surface);
+  border-color: var(--admin-border);
+  color: var(--admin-text);
+}
+
+.admin-settings-muted {
+  color: var(--admin-text-muted);
+}
+
+.admin-settings-input {
+  background-color: var(--admin-surface-muted);
+  border-color: var(--admin-border);
+  color: var(--admin-text);
+}
+
+.admin-shell[data-admin-theme="dark"] [class~="bg-white"],
+.admin-shell[data-admin-theme="dark"] [class*="bg-white/"],
+.admin-shell[data-admin-theme="dark"] [class~="bg-gray-50"],
+.admin-shell[data-admin-theme="dark"] [class~="bg-gray-100"],
+.admin-shell[data-admin-theme="dark"] [class~="bg-neutral-100"],
+.admin-shell[data-admin-theme="dark"] [class*="bg-[#f4f5f7]"],
+.admin-shell[data-admin-theme="dark"] [class*="bg-[#fafafb]"],
+.admin-shell[data-admin-theme="dark"] [class*="bg-[#fafafa]"],
+.admin-shell[data-admin-theme="dark"] [class*="bg-[#faf8f3]"],
+.admin-shell[data-admin-theme="dark"] [class*="bg-[#fbfaf7]"],
+.admin-shell[data-admin-theme="dark"] [class*="bg-[#fdfcf9]"],
+.admin-shell[data-admin-theme="dark"] [class*="bg-[#f6f3ea]"] {
+  background-color: var(--admin-surface) !important;
+}
+
+.admin-shell[data-admin-theme="dark"] [class*="bg-[#eceef1]"],
+.admin-shell[data-admin-theme="dark"] [class*="bg-[#e9ebef]"],
+.admin-shell[data-admin-theme="dark"] [class*="bg-[#f1f1f3]"],
+.admin-shell[data-admin-theme="dark"] [class*="bg-[#f5f5f6]"],
+.admin-shell[data-admin-theme="dark"] [class*="bg-[#efeae0]"],
+.admin-shell[data-admin-theme="dark"] [class*="bg-[#e7e7ea]"],
+.admin-shell[data-admin-theme="dark"] [class*="bg-[#15171c]/[0.06]"],
+.admin-shell[data-admin-theme="dark"] [class*="bg-[#15171c]/[0.07]"] {
+  background-color: var(--admin-surface-muted) !important;
+}
+
+.admin-shell[data-admin-theme="dark"] [class*="text-[#15171c]"],
+.admin-shell[data-admin-theme="dark"] [class*="text-[#17171a]"],
+.admin-shell[data-admin-theme="dark"] [class*="text-[#27282d]"],
+.admin-shell[data-admin-theme="dark"] [class*="text-[#34363c]"],
+.admin-shell[data-admin-theme="dark"] [class*="text-[#45474e]"],
+.admin-shell[data-admin-theme="dark"] [class*="text-[#4d493f]"],
+.admin-shell[data-admin-theme="dark"] [class*="text-[#62666f]"],
+.admin-shell[data-admin-theme="dark"] [class*="text-[#6b665c]"],
+.admin-shell[data-admin-theme="dark"] [class*="text-[#6b6f78]"],
+.admin-shell[data-admin-theme="dark"] [class*="text-[#80848d]"],
+.admin-shell[data-admin-theme="dark"] [class*="text-[#8a8478]"],
+.admin-shell[data-admin-theme="dark"] [class*="text-[#9a9da5]"],
+.admin-shell[data-admin-theme="dark"] [class~="text-gray-400"],
+.admin-shell[data-admin-theme="dark"] [class~="text-gray-500"],
+.admin-shell[data-admin-theme="dark"] [class~="text-gray-600"],
+.admin-shell[data-admin-theme="dark"] [class~="text-gray-700"],
+.admin-shell[data-admin-theme="dark"] [class~="text-neutral-700"],
+.admin-shell[data-admin-theme="dark"] [class~="text-gray-900"] {
+  color: var(--admin-text-muted) !important;
+}
+
+.admin-shell[data-admin-theme="dark"] [class*="text-[#15171c]"],
+.admin-shell[data-admin-theme="dark"] [class*="text-[#17171a]"],
+.admin-shell[data-admin-theme="dark"] [class*="text-[#27282d]"] {
+  color: var(--admin-text) !important;
+}
+
+.admin-shell[data-admin-theme="dark"] [class~="text-gray-900"] {
+  color: var(--admin-text) !important;
+}
+
+.admin-shell[data-admin-theme="dark"] [class*="border-black"],
+.admin-shell[data-admin-theme="dark"] [class~="border-gray-100"],
+.admin-shell[data-admin-theme="dark"] [class~="border-gray-200"],
+.admin-shell[data-admin-theme="dark"] [class*="border-[#e4e4e7]"],
+.admin-shell[data-admin-theme="dark"] [class*="border-[#e6e1d6]"],
+.admin-shell[data-admin-theme="dark"] [class*="border-[#e7e7ea]"],
+.admin-shell[data-admin-theme="dark"] [class*="border-[#ededf0]"],
+.admin-shell[data-admin-theme="dark"] [class*="border-[#efeae0]"],
+.admin-shell[data-admin-theme="dark"] [class*="border-[#f1ede2]"] {
+  border-color: var(--admin-border) !important;
+}
+
+.admin-shell[data-admin-theme="dark"] [class~="ring-neutral-200"] {
+  --tw-ring-color: var(--admin-border) !important;
+}
+
+.admin-shell[data-admin-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+.admin-shell[data-admin-theme="dark"] textarea,
+.admin-shell[data-admin-theme="dark"] select {
+  color-scheme: dark;
+}
+
+.admin-shell[data-admin-theme="dark"] input::placeholder,
+.admin-shell[data-admin-theme="dark"] textarea::placeholder {
+  color: #9299a6;
+}

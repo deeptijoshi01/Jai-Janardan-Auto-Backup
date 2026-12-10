@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import {
@@ -15,7 +16,7 @@ import {
 // Adjust these two paths if this file lives in a different folder.
 import logo from "../assets/logo.webp";
 import bg2 from "../assets/admindashboard/bg2.webp";
-import { clearAdminSession } from "../services/adminAuth";
+import { logoutAdmin } from "../services/adminAuth";
 
 /* Palette (from logo): red #d71920 · red dark #b01017 · black #15171c · white · grey #f4f5f7 */
 
@@ -43,11 +44,23 @@ const styles = `
 const AdminSidebar = ({ mobileOpen, setMobileOpen }: AdminSidebarProps) => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const [logoutError, setLogoutError] = useState("");
+  const [loggingOut, setLoggingOut] = useState(false);
 
-  const handleLogout = () => {
-    clearAdminSession();
-    setMobileOpen(false);
-    navigate("/admin/login", { replace: true });
+  const handleLogout = async () => {
+    setLogoutError("");
+    setLoggingOut(true);
+    try {
+      await logoutAdmin();
+      setMobileOpen(false);
+      navigate("/admin/login", { replace: true });
+    } catch (error) {
+      setLogoutError(
+        error instanceof Error ? error.message : "Unable to sign out."
+      );
+    } finally {
+      setLoggingOut(false);
+    }
   };
 
   return (
@@ -186,13 +199,19 @@ const AdminSidebar = ({ mobileOpen, setMobileOpen }: AdminSidebarProps) => {
 
         {/* Logout */}
         <div className="shrink-0 border-t border-black/10 bg-white p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          {logoutError && (
+            <p role="alert" className="mb-2 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-800">
+              {logoutError}
+            </p>
+          )}
           <button
             type="button"
-            onClick={handleLogout}
-            className="flex min-h-[46px] w-full items-center gap-3 rounded-xl px-4 text-sm font-semibold text-[#15171c]/75 transition hover:bg-[#d71920]/10 hover:text-[#d71920] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920]"
+            disabled={loggingOut}
+            onClick={() => void handleLogout()}
+            className="flex min-h-[46px] w-full items-center gap-3 rounded-xl px-4 text-sm font-semibold text-[#15171c]/75 transition hover:bg-[#d71920]/10 hover:text-[#d71920] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920] disabled:cursor-wait disabled:opacity-60"
           >
             <LogOut size={19} strokeWidth={1.9} />
-            <span>Logout</span>
+            <span>{loggingOut ? "Signing out…" : "Logout"}</span>
           </button>
         </div>
       </aside>

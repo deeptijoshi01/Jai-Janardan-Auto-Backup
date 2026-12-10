@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Eye,
   EyeOff,
@@ -68,7 +68,10 @@ const inputCls =
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const AdminLogin = () => {
+  const location = useLocation();
   const navigate = useNavigate();
+  const passwordChanged =
+    (location.state as { passwordChanged?: boolean } | null)?.passwordChanged === true;
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -198,6 +201,15 @@ const AdminLogin = () => {
             <p className="mt-2 text-sm leading-6 text-[#15171c]/60">
               Manage vehicles, enquiries and day-to-day business from one place.
             </p>
+
+            {passwordChanged && (
+              <p
+                role="status"
+                className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+              >
+                Password changed successfully. Sign in with your new password.
+              </p>
+            )}
 
             {error && (
               <div

@@ -36,6 +36,11 @@ const resetPasswordLimiter = createRateLimiter({
   windowMs: 15 * 60 * 1000,
   message: "Too many password reset attempts. Please wait and try again.",
 });
+const changePasswordLimiter = createRateLimiter({
+  limit: 5,
+  windowMs: 15 * 60 * 1000,
+  message: "Too many password change attempts. Please wait and try again.",
+});
 
 const normalizeEmail = (value) =>
   typeof value === "string" ? value.trim().toLowerCase() : "";
@@ -274,6 +279,69 @@ router.post("/reset-password", resetPasswordLimiter, async (req, res) => {
   return res.json({
     success: true,
     message: "Your password has been reset. Sign in with your new password.",
+  });
+});
+
+router.post("/change-password", changePasswordLimiter, requireAdmin, async (req, res) => {
+  const currentPassword =
+    typeof req.body?.currentPassword === "string" ? req.body.currentPassword : "";
+  const newPassword =
+    typeof req.body?.newPassword === "string" ? req.body.newPassword : "";
+  const confirmPassword =
+    typeof req.body?.confirmPassword === "string" ? req.body.confirmPassword : "";
+
+  if (
+    currentPassword.length < 1 ||
+    currentPassword.length > 1024 ||
+    newPassword.length < 12 ||
+    Buffer.byteLength(newPassword, "utf8") > 72 ||
+    newPassword !== confirmPassword
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Enter your current password and confirm a new password with at least 12 characters and no more than 72 UTF-8 bytes.",
+    });
+  }
+
+  const user = await AdminUser.findById(req.admin._id).select("+passwordHash");
+  if (!user || !(await verifyPassword(currentPassword, user.passwordHash))) {
+    return res.status(400).json({
+      success: false,
+      message: "Your current password is incorrect.",
+    });
+  }
+  if (await verifyPassword(newPassword, user.passwordHash)) {
+    return res.status(400).json({
+      success: false,
+      message: "Choose a new password that is different from your current password.",
+    });
+  }
+
+  const passwordHash = await hashPassword(newPassword);
+  const transaction = await mongoose.startSession();
+  try {
+    await transaction.withTransaction(async () => {
+      await AdminUser.updateOne(
+        { _id: user._id },
+        { $set: { passwordHash, passwordChangedAt: new Date() } },
+        { session: transaction }
+      );
+      await AdminSession.deleteMany({ userId: user._id }, { session: transaction });
+    });
+  } catch (error) {
+    console.error("Change admin password failed:", error.name);
+    return res.status(500).json({
+      success: false,
+      message: "Unable to change the password right now.",
+    });
+  } finally {
+    await transaction.endSession();
+  }
+
+  res.clearCookie(cookieName, cookieOptions());
+  return res.json({
+    success: true,
+    message: "Password changed. Sign in again with your new password.",
   });
 });
 

@@ -75,12 +75,27 @@ characters and no more than 72 UTF-8 bytes), and optionally
 `NEW_ADMIN_*` values from the environment after provisioning. The user model
 preserves each account's name, email, role, and optional profile image.
 
-`POST /api/auth/login`, `/forgot-password`, `/reset-password`, `/logout`, and
-`GET /api/auth/me` are the authentication endpoints. The former
+`POST /api/auth/login`, `/forgot-password`, `/reset-password`,
+`/change-password`, `/logout`, and `GET /api/auth/me` are the authentication
+endpoints. The former
 `/api/admin-auth` route remains available for compatibility. Admin vehicle,
 brand, upload, and Sell Requests mutations require an authenticated session;
 public inventory reads, vehicle image submissions, and public Sell Your
 Vehicle submissions remain available.
+
+## Admin Control Center
+
+The authenticated Settings page stores the dealership profile, notification
+preferences, inventory defaults, and contact links in the singleton
+`BusinessSettings` MongoDB document. `GET /api/settings` and
+`PATCH /api/settings` require the admin session. Logo images use the existing
+authenticated Cloudinary upload endpoint. Appearance is stored locally in the
+browser and is restored when the admin signs in again.
+
+Inventory defaults are applied to new listings in Add Vehicle. Changing an
+admin password requires the current password and invalidates all active admin
+sessions. Notification preferences are persisted, but email, SMS, and push
+delivery are not configured.
 
 ## Vehicle categories and brands
 
