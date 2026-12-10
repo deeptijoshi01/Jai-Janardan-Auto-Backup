@@ -163,47 +163,53 @@ const Categories = () => {
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
+    <div className="mx-auto max-w-5xl space-y-5 sm:space-y-6">
       <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-sm font-semibold text-[#9a7424]">Inventory management</p>
-          <h1 className="jj-serif mt-1 text-3xl text-[#14110a] sm:text-4xl">
+          <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#d71920]">
+            <span
+              className="h-[3px] w-6 shrink-0 rounded-full bg-[#d71920]"
+              aria-hidden="true"
+            />
+            Inventory management
+          </p>
+          <h1 className="mt-2 text-[1.65rem] font-extrabold leading-tight tracking-tight text-[#17171a] sm:text-4xl">
             Categories &amp; Brands
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-[#6b665c]">
+          <p className="mt-2 max-w-xl text-sm leading-6 text-[#62666f]">
             Manage the categories and brand choices available across vehicle listings.
           </p>
         </div>
-        <div className="flex items-center gap-2 rounded-xl border border-[#efeae0] bg-white px-4 py-3 text-xs font-medium text-[#6b665c] shadow-sm">
-          <Tags size={16} className="text-[#9a7424]" />
+        <div className="flex items-center gap-2.5 rounded-xl border border-[#e7e7ea] bg-white px-3.5 py-3 text-xs font-medium text-[#45474e]">
+          <Tags size={16} className="shrink-0 text-[#d71920]" />
           Changes update vehicle forms and filters
         </div>
       </header>
 
       {error && (
-        <div role="alert" className="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div role="alert" className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
           <AlertCircle size={18} className="mt-0.5 shrink-0" />
           {error}
         </div>
       )}
       {notice && (
-        <div role="status" className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700">
+        <div role="status" className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
           <CheckCircle2 size={18} className="mt-0.5 shrink-0" />
           {notice}
         </div>
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center gap-3 rounded-3xl border border-[#efeae0] bg-white px-6 py-16 text-sm text-[#6b665c]">
-          <Loader2 size={18} className="animate-spin text-[#9a7424]" />
+        <div className="flex items-center justify-center gap-3 rounded-2xl border border-[#e7e7ea] bg-white px-6 py-14 text-sm text-[#62666f]">
+          <Loader2 size={18} className="animate-spin text-[#d71920]" />
           Loading categories and brands...
         </div>
       ) : categories.length === 0 ? (
-        <div className="rounded-3xl border border-[#efeae0] bg-white px-6 py-12 text-center text-sm text-[#6b665c]">
+        <div className="rounded-2xl border border-[#e7e7ea] bg-white px-6 py-12 text-center text-sm text-[#62666f]">
           No active categories are available.
         </div>
       ) : (
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid gap-4 sm:gap-5 lg:grid-cols-2">
           {categories.map((category) => {
             const categoryBrands = brands.filter(
               (brand) =>
@@ -213,47 +219,48 @@ const Categories = () => {
             return (
               <section
                 key={category._id}
-                className="overflow-hidden rounded-3xl border border-[#efeae0] bg-white shadow-[0_1px_2px_rgba(20,16,8,0.04),0_14px_34px_-22px_rgba(20,16,8,0.18)]"
+                className="overflow-hidden rounded-2xl border border-[#e7e7ea] bg-white shadow-[0_2px_8px_rgba(23,23,26,0.05)]"
               >
-                <div className="flex items-center justify-between gap-3 border-b border-[#f1ede2] bg-[#fbfaf6] px-5 py-5 sm:px-6">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9a7424]">
+                <div className="h-[3px] bg-[#d71920]" aria-hidden="true" />
+                <div className="flex items-center justify-between gap-3 border-b border-[#ededf0] bg-[#fafafa] px-4 py-4 sm:px-6 sm:py-5">
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6b6f78]">
                       Category
                     </p>
-                    <h2 className="jj-serif mt-1 text-xl text-[#14110a]">
+                    <h2 className="mt-1 truncate text-lg font-bold tracking-tight text-[#17171a] sm:text-xl">
                       {category.name}
                     </h2>
                   </div>
-                  <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#6b665c] ring-1 ring-[#e9e3d7]">
+                  <span className="shrink-0 whitespace-nowrap rounded-md border border-[#e4e4e7] bg-white px-2.5 py-1 text-xs font-semibold text-[#45474e]">
                     {categoryBrands.filter((brand) => brand.isActive).length} active
                   </span>
                 </div>
 
-                <div className="divide-y divide-[#f1ede2] px-5 sm:px-6">
+                <div className="divide-y divide-[#ededf0] px-4 sm:px-6">
                   {categoryBrands.length === 0 ? (
-                    <p className="py-6 text-sm text-[#8a8478]">
+                    <p className="py-6 text-sm text-[#80848d]">
                       No brands have been added to this category yet.
                     </p>
                   ) : (
                     categoryBrands.map((brand) => (
                       <div
                         key={brand._id}
-                        className="flex flex-wrap items-center justify-between gap-3 py-4"
+                        className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between"
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <span
                             className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-                              brand.isActive ? "bg-emerald-500" : "bg-slate-300"
+                              brand.isActive ? "bg-emerald-500" : "bg-neutral-300"
                             }`}
                           />
-                          <div>
-                            <p className="font-semibold text-[#14110a]">{brand.name}</p>
-                            <p className="text-xs text-[#8a8478]">
+                          <div className="min-w-0">
+                            <p className="truncate font-semibold text-[#17171a]">{brand.name}</p>
+                            <p className="text-xs text-[#80848d]">
                               {brand.isActive ? "Active" : "Inactive"}
                             </p>
                           </div>
                         </div>
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() => {
@@ -267,7 +274,7 @@ const Categories = () => {
                               setBrandName(brand.name);
                               setFormError("");
                             }}
-                            className="inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-[#6b665c] transition hover:bg-[#f6f3ea] hover:text-[#14110a]"
+                            className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#e4e4e7] px-3 text-xs font-semibold text-[#27282d] transition hover:border-[#17171a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920] sm:flex-none"
                           >
                             <Pencil size={14} />
                             Edit
@@ -275,7 +282,11 @@ const Categories = () => {
                           <button
                             type="button"
                             onClick={() => void toggleBrand(brand)}
-                            className="h-9 rounded-lg px-3 text-xs font-semibold text-[#8b6722] transition hover:bg-[#fbf5e6]"
+                            className={`h-10 flex-1 rounded-lg border px-3 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920] sm:flex-none ${
+                              brand.isActive
+                                ? "border-[#e4e4e7] text-[#27282d] hover:border-[#17171a]"
+                                : "border-[#d71920]/30 text-[#b5141a] hover:bg-[#d71920]/[0.06]"
+                            }`}
                           >
                             {brand.isActive ? "Deactivate" : "Activate"}
                           </button>
@@ -283,7 +294,7 @@ const Categories = () => {
                             type="button"
                             onClick={() => void deleteBrand(brand)}
                             aria-label={`Delete ${brand.name}`}
-                            className="flex h-9 w-9 items-center justify-center rounded-lg text-[#8a8478] transition hover:bg-red-50 hover:text-red-600"
+                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#e4e4e7] text-[#6b6f78] transition hover:border-[#d71920] hover:bg-[#d71920] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920]"
                           >
                             <Trash2 size={15} />
                           </button>
@@ -293,7 +304,7 @@ const Categories = () => {
                   )}
                 </div>
 
-                <div className="border-t border-[#f1ede2] p-5 sm:px-6">
+                <div className="border-t border-[#ededf0] p-4 sm:px-6 sm:py-5">
                   <button
                     type="button"
                     onClick={() => {
@@ -302,7 +313,7 @@ const Categories = () => {
                       setFormCategory(category.type);
                       setFormError("");
                     }}
-                    className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#d9c89e] bg-white px-4 text-sm font-semibold text-[#71571f] transition hover:bg-[#fffaf0]"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#17171a] px-4 text-sm font-semibold text-white transition hover:bg-[#d71920] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920] sm:w-auto"
                   >
                     <Plus size={16} />
                     Add {category.type === "commercial" ? "Commercial Vehicle" : "Car"} Brand
@@ -316,7 +327,7 @@ const Categories = () => {
 
       {(formCategory || editingBrand) && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#14110a]/45 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#111113]/60 backdrop-blur-sm sm:items-center sm:p-4"
           role="presentation"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget && !saving) closeForm();
@@ -324,15 +335,15 @@ const Categories = () => {
         >
           <form
             onSubmit={submitBrand}
-            className="w-full max-w-md rounded-3xl border border-[#efeae0] bg-white p-6 shadow-2xl sm:p-8"
+            className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-[#e7e7ea] border-t-[3px] border-t-[#d71920] bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-2xl sm:p-7"
             aria-labelledby="brand-modal-title"
           >
             <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9a7424]">
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#d71920]">
                   Brand management
                 </p>
-                <h2 id="brand-modal-title" className="jj-serif mt-1 text-2xl text-[#14110a]">
+                <h2 id="brand-modal-title" className="mt-1 text-xl font-bold tracking-tight text-[#17171a] sm:text-2xl">
                   {editingBrand ? "Edit Brand" : `Add ${formCategory === "commercial" ? "Commercial Vehicle" : "Car"} Brand`}
                 </h2>
               </div>
@@ -341,12 +352,12 @@ const Categories = () => {
                 onClick={closeForm}
                 disabled={saving}
                 aria-label="Close"
-                className="flex h-9 w-9 items-center justify-center rounded-full text-[#8a8478] transition hover:bg-[#f6f3ea]"
+                className="-mr-1.5 -mt-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#6b6f78] transition hover:bg-[#f1f1f3] hover:text-[#17171a] disabled:opacity-50"
               >
-                <X size={18} />
+                <X size={20} />
               </button>
             </div>
-            <label className="mt-6 block text-sm font-semibold text-[#14110a]">
+            <label className="mt-5 block text-sm font-semibold text-[#17171a]">
               Brand name
               <input
                 autoFocus
@@ -355,27 +366,27 @@ const Categories = () => {
                 value={brandName}
                 onChange={(event) => setBrandName(event.target.value)}
                 placeholder="e.g. Volvo"
-                className="mt-2 h-12 w-full rounded-xl border border-[#e6e1d6] bg-[#fdfcf9] px-4 text-sm outline-none transition focus:border-[#c9a050] focus:bg-white focus:ring-4 focus:ring-[#c9a050]/15"
+                className="mt-2 h-12 w-full rounded-xl border border-[#e4e4e7] bg-white px-4 text-base font-normal outline-none transition placeholder:text-[#9a9da5] focus:border-[#17171a] focus:ring-2 focus:ring-[#d71920]/20 sm:text-sm"
               />
             </label>
             {formError && (
-              <p role="alert" className="mt-3 text-sm text-red-600">
+              <p role="alert" className="mt-3 text-sm font-medium text-red-700">
                 {formError}
               </p>
             )}
-            <div className="mt-6 flex justify-end gap-3">
+            <div className="mt-6 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end sm:gap-3">
               <button
                 type="button"
                 onClick={closeForm}
                 disabled={saving}
-                className="h-11 rounded-xl border border-[#e6e1d6] px-4 text-sm font-semibold text-[#4d493f] transition hover:bg-[#faf8f3] disabled:opacity-60"
+                className="h-11 w-full rounded-xl border border-[#e4e4e7] px-4 text-sm font-semibold text-[#27282d] transition hover:border-[#17171a] disabled:opacity-60 sm:w-auto"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving || !brandName.trim()}
-                className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#14110a] px-5 text-sm font-semibold text-white transition hover:bg-[#2a251a] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#d71920] px-5 text-sm font-semibold text-white transition hover:bg-[#b5141a] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
               >
                 {saving && <Loader2 size={16} className="animate-spin" />}
                 {editingBrand ? "Save changes" : "Add Brand"}
