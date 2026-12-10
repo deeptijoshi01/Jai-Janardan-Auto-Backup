@@ -35,6 +35,8 @@ import {
   type VehicleCategoryType,
 } from "../types/categoryBrand";
 
+/* Palette (from logo): red #d71920 · red dark #b01017 · black #15171c · white · grey #f4f5f7 */
+
 interface ImagePreview {
   file: File;
   preview: string;
@@ -75,7 +77,7 @@ const transmissions = ["Manual", "Automatic", "Other"];
 const statusOptions: { value: VehicleStatus; dot: string }[] = [
   { value: "Available", dot: "bg-emerald-500" },
   { value: "Reserved", dot: "bg-sky-500" },
-  { value: "Sold", dot: "bg-rose-500" },
+  { value: "Sold", dot: "bg-[#15171c]" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -83,8 +85,9 @@ const statusOptions: { value: VehicleStatus; dot: string }[] = [
 /* ------------------------------------------------------------------ */
 
 const styles = `
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap');
-.jj-serif { font-family: 'Fraunces', Georgia, serif; }
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+.jj-head { font-family: 'Archivo', 'Inter', system-ui, sans-serif; }
+.jj-page { font-family: 'Inter', system-ui, sans-serif; }
 
 @keyframes jj-rise { from { opacity:0; transform:translateY(14px) } to { opacity:1; transform:none } }
 @keyframes jj-pop  { 0% { transform:scale(.5); opacity:0 } 70% { transform:scale(1.15) } 100% { transform:scale(1); opacity:1 } }
@@ -97,10 +100,13 @@ const styles = `
 `;
 
 const card =
-  "rounded-3xl border border-[#efeae0] bg-white shadow-[0_1px_2px_rgba(20,16,8,0.04),0_14px_34px_-22px_rgba(20,16,8,0.18)]";
+  "rounded-3xl border border-black/10 bg-white shadow-[0_1px_2px_rgba(21,23,28,0.04),0_14px_34px_-22px_rgba(21,23,28,0.25)]";
 
 const fieldBase =
-  "w-full rounded-xl border border-[#e6e1d6] bg-[#fdfcf9] text-base text-[#14110a] outline-none transition placeholder:text-[#a39d90] focus:border-[#c9a050] focus:bg-white focus:ring-4 focus:ring-[#c9a050]/15 sm:text-sm";
+  "w-full rounded-xl border border-black/15 bg-[#f4f5f7] text-base text-[#15171c] outline-none transition placeholder:text-[#15171c]/40 focus:border-[#d71920] focus:bg-white focus:ring-4 focus:ring-[#d71920]/10 sm:text-sm";
+
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920]";
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
@@ -964,14 +970,14 @@ const AddVehicle = () => {
   ];
 
   return (
-    <div className="mx-auto max-w-5xl pb-4">
+    <div className="jj-page mx-auto max-w-5xl pb-4">
       <style>{styles}</style>
 
       {/* ================= HEADER ================= */}
       <header className="jj-rise mb-6 sm:mb-8">
         <Link
           to="/admin"
-          className="inline-flex h-10 items-center gap-2 rounded-full border border-[#e6e1d6] bg-white px-4 text-sm font-medium text-[#4d493f] shadow-sm transition hover:border-[#e0b866] hover:text-[#14110a]"
+          className={`inline-flex h-10 items-center gap-2 rounded-full border border-black/10 bg-white px-4 text-sm font-medium text-[#15171c]/75 shadow-sm transition hover:border-[#d71920] hover:text-[#d71920] ${focusRing}`}
         >
           <ArrowLeft size={16} />
           Dashboard
@@ -979,21 +985,24 @@ const AddVehicle = () => {
 
         <div className="mt-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-sm font-semibold text-[#9a7424]">
-              Inventory management
-            </p>
+            <div className="flex items-center gap-2.5">
+              <span className="h-1 w-6 -skew-x-[28deg] bg-[#d71920]" />
+              <p className="text-sm font-semibold text-[#d71920]">
+                Inventory management
+              </p>
+            </div>
 
-            <h1 className="jj-serif mt-1 text-[2rem] leading-tight text-[#14110a] sm:text-4xl">
+            <h1 className="jj-head mt-1.5 text-[1.75rem] font-extrabold leading-tight tracking-tight text-[#15171c] sm:text-4xl">
               Add vehicle
             </h1>
 
-            <p className="mt-2 max-w-xl text-sm leading-6 text-[#6b665c]">
+            <p className="mt-2 max-w-xl text-sm leading-6 text-[#15171c]/60">
               Add a commercial vehicle to your inventory with complete
               specifications and photos.
             </p>
           </div>
 
-          <div className="hidden items-center gap-2 rounded-xl border border-[#efeae0] bg-white px-4 py-3 text-xs font-medium text-[#6b665c] shadow-sm sm:flex">
+          <div className="hidden items-center gap-2 rounded-xl border border-black/10 bg-white px-4 py-3 text-xs font-medium text-[#15171c]/65 shadow-sm sm:flex">
             <CheckCircle2 size={16} className="text-emerald-600" />
             All changes are saved securely
           </div>
@@ -1005,14 +1014,14 @@ const AddVehicle = () => {
         {error && (
           <div
             role="alert"
-            className="mb-5 flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-4 sm:px-5"
+            className="mb-5 flex items-start gap-3 rounded-2xl border border-[#d71920]/25 bg-[#d71920]/[0.06] px-4 py-4 sm:px-5"
           >
-            <AlertCircle size={20} className="mt-0.5 shrink-0 text-red-500" />
+            <AlertCircle size={20} className="mt-0.5 shrink-0 text-[#d71920]" />
             <div>
-              <p className="text-sm font-semibold text-red-700">
+              <p className="text-sm font-semibold text-[#a30f16]">
                 Unable to add vehicle
               </p>
-              <p className="mt-1 text-sm text-red-600">{error}</p>
+              <p className="mt-1 text-sm text-[#a30f16]/85">{error}</p>
             </div>
           </div>
         )}
@@ -1040,7 +1049,7 @@ const AddVehicle = () => {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {/* Upload box */}
             {images.length < 8 && (
-              <label className="group relative flex aspect-[4/3] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#dcd3bd] bg-[#fdfaf2] p-4 text-center transition hover:border-[#c9a050] hover:bg-[#fbf5e6] focus-within:border-[#c9a050]">
+              <label className="group relative flex aspect-[4/3] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-black/20 bg-[#f4f5f7] p-4 text-center transition hover:border-[#d71920] hover:bg-[#d71920]/[0.04] focus-within:border-[#d71920]">
                 <input
                   type="file"
                   accept="image/*"
@@ -1049,17 +1058,17 @@ const AddVehicle = () => {
                   className="sr-only"
                 />
 
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#9a7424] shadow-sm ring-1 ring-[#eadfc6] transition group-hover:scale-105">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#d71920] shadow-sm ring-1 ring-black/10 transition group-hover:scale-105">
                   <UploadCloud size={23} />
                 </div>
 
-                <p className="mt-3 text-sm font-semibold text-[#14110a]">
+                <p className="mt-3 text-sm font-semibold text-[#15171c]">
                   Upload images
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#8a8478]">
+                <p className="mt-0.5 text-[11px] text-[#15171c]/55">
                   PNG, JPG, WEBP
                 </p>
-                <p className="mt-2 text-[11px] font-medium text-[#9a7424]">
+                <p className="mt-2 text-[11px] font-semibold text-[#d71920]">
                   Tap to browse
                 </p>
               </label>
@@ -1070,9 +1079,9 @@ const AddVehicle = () => {
               return (
                 <div
                   key={`${image.originalFile.name}-${index}`}
-                  className="min-w-0 overflow-hidden rounded-2xl border border-[#efeae0] bg-white shadow-sm"
+                  className="min-w-0 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm"
                 >
-                  <div className="group relative aspect-[4/3] overflow-hidden bg-[#f1ede2]">
+                  <div className="group relative aspect-[4/3] overflow-hidden bg-[#eceef1]">
                     <img
                       src={image.preview}
                       alt={`Vehicle ${index + 1}`}
@@ -1082,13 +1091,13 @@ const AddVehicle = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/10" />
 
                     {index === 0 && (
-                      <span className="absolute left-2.5 top-2.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#14110a] shadow-sm">
+                      <span className="absolute left-2.5 top-2.5 rounded-full bg-[#d71920] px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm">
                         Main image
                       </span>
                     )}
 
                     {image.blurApplied && (
-                      <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full bg-emerald-700/90 px-2 py-1 text-[10px] font-semibold text-white">
+                      <span className="absolute bottom-7 left-2 inline-flex items-center gap-1 rounded-full bg-emerald-700/90 px-2 py-1 text-[10px] font-semibold text-white">
                         <ShieldCheck size={12} />
                         Plate hidden
                       </span>
@@ -1098,7 +1107,7 @@ const AddVehicle = () => {
                       type="button"
                       onClick={() => removeImage(index)}
                       disabled={isApplyingBlur}
-                      className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition hover:bg-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60"
+                      className="absolute right-2 top-2 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition hover:bg-[#d71920] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-60 sm:h-9 sm:w-9"
                       aria-label={`Remove image ${index + 1}`}
                     >
                       <X size={16} />
@@ -1111,13 +1120,13 @@ const AddVehicle = () => {
 
                   <div className="space-y-3 p-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-[#4d493f]">
+                      <span className="text-xs font-semibold text-[#15171c]/75">
                         Hide Number Plate?
                       </span>
                       <div
                         role="group"
                         aria-label={`Hide number plate in image ${index + 1}`}
-                        className="inline-flex rounded-lg border border-[#e6e1d6] bg-[#f8f6f1] p-0.5"
+                        className="inline-flex rounded-lg border border-black/10 bg-[#f4f5f7] p-0.5"
                       >
                         {[false, true].map((hide) => (
                           <button
@@ -1126,10 +1135,12 @@ const AddVehicle = () => {
                             aria-pressed={image.hideNumberPlate === hide}
                             disabled={isSaving || isUploading || isApplyingBlur}
                             onClick={() => toggleNumberPlatePrivacy(index, hide)}
-                            className={`min-w-12 rounded-md px-3 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+                            className={`min-w-12 rounded-md px-3 py-2 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 sm:py-1.5 ${
                               image.hideNumberPlate === hide
-                                ? "bg-white text-[#14110a] shadow-sm ring-1 ring-[#e6e1d6]"
-                                : "text-[#797368] hover:text-[#14110a]"
+                                ? hide
+                                  ? "bg-[#d71920] text-white shadow-sm"
+                                  : "bg-white text-[#15171c] shadow-sm ring-1 ring-black/10"
+                                : "text-[#15171c]/55 hover:text-[#15171c]"
                             }`}
                           >
                             {hide ? "Yes" : "No"}
@@ -1147,7 +1158,7 @@ const AddVehicle = () => {
                             setEditingImageIndex(index);
                             setEditorImageSize({ width: 0, height: 0 });
                           }}
-                          className="inline-flex h-9 items-center justify-center rounded-lg border border-[#e6e1d6] bg-white px-3 text-xs font-semibold text-[#4d493f] transition hover:border-[#c9a050] hover:bg-[#fdfaf2] disabled:cursor-not-allowed disabled:opacity-60"
+                          className="inline-flex h-10 w-full items-center justify-center rounded-lg border border-black/15 bg-white px-3 text-xs font-semibold text-[#15171c]/80 transition hover:border-[#d71920] hover:text-[#d71920] disabled:cursor-not-allowed disabled:opacity-60 sm:h-9 sm:w-auto"
                         >
                           {image.blurApplied ? "Adjust Number Plate Blur" : "Select Number Plate"}
                         </button>
@@ -1165,7 +1176,7 @@ const AddVehicle = () => {
           </div>
 
           {images.length === 0 && (
-            <p className="mt-4 flex items-center gap-2 text-xs text-[#8a8478]">
+            <p className="mt-4 flex items-center gap-2 text-xs text-[#15171c]/55">
               <ImagePlus size={15} />
               Clear, well-lit photos help vehicles sell faster.
             </p>
@@ -1216,7 +1227,7 @@ const AddVehicle = () => {
                     setIsBrandModalOpen(true);
                   }}
                   disabled={isSavingBrand || isSaving}
-                  className="mb-0.5 inline-flex h-12 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#d9c89e] bg-white px-3 text-xs font-semibold text-[#71571f] transition hover:bg-[#fffaf0] disabled:cursor-not-allowed disabled:opacity-60 sm:px-4 sm:text-sm"
+                  className={`mb-0.5 inline-flex h-12 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#d71920]/40 bg-white px-3 text-xs font-semibold text-[#d71920] transition hover:bg-[#d71920]/[0.05] disabled:cursor-not-allowed disabled:opacity-60 sm:px-4 sm:text-sm ${focusRing}`}
                 >
                   <Plus size={15} />
                   {category === "commercial"
@@ -1259,7 +1270,7 @@ const AddVehicle = () => {
             />
           </div>
           {categoryBrandError && (
-            <p role="alert" className="mt-3 text-sm text-red-600">
+            <p role="alert" className="mt-3 text-sm text-[#d71920]">
               {categoryBrandError}
             </p>
           )}
@@ -1329,16 +1340,16 @@ const AddVehicle = () => {
             <div>
               <label
                 htmlFor={locationId}
-                className="mb-2 block text-sm font-semibold text-[#14110a]"
+                className="mb-2 block text-sm font-semibold text-[#15171c]"
               >
                 Location
-                <span className="ml-1 text-red-500">*</span>
+                <span className="ml-1 text-[#d71920]">*</span>
               </label>
 
               <div className="relative">
                 <MapPin
                   size={17}
-                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#a39d90]"
+                  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#15171c]/40"
                 />
                 <input
                   id={locationId}
@@ -1353,14 +1364,14 @@ const AddVehicle = () => {
 
             {/* Status – segmented */}
             <div className="md:col-span-2">
-              <span className="mb-2 block text-sm font-semibold text-[#14110a]">
+              <span className="mb-2 block text-sm font-semibold text-[#15171c]">
                 Status
               </span>
 
               <div
                 role="radiogroup"
                 aria-label="Vehicle status"
-                className="grid grid-cols-3 gap-2 rounded-2xl bg-[#f6f3ea] p-1.5"
+                className="grid grid-cols-3 gap-2 rounded-2xl bg-[#f4f5f7] p-1.5"
               >
                 {statusOptions.map((option) => {
                   const active = status === option.value;
@@ -1371,10 +1382,10 @@ const AddVehicle = () => {
                       role="radio"
                       aria-checked={active}
                       onClick={() => setStatus(option.value)}
-                      className={`flex h-11 items-center justify-center gap-2 rounded-xl text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a050] ${
+                      className={`flex h-11 items-center justify-center gap-2 rounded-xl text-sm font-semibold transition ${focusRing} ${
                         active
-                          ? "bg-white text-[#14110a] shadow-[0_6px_16px_-8px_rgba(20,16,8,0.35)] ring-1 ring-[#e6e1d6]"
-                          : "text-[#6b665c] hover:text-[#14110a]"
+                          ? "bg-white text-[#15171c] shadow-[0_6px_16px_-8px_rgba(21,23,28,0.4)] ring-1 ring-[#d71920]/50"
+                          : "text-[#15171c]/60 hover:text-[#15171c]"
                       }`}
                     >
                       <span className={`h-2 w-2 rounded-full ${option.dot}`} />
@@ -1386,13 +1397,13 @@ const AddVehicle = () => {
             </div>
 
             <div className="md:col-span-2">
-              <label className="flex items-center justify-between gap-3 rounded-2xl border border-[#efeae0] bg-[#fbfaf6] p-3.5 text-sm font-semibold text-[#14110a] shadow-sm sm:justify-start">
+              <label className="flex items-center justify-between gap-3 rounded-2xl border border-black/10 bg-[#f4f5f7] p-3.5 text-sm font-semibold text-[#15171c] shadow-sm sm:justify-start">
                 <span className="flex flex-col gap-1 sm:flex-row sm:items-center">
                   <span className="inline-flex items-center gap-2">
                     <span className="text-lg" aria-hidden="true">⭐</span>
                     Best Seller
                   </span>
-                  <span className="text-xs font-medium text-[#8a8478] sm:ml-1">
+                  <span className="text-xs font-medium text-[#15171c]/55 sm:ml-1">
                     Show this vehicle in the Best Selling Vehicles section on Home.
                   </span>
                 </span>
@@ -1400,7 +1411,7 @@ const AddVehicle = () => {
                   type="checkbox"
                   checked={isBestSeller}
                   onChange={(event) => setIsBestSeller(event.target.checked)}
-                  className="h-5 w-5 accent-[#c9a050]"
+                  className="h-5 w-5 shrink-0 accent-[#d71920]"
                 />
               </label>
             </div>
@@ -1426,16 +1437,16 @@ const AddVehicle = () => {
             className={`${fieldBase} resize-none px-4 py-3 leading-6`}
           />
 
-          <p className="mt-2 text-right text-xs text-[#a39d90]">
+          <p className="mt-2 text-right text-xs text-[#15171c]/45">
             {description.length} characters
           </p>
         </Section>
 
         {/* ================= ACTIONS ================= */}
-        <div className="sticky bottom-3 z-20 flex gap-3 rounded-2xl border border-[#e6e1d6] bg-white/90 p-3 shadow-[0_18px_40px_-16px_rgba(20,16,8,0.35)] backdrop-blur-md sm:static sm:justify-end sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none">
+        <div className="sticky bottom-3 z-20 flex gap-3 rounded-2xl border border-black/10 bg-white/95 p-3 shadow-[0_18px_40px_-16px_rgba(21,23,28,0.4)] backdrop-blur-md sm:static sm:justify-end sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none sm:backdrop-blur-none">
           <Link
             to="/admin"
-            className="inline-flex h-12 flex-1 items-center justify-center rounded-xl border border-[#e6e1d6] bg-white px-6 text-sm font-semibold text-[#4d493f] transition hover:bg-[#faf8f3] sm:flex-none"
+            className={`inline-flex h-12 flex-1 items-center justify-center rounded-xl border border-black/15 bg-white px-6 text-sm font-semibold text-[#15171c]/75 transition hover:bg-[#f4f5f7] sm:flex-none ${focusRing}`}
           >
             Cancel
           </Link>
@@ -1443,7 +1454,7 @@ const AddVehicle = () => {
           <button
             type="submit"
             disabled={isSaving || isUploading}
-            className="inline-flex h-12 flex-[2] items-center justify-center gap-2 rounded-xl bg-[#14110a] px-7 text-sm font-semibold text-white shadow-[0_12px_26px_-10px_rgba(20,17,10,0.7)] ring-1 ring-[#c9a050]/40 transition hover:bg-[#2a251a] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none"
+            className={`inline-flex h-12 flex-[2] items-center justify-center gap-2 rounded-xl bg-[#d71920] px-7 text-sm font-semibold text-white shadow-[0_12px_26px_-10px_rgba(215,25,32,0.7)] transition hover:bg-[#b01017] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none ${focusRing}`}
           >
             {isUploading ? (
               <>
@@ -1457,7 +1468,7 @@ const AddVehicle = () => {
               </>
             ) : (
               <>
-                <Save size={18} className="text-[#e0b866]" />
+                <Save size={18} />
                 Add vehicle
               </>
             )}
@@ -1469,10 +1480,10 @@ const AddVehicle = () => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="number-plate-editor-title"
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#080d16]/90 p-2 backdrop-blur-sm sm:p-5"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#15171c]/90 p-2 backdrop-blur-sm sm:p-5"
         >
-          <div className="flex h-[calc(100dvh-1rem)] w-full max-w-7xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#f8f7f3] shadow-2xl sm:h-[calc(100dvh-2.5rem)] sm:rounded-3xl">
-            <header className="flex shrink-0 items-center justify-between gap-3 border-b border-[#e9e4d9] px-3 py-3 sm:px-6 sm:py-4">
+          <div className="jj-page flex h-[calc(100dvh-1rem)] w-full max-w-7xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-white shadow-2xl sm:h-[calc(100dvh-2.5rem)] sm:rounded-3xl">
+            <header className="flex shrink-0 items-center justify-between gap-3 border-b border-black/10 px-3 py-3 sm:px-6 sm:py-4">
               <button
                 type="button"
                 onClick={() => {
@@ -1480,7 +1491,7 @@ const AddVehicle = () => {
                   selectionGesture.current = null;
                 }}
                 disabled={isApplyingBlur}
-                className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl px-2.5 text-sm font-semibold text-[#4d493f] transition hover:bg-[#efede6] disabled:cursor-not-allowed disabled:opacity-60 sm:px-3"
+                className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl px-2.5 text-sm font-semibold text-[#15171c]/75 transition hover:bg-[#f4f5f7] disabled:cursor-not-allowed disabled:opacity-60 sm:px-3"
               >
                 <X size={17} />
                 <span className="hidden sm:inline">Close</span>
@@ -1489,11 +1500,11 @@ const AddVehicle = () => {
               <div className="min-w-0 text-center">
                 <h2
                   id="number-plate-editor-title"
-                  className="jj-serif truncate text-lg text-[#14110a] sm:text-2xl"
+                  className="jj-head truncate text-lg font-bold text-[#15171c] sm:text-2xl"
                 >
                   Number Plate Privacy
                 </h2>
-                <p className="mt-0.5 hidden text-xs text-[#797368] sm:block">
+                <p className="mt-0.5 hidden text-xs text-[#15171c]/55 sm:block">
                   Image {editingImageIndex + 1} of {images.length}
                 </p>
               </div>
@@ -1501,7 +1512,7 @@ const AddVehicle = () => {
                 type="button"
                 onClick={() => resetNumberPlateBlur(editingImageIndex)}
                 disabled={isApplyingBlur || isSaving || isUploading}
-                className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold text-[#75602f] transition hover:bg-[#efede6] disabled:cursor-not-allowed disabled:opacity-60 sm:px-3 sm:text-sm"
+                className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold text-[#d71920] transition hover:bg-[#d71920]/10 disabled:cursor-not-allowed disabled:opacity-60 sm:px-3 sm:text-sm"
               >
                 <RotateCcw size={15} />
                 Reset
@@ -1509,7 +1520,7 @@ const AddVehicle = () => {
             </header>
 
             <main className="flex min-h-0 flex-1 flex-col px-2 py-2 sm:px-5 sm:py-4">
-              <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-xl bg-[#171b22] sm:rounded-2xl">
+              <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-xl bg-[#15171c] sm:rounded-2xl">
                 <div
                   ref={editorViewportRef}
                   className="absolute inset-2 flex items-center justify-center sm:inset-4"
@@ -1544,7 +1555,7 @@ const AddVehicle = () => {
                     />
                     {activeEditorImage.selection && (
                       <div
-                        className="pointer-events-none absolute border-2 border-[#f0c96b] bg-[#e0b866]/20 shadow-[0_0_0_9999px_rgba(5,8,13,0.42)]"
+                        className="pointer-events-none absolute border-2 border-[#ff3d46] bg-[#d71920]/20 shadow-[0_0_0_9999px_rgba(5,8,13,0.42)]"
                         style={{
                           left: `${activeEditorImage.selection.x * 100}%`,
                           top: `${activeEditorImage.selection.y * 100}%`,
@@ -1556,7 +1567,7 @@ const AddVehicle = () => {
                           <span
                             key={edge}
                             data-resize={edge}
-                            className={`pointer-events-auto absolute h-5 w-5 rounded-full border-2 border-[#75602f] bg-[#fffdf7] shadow-md sm:h-4 sm:w-4 ${position}`}
+                            className={`pointer-events-auto absolute h-5 w-5 rounded-full border-2 border-[#d71920] bg-white shadow-md sm:h-4 sm:w-4 ${position}`}
                           />
                         ))}
                       </div>
@@ -1566,10 +1577,10 @@ const AddVehicle = () => {
               </div>
 
               <div className="flex shrink-0 flex-col gap-3 px-1 pt-3 sm:flex-row sm:items-center sm:justify-between sm:px-1 sm:pt-4">
-                <p className="text-center text-xs leading-5 text-[#70695d] sm:text-left">
+                <p className="text-center text-xs leading-5 text-[#15171c]/60 sm:text-left">
                   Drag to select the plate. Move the box or use its handles to adjust it.
                   {activeEditorImage.selection && !activeEditorHasValidSelection && (
-                    <span className="block text-[#8a6252]">
+                    <span className="block text-[#d71920]">
                       Select an area at least 16 × 16 image pixels.
                     </span>
                   )}
@@ -1579,7 +1590,7 @@ const AddVehicle = () => {
                     type="button"
                     onClick={() => resetNumberPlateSelection(editingImageIndex)}
                     disabled={!activeEditorImage.selection || isApplyingBlur}
-                    className="inline-flex h-10 items-center justify-center gap-1 rounded-xl border border-[#e3ded2] bg-white px-2 text-[11px] font-semibold text-[#5b554a] transition hover:bg-[#f3f0e9] disabled:cursor-not-allowed disabled:opacity-50 sm:px-3 sm:text-xs"
+                    className="inline-flex h-11 items-center justify-center gap-1 rounded-xl border border-black/15 bg-white px-2 text-[11px] font-semibold text-[#15171c]/75 transition hover:bg-[#f4f5f7] disabled:cursor-not-allowed disabled:opacity-50 sm:h-10 sm:px-3 sm:text-xs"
                   >
                     <RotateCcw size={13} />
                     Reset Selection
@@ -1591,7 +1602,7 @@ const AddVehicle = () => {
                       selectionGesture.current = null;
                     }}
                     disabled={isApplyingBlur}
-                    className="inline-flex h-10 items-center justify-center rounded-xl border border-[#e3ded2] bg-white px-3 text-xs font-semibold text-[#4d493f] transition hover:bg-[#f3f0e9] disabled:cursor-not-allowed disabled:opacity-60 sm:px-5"
+                    className="inline-flex h-11 items-center justify-center rounded-xl border border-black/15 bg-white px-3 text-xs font-semibold text-[#15171c]/75 transition hover:bg-[#f4f5f7] disabled:cursor-not-allowed disabled:opacity-60 sm:h-10 sm:px-5"
                   >
                     Cancel
                   </button>
@@ -1604,7 +1615,7 @@ const AddVehicle = () => {
                       isSaving ||
                       isUploading
                     }
-                    className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#75602f] px-3 text-xs font-semibold text-white shadow-sm transition hover:bg-[#5f4d26] disabled:cursor-not-allowed disabled:opacity-50 sm:px-5"
+                    className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-[#d71920] px-3 text-xs font-semibold text-white shadow-sm transition hover:bg-[#b01017] disabled:cursor-not-allowed disabled:opacity-50 sm:h-10 sm:px-5"
                   >
                     {isApplyingBlur ? (
                       <Loader2 size={15} className="animate-spin" />
@@ -1621,7 +1632,7 @@ const AddVehicle = () => {
       )}
       {isBrandModalOpen && category && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#14110a]/45 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#15171c]/55 p-4 backdrop-blur-sm"
           role="presentation"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget && !isSavingBrand) {
@@ -1631,21 +1642,24 @@ const AddVehicle = () => {
         >
           <form
             onSubmit={handleAddBrand}
-            className="w-full max-w-md rounded-3xl border border-[#efeae0] bg-white p-6 shadow-2xl sm:p-8"
+            className="jj-page w-full max-w-md rounded-3xl border border-black/10 bg-white p-5 shadow-2xl sm:p-8"
             aria-labelledby="add-vehicle-brand-title"
           >
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9a7424]">
-              Brand management
-            </p>
+            <div className="flex items-center gap-2.5">
+              <span className="h-1 w-6 -skew-x-[28deg] bg-[#d71920]" />
+              <p className="text-sm font-semibold text-[#d71920]">
+                Brand management
+              </p>
+            </div>
             <h2
               id="add-vehicle-brand-title"
-              className="jj-serif mt-1 text-2xl text-[#14110a]"
+              className="jj-head mt-1.5 text-xl font-extrabold tracking-tight text-[#15171c] sm:text-2xl"
             >
               {category === "commercial"
                 ? "Add Commercial Vehicle Brand"
                 : "Add Car Brand"}
             </h2>
-            <label className="mt-6 block text-sm font-semibold text-[#14110a]">
+            <label className="mt-6 block text-sm font-semibold text-[#15171c]">
               Brand Name
               <input
                 autoFocus
@@ -1658,7 +1672,7 @@ const AddVehicle = () => {
               />
             </label>
             {brandModalError && (
-              <p role="alert" className="mt-3 text-sm text-red-600">
+              <p role="alert" className="mt-3 text-sm text-[#d71920]">
                 {brandModalError}
               </p>
             )}
@@ -1667,14 +1681,14 @@ const AddVehicle = () => {
                 type="button"
                 onClick={() => setIsBrandModalOpen(false)}
                 disabled={isSavingBrand}
-                className="h-11 rounded-xl border border-[#e6e1d6] px-4 text-sm font-semibold text-[#4d493f] transition hover:bg-[#faf8f3] disabled:opacity-60"
+                className="h-11 rounded-xl border border-black/15 px-4 text-sm font-semibold text-[#15171c]/75 transition hover:bg-[#f4f5f7] disabled:opacity-60"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isSavingBrand || !newBrandName.trim()}
-                className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#14110a] px-5 text-sm font-semibold text-white transition hover:bg-[#2a251a] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#d71920] px-5 text-sm font-semibold text-white transition hover:bg-[#b01017] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSavingBrand && <Loader2 size={16} className="animate-spin" />}
                 Add Brand
@@ -1709,23 +1723,23 @@ const Section = ({
   children,
 }: SectionProps) => (
   <section className={`jj-rise ${card} overflow-hidden`} style={{ animationDelay: delay }}>
-    <div className="flex items-start justify-between gap-3 border-b border-[#f1ede2] px-4 py-4 sm:px-8 sm:py-5">
+    <div className="flex items-start justify-between gap-3 border-b border-black/10 px-4 py-4 sm:px-8 sm:py-5">
       <div className="flex items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fbf1dc] text-[#9a7424]">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#d71920]/10 text-[#d71920]">
           {icon}
         </span>
         <div>
-          <h2 className="jj-serif text-lg leading-tight text-[#14110a] sm:text-xl">
+          <h2 className="jj-head text-lg font-bold leading-tight text-[#15171c] sm:text-xl">
             {title}
           </h2>
-          <p className="mt-0.5 text-xs leading-5 text-[#8a8478] sm:text-sm">
+          <p className="mt-0.5 text-xs leading-5 text-[#15171c]/55 sm:text-sm">
             {subtitle}
           </p>
         </div>
       </div>
 
       {badge && (
-        <span className="hidden shrink-0 rounded-full bg-[#f6f3ea] px-3 py-1.5 text-xs font-semibold text-[#6b665c] sm:inline-block">
+        <span className="hidden shrink-0 rounded-full bg-[#f4f5f7] px-3 py-1.5 text-xs font-semibold text-[#15171c]/65 sm:inline-block">
           {badge}
         </span>
       )}
@@ -1733,7 +1747,7 @@ const Section = ({
 
     <div className="p-4 sm:p-8">
       {badge && (
-        <p className="mb-3 text-xs font-medium text-[#8a8478] sm:hidden">
+        <p className="mb-3 text-xs font-medium text-[#15171c]/55 sm:hidden">
           {badge}
         </p>
       )}
@@ -1781,14 +1795,14 @@ const InputField = ({
 
   return (
     <div className={className}>
-      <label htmlFor={id} className="mb-2 block text-sm font-semibold text-[#14110a]">
+      <label htmlFor={id} className="mb-2 block text-sm font-semibold text-[#15171c]">
         {label}
-        {required && <span className="ml-1 text-red-500">*</span>}
+        {required && <span className="ml-1 text-[#d71920]">*</span>}
       </label>
 
       <div className="relative">
         {prefix && (
-          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-[#9a7424]">
+          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-[#d71920]">
             {prefix}
           </span>
         )}
@@ -1806,13 +1820,13 @@ const InputField = ({
         />
 
         {suffix && (
-          <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-[#a39d90]">
+          <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs font-medium text-[#15171c]/45">
             {suffix}
           </span>
         )}
       </div>
 
-      {hint && <p className="mt-1.5 text-xs font-medium text-[#9a7424]">{hint}</p>}
+      {hint && <p className="mt-1.5 text-xs font-semibold text-[#d71920]">{hint}</p>}
     </div>
   );
 };
@@ -1849,9 +1863,9 @@ const SelectField = ({
 
   return (
     <div>
-      <label htmlFor={id} className="mb-2 block text-sm font-semibold text-[#14110a]">
+      <label htmlFor={id} className="mb-2 block text-sm font-semibold text-[#15171c]">
         {label}
-        {required && <span className="ml-1 text-red-500">*</span>}
+        {required && <span className="ml-1 text-[#d71920]">*</span>}
       </label>
 
       <div className="relative">
@@ -1861,7 +1875,7 @@ const SelectField = ({
           onChange={(e) => onChange(e.target.value)}
           disabled={disabled}
           className={`${fieldBase} h-12 appearance-none pl-4 pr-11 disabled:cursor-not-allowed disabled:opacity-60 ${
-            value === "" ? "text-[#a39d90]" : ""
+            value === "" ? "text-[#15171c]/40" : ""
           }`}
         >
           {placeholder && (
@@ -1871,7 +1885,7 @@ const SelectField = ({
           )}
 
           {normalizedOptions.map((option) => (
-            <option key={option.value} value={option.value} className="text-[#14110a]">
+            <option key={option.value} value={option.value} className="text-[#15171c]">
               {option.label}
             </option>
           ))}
@@ -1879,7 +1893,7 @@ const SelectField = ({
 
         <ChevronDown
           size={18}
-          className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#8a8478]"
+          className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#15171c]/50"
         />
       </div>
     </div>

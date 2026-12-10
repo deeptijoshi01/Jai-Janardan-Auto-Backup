@@ -24,6 +24,8 @@ import bg2 from "../assets/admindashboard/bg2.webp";
 import { adminFetch } from "../services/adminAuth";
 import { API_BASE_URL } from "../config/api";
 
+/* Palette (from logo): red #d71920 · red dark #b01017 · black #15171c · white · grey #f4f5f7 */
+
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
 /* ------------------------------------------------------------------ */
@@ -87,8 +89,9 @@ const ROUTES = {
 /* ------------------------------------------------------------------ */
 
 const styles = `
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap');
-.jj-serif { font-family: 'Fraunces', Georgia, serif; }
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+.jj-head { font-family: 'Archivo', 'Inter', system-ui, sans-serif; }
+.jj-dash { font-family: 'Inter', system-ui, sans-serif; }
 
 @keyframes jj-rise  { from { opacity:0; transform:translateY(14px) } to { opacity:1; transform:none } }
 @keyframes jj-line  { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
@@ -109,12 +112,15 @@ const styles = `
 `;
 
 const card =
-  "rounded-2xl border border-[#efeae0] bg-white shadow-[0_1px_2px_rgba(20,16,8,0.04),0_14px_34px_-22px_rgba(20,16,8,0.18)]";
+  "rounded-2xl border border-black/10 bg-white shadow-[0_1px_2px_rgba(21,23,28,0.04),0_14px_34px_-22px_rgba(21,23,28,0.25)]";
+
+const pillBtn =
+  "flex h-10 w-10 items-center justify-center rounded-lg bg-[#f4f5f7] text-[#15171c]/70 transition hover:bg-[#d71920]/10 hover:text-[#d71920] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920] sm:h-9 sm:w-9";
 
 const SERIES = [
-  { key: "total", label: "Total", color: "#1c1a16" },
-  { key: "available", label: "Available", color: "#c9a050" },
-  { key: "sold", label: "Sold", color: "#22a55b" },
+  { key: "total", label: "Total", color: "#d71920" },
+  { key: "available", label: "Available", color: "#16a34a" },
+  { key: "sold", label: "Sold", color: "#15171c" },
   { key: "reserved", label: "Reserved", color: "#3b82f6" },
 ] as const;
 
@@ -163,7 +169,7 @@ const statusPill = (status: Vehicle["status"]) => {
     case "Available":
       return "bg-emerald-50 text-emerald-700 ring-emerald-100";
     case "Sold":
-      return "bg-rose-50 text-rose-600 ring-rose-100";
+      return "bg-[#15171c]/[0.06] text-[#15171c] ring-black/10";
     case "Reserved":
       return "bg-sky-50 text-sky-700 ring-sky-100";
     default:
@@ -174,7 +180,7 @@ const statusPill = (status: Vehicle["status"]) => {
 const enquiryPill = (status?: string) => {
   switch (status) {
     case "New":
-      return "bg-amber-50 text-amber-700";
+      return "bg-[#d71920]/10 text-[#d71920]";
     case "Contacted":
       return "bg-sky-50 text-sky-700";
     case "Interested":
@@ -344,8 +350,8 @@ const AdminDashboard = () => {
   const R = 62;
   const C = 2 * Math.PI * R;
   const donutData = [
-    { label: "Available", value: statistics.available, color: "#c9a050" },
-    { label: "Sold", value: statistics.sold, color: "#22a55b" },
+    { label: "Available", value: statistics.available, color: "#16a34a" },
+    { label: "Sold", value: statistics.sold, color: "#15171c" },
     { label: "Reserved", value: statistics.reserved, color: "#3b82f6" },
   ];
   let acc = 0;
@@ -361,7 +367,7 @@ const AdminDashboard = () => {
       title: "Total Vehicles",
       value: statistics.total,
       icon: Truck,
-      tint: "bg-[#fbf1dc] text-[#b98a32]",
+      tint: "bg-[#d71920]/10 text-[#d71920]",
       badge: statistics.recent > 0 ? `+${statistics.recent}` : null,
       badgeTitle: "Added in the last 30 days",
       note: "In inventory",
@@ -379,7 +385,7 @@ const AdminDashboard = () => {
       title: "Sold",
       value: statistics.sold,
       icon: Tag,
-      tint: "bg-rose-50 text-rose-500",
+      tint: "bg-[#15171c]/[0.07] text-[#15171c]",
       badge: `${pct(statistics.sold)}%`,
       badgeTitle: "Share of inventory",
       note: "Vehicles sold",
@@ -396,10 +402,10 @@ const AdminDashboard = () => {
   ];
 
   const quickActions = [
-    { title: "Add Vehicle", sub: "List a new vehicle", icon: Plus, to: ROUTES.add, tint: "bg-[#fbf1dc] text-[#b98a32]" },
+    { title: "Add Vehicle", sub: "List a new vehicle", icon: Plus, to: ROUTES.add, tint: "bg-[#d71920]/10 text-[#d71920]" },
     { title: "View Inventory", sub: "Manage vehicles", icon: Truck, to: ROUTES.vehicles, tint: "bg-emerald-50 text-emerald-600" },
     { title: "Enquiries", sub: "View all enquiries", icon: MessageSquare, to: ROUTES.enquiries, tint: "bg-sky-50 text-sky-600" },
-    { title: "Sales Report", sub: "View analytics", icon: BarChart3, to: ROUTES.reports, tint: "bg-rose-50 text-rose-500" },
+    { title: "Sales Report", sub: "View analytics", icon: BarChart3, to: ROUTES.reports, tint: "bg-[#15171c]/[0.07] text-[#15171c]" },
   ];
 
   const renderActions = (vehicle: Vehicle) => (
@@ -407,14 +413,14 @@ const AdminDashboard = () => {
       <Link
         to={ROUTES.view(vehicle._id)}
         aria-label={`View ${vehicle.title}`}
-        className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#f6f3ea] text-[#4d493f] transition hover:bg-[#ece6d6]"
+        className={pillBtn}
       >
         <Eye size={16} />
       </Link>
       <Link
         to={ROUTES.edit(vehicle._id)}
         aria-label={`Edit ${vehicle.title}`}
-        className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#f6f3ea] text-[#4d493f] transition hover:bg-[#ece6d6]"
+        className={pillBtn}
       >
         <Pencil size={16} />
       </Link>
@@ -423,7 +429,7 @@ const AdminDashboard = () => {
         onClick={() => handleDelete(vehicle)}
         disabled={deletingId === vehicle._id}
         aria-label={`Delete ${vehicle.title}`}
-        className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-50 text-red-500 transition hover:bg-red-100 disabled:opacity-50"
+        className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#d71920]/10 text-[#d71920] transition hover:bg-[#d71920] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920] disabled:opacity-50 sm:h-9 sm:w-9"
       >
         <Trash2 size={16} />
       </button>
@@ -435,13 +441,13 @@ const AdminDashboard = () => {
   if (loading) {
     return (
       <div className="mx-auto max-w-7xl space-y-4">
-        <div className="h-[260px] animate-pulse rounded-[28px] bg-[#efeae0]" />
+        <div className="h-[260px] animate-pulse rounded-[28px] bg-[#e9ebef]" />
         <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-28 animate-pulse rounded-2xl bg-[#efeae0]" />
+            <div key={i} className="h-28 animate-pulse rounded-2xl bg-[#e9ebef]" />
           ))}
         </div>
-        <div className="h-72 animate-pulse rounded-2xl bg-[#efeae0]" />
+        <div className="h-72 animate-pulse rounded-2xl bg-[#e9ebef]" />
       </div>
     );
   }
@@ -449,34 +455,43 @@ const AdminDashboard = () => {
   /* ---------------- page ---------------- */
 
   return (
-    <div className="mx-auto max-w-7xl space-y-4 sm:space-y-6">
+    <div className="jj-dash mx-auto max-w-7xl space-y-4 sm:space-y-6">
       <style>{styles}</style>
 
       {/* ============ WELCOME ============ */}
-      <section className="jj-rise relative overflow-hidden rounded-[28px] border border-[#efeae0] bg-[#fbfaf6]">
-        {/* mountain + trucks */}
+      <section className="jj-rise relative overflow-hidden rounded-[28px] border border-black/10 bg-white">
+        {/* red accent along the top edge */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 z-20 h-[3px] bg-gradient-to-r from-[#b01017] via-[#d71920] to-[#b01017]"
+        />
+
+        {/* background picture */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] sm:inset-y-0 sm:left-auto sm:right-0 sm:h-full sm:w-[64%]">
           <img src={bg1} alt="" aria-hidden className="h-full w-full object-cover object-right" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#fbfaf6] via-[#fbfaf6]/50 to-transparent sm:hidden" />
-          <div className="absolute inset-0 hidden bg-gradient-to-r from-[#fbfaf6] via-[#fbfaf6]/40 to-transparent sm:block" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white via-white/50 to-transparent sm:hidden" />
+          <div className="absolute inset-0 hidden bg-gradient-to-r from-white via-white/40 to-transparent sm:block" />
         </div>
 
         <div className="relative z-10 flex min-h-[300px] flex-col justify-between gap-6 p-5 sm:min-h-[220px] sm:flex-row sm:items-start sm:p-8">
           <div>
-            <p className="text-sm text-[#6b665c]">Welcome back,</p>
-            <h1 className="jj-serif mt-1 text-4xl leading-none text-[#14110a] sm:text-5xl">
+            <div className="flex items-center gap-2.5">
+              <span className="h-1 w-6 -skew-x-[28deg] bg-[#d71920]" />
+              <p className="text-sm font-medium text-[#15171c]/65">Welcome back,</p>
+            </div>
+            <h1 className="jj-head mt-2 text-4xl font-extrabold leading-none tracking-tight text-[#15171c] sm:text-5xl">
               Admin <span className="jj-wave">👋</span>
             </h1>
-            <p className="mt-3 max-w-xs text-sm leading-6 text-[#6b665c] sm:max-w-sm">
+            <p className="mt-3 max-w-xs text-sm leading-6 text-[#15171c]/65 sm:max-w-sm">
               Here&apos;s what&apos;s happening with your vehicle business today.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <div className="flex items-center gap-2.5 rounded-xl border border-white/70 bg-white/85 px-3.5 py-2 shadow-sm backdrop-blur-md">
-              <CalendarDays size={17} className="text-[#b98a32]" />
+            <div className="flex items-center gap-2.5 rounded-xl border border-black/10 bg-white/90 px-3.5 py-2 shadow-sm backdrop-blur-md">
+              <CalendarDays size={17} className="text-[#d71920]" />
               <div className="text-[11px] leading-tight">
-                <p className="font-semibold text-[#14110a]">
+                <p className="font-semibold text-[#15171c]">
                   {new Intl.DateTimeFormat("en-IN", {
                     weekday: "long",
                     day: "numeric",
@@ -484,7 +499,7 @@ const AdminDashboard = () => {
                     year: "numeric",
                   }).format(now)}
                 </p>
-                <p className="text-[#8a8478]">
+                <p className="text-[#15171c]/55">
                   {new Intl.DateTimeFormat("en-IN", {
                     hour: "2-digit",
                     minute: "2-digit",
@@ -498,16 +513,16 @@ const AdminDashboard = () => {
               onClick={() => fetchVehicles(true)}
               disabled={refreshing}
               aria-label="Refresh data"
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/70 bg-white/85 text-[#4d493f] shadow-sm backdrop-blur-md transition hover:bg-white disabled:opacity-60"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-white/90 text-[#15171c]/75 shadow-sm backdrop-blur-md transition hover:border-[#d71920] hover:text-[#d71920] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920] disabled:opacity-60"
             >
               <RefreshCw size={17} className={refreshing ? "animate-spin" : ""} />
             </button>
 
             <Link
               to={ROUTES.add}
-              className="flex h-11 items-center gap-2 rounded-xl bg-[#14110a] px-5 text-sm font-semibold text-white shadow-[0_12px_26px_-10px_rgba(20,17,10,0.7)] ring-1 ring-[#c9a050]/40 transition hover:bg-[#2a251a] active:scale-[0.98] sm:ml-2"
+              className="flex h-11 items-center gap-2 rounded-xl bg-[#d71920] px-5 text-sm font-semibold text-white shadow-[0_12px_26px_-10px_rgba(215,25,32,0.7)] transition hover:bg-[#b01017] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920] sm:ml-2"
             >
-              <Plus size={17} className="text-[#e0b866]" />
+              <Plus size={17} />
               Add Vehicle
             </Link>
           </div>
@@ -518,12 +533,12 @@ const AdminDashboard = () => {
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4"
+          className="flex items-start gap-3 rounded-2xl border border-[#d71920]/25 bg-[#d71920]/[0.06] p-4"
         >
-          <AlertCircle size={20} className="mt-0.5 shrink-0 text-red-500" />
+          <AlertCircle size={20} className="mt-0.5 shrink-0 text-[#d71920]" />
           <div>
-            <p className="text-sm font-semibold text-red-700">Something went wrong</p>
-            <p className="mt-1 text-xs leading-5 text-red-600">{error}</p>
+            <p className="text-sm font-semibold text-[#a30f16]">Something went wrong</p>
+            <p className="mt-1 text-xs leading-5 text-[#a30f16]/85">{error}</p>
           </div>
         </div>
       )}
@@ -543,23 +558,23 @@ const AdminDashboard = () => {
               </div>
 
               <div className="min-w-0">
-                <p className="truncate text-[13px] font-medium text-[#4d493f] sm:text-sm">
+                <p className="truncate text-[13px] font-medium text-[#15171c]/70 sm:text-sm">
                   {stat.title}
                 </p>
                 <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <p className="jj-serif text-3xl leading-none text-[#14110a] sm:text-4xl">
+                  <p className="jj-head text-3xl font-extrabold leading-none text-[#15171c] sm:text-4xl">
                     {String(stat.value).padStart(2, "0")}
                   </p>
                   {stat.badge && (
                     <span
                       title={stat.badgeTitle}
-                      className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-600"
+                      className="rounded-full bg-[#15171c]/[0.06] px-2 py-0.5 text-[11px] font-semibold text-[#15171c]/70"
                     >
                       {stat.badge}
                     </span>
                   )}
                 </div>
-                <p className="mt-1 truncate text-xs text-[#8a8478]">{stat.note}</p>
+                <p className="mt-1 truncate text-xs text-[#15171c]/50">{stat.note}</p>
               </div>
             </div>
           );
@@ -572,19 +587,19 @@ const AdminDashboard = () => {
         <div className={`jj-rise ${card} p-4 sm:p-6`} style={{ animationDelay: ".3s" }}>
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="jj-serif text-xl text-[#14110a]">Vehicle Overview</h2>
-              <p className="mt-1 text-sm text-[#8a8478]">
+              <h2 className="jj-head text-lg font-bold text-[#15171c] sm:text-xl">Vehicle Overview</h2>
+              <p className="mt-1 text-sm text-[#15171c]/55">
                 Total vehicles and inventory status over time.
               </p>
             </div>
-            <span className="shrink-0 rounded-lg border border-[#e6e1d6] bg-[#faf8f3] px-3 py-1.5 text-xs font-medium text-[#4d493f]">
+            <span className="shrink-0 rounded-lg border border-black/10 bg-[#f4f5f7] px-3 py-1.5 text-xs font-medium text-[#15171c]/75">
               This year
             </span>
           </div>
 
           <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
             {SERIES.map((s) => (
-              <span key={s.key} className="flex items-center gap-2 text-xs text-[#4d493f]">
+              <span key={s.key} className="flex items-center gap-2 text-xs text-[#15171c]/75">
                 <span className="h-2.5 w-2.5 rounded-full" style={{ background: s.color }} />
                 {s.label}
               </span>
@@ -600,8 +615,8 @@ const AdminDashboard = () => {
             >
               <defs>
                 <linearGradient id="jjArea" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#c9a050" stopOpacity="0.28" />
-                  <stop offset="100%" stopColor="#c9a050" stopOpacity="0" />
+                  <stop offset="0%" stopColor="#d71920" stopOpacity="0.2" />
+                  <stop offset="100%" stopColor="#d71920" stopOpacity="0" />
                 </linearGradient>
               </defs>
 
@@ -609,8 +624,8 @@ const AdminDashboard = () => {
                 const v = (chart.top * t) / 4;
                 return (
                   <g key={t}>
-                    <line x1={PL} x2={W - PR} y1={Y(v)} y2={Y(v)} stroke="#eee8da" strokeDasharray="3 4" />
-                    <text x={PL - 8} y={Y(v) + 4} textAnchor="end" fontSize="11" fill="#8a8478">
+                    <line x1={PL} x2={W - PR} y1={Y(v)} y2={Y(v)} stroke="#e6e8ec" strokeDasharray="3 4" />
+                    <text x={PL - 8} y={Y(v) + 4} textAnchor="end" fontSize="11" fill="#7b7f87">
                       {v}
                     </text>
                   </g>
@@ -618,7 +633,7 @@ const AdminDashboard = () => {
               })}
 
               {MONTHS.map((m, i) => (
-                <text key={m} x={X(i)} y={H - 6} textAnchor="middle" fontSize="11" fill="#8a8478">
+                <text key={m} x={X(i)} y={H - 6} textAnchor="middle" fontSize="11" fill="#7b7f87">
                   {m}
                 </text>
               ))}
@@ -654,8 +669,8 @@ const AdminDashboard = () => {
         {/* Status donut */}
         <div className={`jj-rise ${card} p-4 sm:p-6`} style={{ animationDelay: ".38s" }}>
           <div className="flex items-start justify-between gap-3">
-            <h2 className="jj-serif text-xl text-[#14110a]">Vehicle Status</h2>
-            <span className="shrink-0 rounded-lg border border-[#e6e1d6] bg-[#faf8f3] px-3 py-1.5 text-xs font-medium text-[#4d493f]">
+            <h2 className="jj-head text-lg font-bold text-[#15171c] sm:text-xl">Vehicle Status</h2>
+            <span className="shrink-0 rounded-lg border border-black/10 bg-[#f4f5f7] px-3 py-1.5 text-xs font-medium text-[#15171c]/75">
               Now
             </span>
           </div>
@@ -663,7 +678,7 @@ const AdminDashboard = () => {
           <div className="mt-5 flex flex-col items-center gap-6 sm:flex-row sm:justify-center lg:flex-col xl:flex-row">
             <div className="relative h-40 w-40 shrink-0">
               <svg viewBox="0 0 160 160" className="jj-donut h-full w-full" role="img" aria-label="Vehicle status breakdown">
-                <circle cx="80" cy="80" r={R} fill="none" stroke="#f1ede2" strokeWidth="18" />
+                <circle cx="80" cy="80" r={R} fill="none" stroke="#eceef1" strokeWidth="18" />
                 {segments.map(
                   (s) =>
                     s.len > 0 && (
@@ -683,8 +698,8 @@ const AdminDashboard = () => {
                 )}
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="jj-serif text-3xl leading-none text-[#14110a]">{statistics.total}</span>
-                <span className="mt-1 text-xs text-[#8a8478]">Total</span>
+                <span className="jj-head text-3xl font-extrabold leading-none text-[#15171c]">{statistics.total}</span>
+                <span className="mt-1 text-xs text-[#15171c]/55">Total</span>
               </div>
             </div>
 
@@ -692,9 +707,9 @@ const AdminDashboard = () => {
               {donutData.map((d) => (
                 <li key={d.label} className="flex items-center gap-2.5 text-sm">
                   <span className="h-2.5 w-2.5 rounded-full" style={{ background: d.color }} />
-                  <span className="text-[#4d493f]">{d.label}</span>
-                  <span className="ml-auto font-semibold text-[#14110a]">{d.value}</span>
-                  <span className="w-10 text-right text-xs text-[#8a8478]">({pct(d.value)}%)</span>
+                  <span className="text-[#15171c]/75">{d.label}</span>
+                  <span className="ml-auto font-semibold text-[#15171c]">{d.value}</span>
+                  <span className="w-10 text-right text-xs text-[#15171c]/50">({pct(d.value)}%)</span>
                 </li>
               ))}
             </ul>
@@ -708,12 +723,12 @@ const AdminDashboard = () => {
         <div className={`jj-rise ${card} overflow-hidden`} style={{ animationDelay: ".45s" }}>
           <div className="flex items-start justify-between gap-3 px-4 pb-3 pt-5 sm:px-6">
             <div>
-              <h2 className="jj-serif text-xl text-[#14110a]">Recent Vehicles</h2>
-              <p className="mt-1 text-sm text-[#8a8478]">Recently added to your inventory.</p>
+              <h2 className="jj-head text-lg font-bold text-[#15171c] sm:text-xl">Recent Vehicles</h2>
+              <p className="mt-1 text-sm text-[#15171c]/55">Recently added to your inventory.</p>
             </div>
             <Link
               to={ROUTES.vehicles}
-              className="mt-1 flex shrink-0 items-center gap-1 text-sm font-semibold text-[#14110a] transition hover:text-[#b98a32]"
+              className="mt-1 flex shrink-0 items-center gap-1 text-sm font-semibold text-[#d71920] transition hover:text-[#b01017]"
             >
               View All <ArrowRight size={15} />
             </Link>
@@ -721,18 +736,18 @@ const AdminDashboard = () => {
 
           {recentVehicles.length === 0 ? (
             <div className="flex flex-col items-center px-6 py-14 text-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#f6f3ea] text-[#b98a32]">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#d71920]/10 text-[#d71920]">
                 <Truck size={28} />
               </div>
-              <h3 className="mt-5 text-base font-semibold text-[#14110a]">No vehicles yet</h3>
-              <p className="mt-2 max-w-sm text-sm text-[#8a8478]">
+              <h3 className="mt-5 text-base font-semibold text-[#15171c]">No vehicles yet</h3>
+              <p className="mt-2 max-w-sm text-sm text-[#15171c]/55">
                 Add your first commercial vehicle to start building your inventory.
               </p>
               <Link
                 to={ROUTES.add}
-                className="mt-5 inline-flex h-11 items-center gap-2 rounded-xl bg-[#14110a] px-5 text-sm font-semibold text-white transition hover:bg-[#2a251a]"
+                className="mt-5 inline-flex h-11 items-center gap-2 rounded-xl bg-[#d71920] px-5 text-sm font-semibold text-white transition hover:bg-[#b01017]"
               >
-                <Plus size={17} className="text-[#e0b866]" />
+                <Plus size={17} />
                 Add first vehicle
               </Link>
             </div>
@@ -741,7 +756,7 @@ const AdminDashboard = () => {
               {/* Mobile: cards */}
               <ul className="space-y-3 px-4 pb-5 md:hidden">
                 {recentVehicles.map((v) => (
-                  <li key={v._id} className="rounded-2xl border border-[#efeae0] bg-[#fdfcf9] p-3">
+                  <li key={v._id} className="rounded-2xl border border-black/10 bg-[#fafafb] p-3">
                     <div className="flex gap-3">
                       <img
                         src={v.images?.[0]?.url || bg2}
@@ -749,22 +764,22 @@ const AdminDashboard = () => {
                         className="h-20 w-24 shrink-0 rounded-xl object-cover"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-bold text-[#14110a]">{v.title}</p>
-                        <p className="mt-0.5 text-base font-bold text-[#14110a]">{formatPrice(v.price)}</p>
+                        <p className="truncate text-sm font-bold text-[#15171c]">{v.title}</p>
+                        <p className="mt-0.5 text-base font-bold text-[#d71920]">{formatPrice(v.price)}</p>
                         <span className={`mt-1.5 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ${statusPill(v.status)}`}>
                           {v.status}
                         </span>
                       </div>
                     </div>
 
-                    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[#6b665c]">
+                    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[#15171c]/65">
                       <span className="flex items-center gap-1.5"><CalendarDays size={13} />{v.year}</span>
                       <span className="flex items-center gap-1.5"><Gauge size={13} />{v.kilometers.toLocaleString("en-IN")} km</span>
                       <span className="flex items-center gap-1.5"><MapPin size={13} />{v.location}</span>
                     </div>
 
-                    <div className="mt-3 flex items-center justify-between border-t border-[#efeae0] pt-3">
-                      <span className="text-[11px] text-[#a39d90]">Added {formatDate(v.createdAt)}</span>
+                    <div className="mt-3 flex items-center justify-between border-t border-black/10 pt-3">
+                      <span className="text-[11px] text-[#15171c]/45">Added {formatDate(v.createdAt)}</span>
                       {renderActions(v)}
                     </div>
                   </li>
@@ -775,7 +790,7 @@ const AdminDashboard = () => {
               <div className="hidden overflow-x-auto px-3 pb-4 md:block sm:px-4">
                 <table className="w-full min-w-[640px] text-left">
                   <thead>
-                    <tr className="bg-[#faf8f3] text-xs font-semibold text-[#6b665c]">
+                    <tr className="bg-[#f4f5f7] text-xs font-semibold text-[#15171c]/65">
                       <th className="rounded-l-xl px-3 py-3">Image</th>
                       <th className="px-3 py-3">Vehicle details</th>
                       <th className="px-3 py-3">Price</th>
@@ -786,7 +801,7 @@ const AdminDashboard = () => {
                   </thead>
                   <tbody>
                     {recentVehicles.map((v) => (
-                      <tr key={v._id} className="border-b border-[#f1ede2] last:border-0">
+                      <tr key={v._id} className="border-b border-black/[0.06] last:border-0">
                         <td className="px-3 py-3">
                           <img
                             src={v.images?.[0]?.url || bg2}
@@ -795,12 +810,12 @@ const AdminDashboard = () => {
                           />
                         </td>
                         <td className="px-3 py-3">
-                          <p className="text-sm font-bold text-[#14110a]">{v.title}</p>
-                          <p className="mt-0.5 text-xs text-[#8a8478]">
+                          <p className="text-sm font-bold text-[#15171c]">{v.title}</p>
+                          <p className="mt-0.5 text-xs text-[#15171c]/55">
                             {v.year} • {v.kilometers.toLocaleString("en-IN")} km • {v.location}
                           </p>
                         </td>
-                        <td className="whitespace-nowrap px-3 py-3 text-sm font-bold text-[#14110a]">
+                        <td className="whitespace-nowrap px-3 py-3 text-sm font-bold text-[#15171c]">
                           {formatPrice(v.price)}
                         </td>
                         <td className="px-3 py-3">
@@ -808,7 +823,7 @@ const AdminDashboard = () => {
                             {v.status}
                           </span>
                         </td>
-                        <td className="whitespace-nowrap px-3 py-3 text-xs text-[#6b665c]">
+                        <td className="whitespace-nowrap px-3 py-3 text-xs text-[#15171c]/65">
                           {formatDate(v.createdAt)}
                         </td>
                         <td className="px-3 py-3">{renderActions(v)}</td>
@@ -825,10 +840,10 @@ const AdminDashboard = () => {
         <div className="grid gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-1">
           <div className={`jj-rise ${card} p-4 sm:p-6`} style={{ animationDelay: ".5s" }}>
             <div className="flex items-center justify-between">
-              <h2 className="jj-serif text-xl text-[#14110a]">Recent Enquiries</h2>
+              <h2 className="jj-head text-lg font-bold text-[#15171c] sm:text-xl">Recent Enquiries</h2>
               <Link
                 to={ROUTES.enquiries}
-                className="flex items-center gap-1 text-xs font-semibold text-[#14110a] transition hover:text-[#b98a32]"
+                className="flex items-center gap-1 text-xs font-semibold text-[#d71920] transition hover:text-[#b01017]"
               >
                 View All <ArrowRight size={13} />
               </Link>
@@ -836,24 +851,24 @@ const AdminDashboard = () => {
 
             {enquiries.length === 0 ? (
               <div className="flex flex-col items-center py-8 text-center">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f6f3ea] text-[#b98a32]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#d71920]/10 text-[#d71920]">
                   <MessageSquare size={22} />
                 </div>
-                <p className="mt-3 text-sm font-semibold text-[#14110a]">No enquiries yet</p>
-                <p className="mt-1 max-w-[220px] text-xs text-[#8a8478]">
+                <p className="mt-3 text-sm font-semibold text-[#15171c]">No enquiries yet</p>
+                <p className="mt-1 max-w-[220px] text-xs text-[#15171c]/55">
                   New customer enquiries will show up here.
                 </p>
               </div>
             ) : (
-              <ul className="mt-3 divide-y divide-[#f1ede2]">
+              <ul className="mt-3 divide-y divide-black/[0.06]">
                 {enquiries.map((e) => (
                   <li key={e._id} className="flex items-center gap-3 py-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f3efe4] text-xs font-bold text-[#4d493f]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#15171c] text-xs font-bold text-white">
                       {initials(e.name)}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-[#14110a]">{e.name}</p>
-                      <p className="truncate text-xs text-[#8a8478]">
+                      <p className="truncate text-sm font-semibold text-[#15171c]">{e.name}</p>
+                      <p className="truncate text-xs text-[#15171c]/55">
                         {e.vehicle ? `${e.vehicle} • ` : ""}
                         {timeAgo(e.createdAt)}
                       </p>
@@ -870,7 +885,7 @@ const AdminDashboard = () => {
           </div>
 
           <div className={`jj-rise ${card} p-4 sm:p-6`} style={{ animationDelay: ".55s" }}>
-            <h2 className="jj-serif text-xl text-[#14110a]">Quick Actions</h2>
+            <h2 className="jj-head text-lg font-bold text-[#15171c] sm:text-xl">Quick Actions</h2>
             <div className="mt-4 grid grid-cols-2 gap-3">
               {quickActions.map((a) => {
                 const Icon = a.icon;
@@ -878,13 +893,13 @@ const AdminDashboard = () => {
                   <Link
                     key={a.title}
                     to={a.to}
-                    className="group rounded-xl border border-[#efeae0] bg-[#fdfcf9] p-3 transition hover:border-[#e0b866] hover:bg-white hover:shadow-md"
+                    className="group rounded-xl border border-black/10 bg-[#fafafb] p-3 transition hover:border-[#d71920] hover:bg-white hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920]"
                   >
                     <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${a.tint}`}>
                       <Icon size={18} />
                     </span>
-                    <p className="mt-3 text-[13px] font-semibold text-[#14110a]">{a.title}</p>
-                    <p className="mt-0.5 text-[11px] text-[#8a8478]">{a.sub}</p>
+                    <p className="mt-3 text-[13px] font-semibold text-[#15171c]">{a.title}</p>
+                    <p className="mt-0.5 text-[11px] text-[#15171c]/55">{a.sub}</p>
                   </Link>
                 );
               })}

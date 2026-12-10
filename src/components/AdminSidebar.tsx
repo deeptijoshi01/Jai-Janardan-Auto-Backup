@@ -20,6 +20,8 @@ import logo from "../assets/logo.webp";
 import bg2 from "../assets/admindashboard/bg2.webp";
 import { clearAdminSession } from "../services/adminAuth";
 
+/* Palette (from logo): red #d71920 · red dark #b01017 · black #15171c · white · grey #f4f5f7 */
+
 interface AdminSidebarProps {
   mobileOpen: boolean;
   setMobileOpen: (open: boolean) => void;
@@ -39,8 +41,9 @@ const menuItems = [
 ];
 
 const styles = `
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap');
-.jj-serif { font-family: 'Fraunces', Georgia, serif; }
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap');
+.jj-head { font-family: 'Archivo', 'Inter', system-ui, sans-serif; }
+.jj-sidebar { font-family: 'Inter', system-ui, sans-serif; }
 `;
 
 const AdminSidebar = ({ mobileOpen, setMobileOpen }: AdminSidebarProps) => {
@@ -61,25 +64,31 @@ const AdminSidebar = ({ mobileOpen, setMobileOpen }: AdminSidebarProps) => {
       <div
         onClick={() => setMobileOpen(false)}
         aria-hidden
-        className={`fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden ${
+        className={`fixed inset-0 z-40 bg-[#15171c]/60 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden ${
           mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
 
       {/* Sidebar */}
       <aside
-        className={`fixed left-0 top-0 z-50 flex h-[100dvh] w-72 max-w-[85vw] flex-col overflow-hidden border-r border-[#eee8da] bg-gradient-to-b from-[#fbf9f4] to-white shadow-2xl transition-transform duration-300 ease-out lg:translate-x-0 lg:shadow-none ${
+        className={`jj-sidebar fixed left-0 top-0 z-50 flex h-[100dvh] w-72 max-w-[85vw] flex-col overflow-hidden border-r border-black/10 bg-white shadow-2xl transition-transform duration-300 ease-out lg:translate-x-0 lg:shadow-none ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
+        {/* Red accent rule along the top edge */}
+        <div
+          aria-hidden="true"
+          className="h-[3px] w-full shrink-0 bg-gradient-to-r from-[#b01017] via-[#d71920] to-[#b01017]"
+        />
+
         {/* Brand */}
-        <div className="flex items-center justify-between px-5 pb-4 pt-5">
+        <div className="flex items-center justify-between border-b border-black/10 px-5 pb-4 pt-4">
           <Link
             to="/admin"
             onClick={() => setMobileOpen(false)}
-            className="flex min-w-0 items-center gap-3"
+            className="flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920]"
           >
-            <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-sm ring-1 ring-[#eadfc6]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-sm ring-1 ring-black/10">
               <img
                 src={logo}
                 alt="Jai Janardan Auto"
@@ -87,10 +96,10 @@ const AdminSidebar = ({ mobileOpen, setMobileOpen }: AdminSidebarProps) => {
               />
             </div>
             <div className="leading-tight">
-              <h1 className="jj-serif text-[1.25rem] text-[#14110a]">
-                Jai <span className="text-[#b98a32]">Janardan</span>
+              <h1 className="jj-head text-[1.15rem] font-extrabold tracking-tight text-[#15171c]">
+                Jai <span className="text-[#d71920]">Janardan</span>
               </h1>
-              <p className="mt-0.5 text-[10px] font-semibold tracking-[0.22em] text-[#8a8478]">
+              <p className="mt-0.5 text-[10px] font-semibold tracking-[0.18em] text-[#15171c]/50">
                 AUTO • ADMIN
               </p>
             </div>
@@ -100,14 +109,14 @@ const AdminSidebar = ({ mobileOpen, setMobileOpen }: AdminSidebarProps) => {
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Close menu"
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-[#6b665c] transition hover:bg-[#f3efe4] hover:text-[#14110a] lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-[#15171c]/60 transition hover:bg-[#f4f5f7] hover:text-[#d71920] lg:hidden"
           >
             <X size={20} />
           </button>
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-2">
+        <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-3">
           {menuItems.map((item) => {
             const Icon = item.icon;
 
@@ -124,10 +133,10 @@ const AdminSidebar = ({ mobileOpen, setMobileOpen }: AdminSidebarProps) => {
                       item.path === "/admin/vehicles" &&
                       pathname.startsWith("/admin/vehicles/add")
                     );
-                  return `group flex min-h-[46px] items-center gap-3 rounded-xl px-4 text-sm font-medium transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c9a050] ${
+                  return `group relative flex min-h-[46px] items-center gap-3 rounded-xl px-4 text-sm font-semibold transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920] ${
                     active
-                      ? "bg-[#14110a] text-white shadow-[0_10px_24px_-12px_rgba(20,17,10,0.7)]"
-                      : "text-[#4d493f] hover:bg-[#f3efe4] hover:text-[#14110a]"
+                      ? "bg-[#d71920] text-white shadow-[0_10px_24px_-12px_rgba(215,25,32,0.8)]"
+                      : "text-[#15171c]/75 hover:bg-[#f4f5f7] hover:text-[#15171c]"
                   }`;
                 }}
               >
@@ -140,16 +149,16 @@ const AdminSidebar = ({ mobileOpen, setMobileOpen }: AdminSidebarProps) => {
                     );
                   return (
                     <>
-                    <Icon
-                      size={19}
-                      strokeWidth={1.9}
-                      className={
-                        active
-                          ? "text-[#e0b866]"
-                          : "text-[#8a8478] transition-colors group-hover:text-[#b98a32]"
-                      }
-                    />
-                    <span>{item.name}</span>
+                      <Icon
+                        size={19}
+                        strokeWidth={1.9}
+                        className={
+                          active
+                            ? "text-white"
+                            : "text-[#15171c]/45 transition-colors group-hover:text-[#d71920]"
+                        }
+                      />
+                      <span>{item.name}</span>
                     </>
                   );
                 }}
@@ -166,9 +175,13 @@ const AdminSidebar = ({ mobileOpen, setMobileOpen }: AdminSidebarProps) => {
             aria-hidden
             className="h-full w-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#fbf9f4] via-[#fbf9f4]/30 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-          <p className="jj-serif absolute bottom-4 left-5 text-lg leading-[1.15] text-white">
+          <div className="absolute inset-0 bg-gradient-to-b from-white via-white/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#15171c]/85 via-[#15171c]/15 to-transparent" />
+          <span
+            aria-hidden="true"
+            className="absolute bottom-[4.25rem] left-5 h-1 w-8 -skew-x-[28deg] bg-[#d71920]"
+          />
+          <p className="jj-head absolute bottom-4 left-5 text-lg font-extrabold leading-[1.15] text-white">
             Driving
             <br />
             Businesses
@@ -178,11 +191,11 @@ const AdminSidebar = ({ mobileOpen, setMobileOpen }: AdminSidebarProps) => {
         </div>
 
         {/* Logout */}
-        <div className="shrink-0 border-t border-[#eee8da] bg-white/80 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur">
+        <div className="shrink-0 border-t border-black/10 bg-white p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <button
             type="button"
             onClick={handleLogout}
-            className="flex min-h-[46px] w-full items-center gap-3 rounded-xl px-4 text-sm font-medium text-[#4d493f] transition hover:bg-red-50 hover:text-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-300"
+            className="flex min-h-[46px] w-full items-center gap-3 rounded-xl px-4 text-sm font-semibold text-[#15171c]/75 transition hover:bg-[#d71920]/10 hover:text-[#d71920] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920]"
           >
             <LogOut size={19} strokeWidth={1.9} />
             <span>Logout</span>
