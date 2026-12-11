@@ -71,6 +71,8 @@ const validateVehicleBrand = async (categoryType, name) => {
   GET /api/vehicles
 */
 router.get("/", async (req, res) => {
+  res.set("Cache-Control", "no-store");
+
   try {
     const { bestSeller, category, brand } = req.query;
     const filter = {};
@@ -126,6 +128,8 @@ router.get("/", async (req, res) => {
   GET /api/vehicles/:id
 */
 router.get("/:id", async (req, res) => {
+  res.set("Cache-Control", "no-store");
+
   try {
     const vehicle = await Vehicle.findById(req.params.id);
 

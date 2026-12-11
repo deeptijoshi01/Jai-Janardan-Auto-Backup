@@ -16,8 +16,6 @@ import WhyChooseAndHowItWorks from "./components/home/WhyChooseAndHowItWorks";
 import PublicVehicleCard from "./components/vehicles/PublicVehicleCard";
 import VehicleTypes from "./components/vehicles/VehicleTypes";
 
-import { fallbackVehicles } from "./data/vehicleFallback";
-
 import type { Vehicle } from "./types/vehicle";
 import { API_BASE_URL } from "./config/api";
 
@@ -189,36 +187,18 @@ function Home() {
           message?: string;
         };
 
-      const vehicles = Array.isArray(
-        data.vehicles
-      )
-        ? data.vehicles
-        : [];
-
-      if (
-        !response.ok ||
-        !data.success ||
-        vehicles.length === 0
-      ) {
-        setBestSellers(
-          fallbackVehicles.slice(0, 6)
-        );
-
-        return;
+      if (!response.ok || !data.success || !Array.isArray(data.vehicles)) {
+        throw new Error(data.message || "Unable to load best-selling vehicles.");
       }
 
-      setBestSellers(
-        vehicles.slice(0, 6)
-      );
+      setBestSellers(data.vehicles.slice(0, 6));
     } catch (error) {
       console.error(
         "Best sellers fetch error:",
         error
       );
 
-      setBestSellers(
-        fallbackVehicles.slice(0, 6)
-      );
+      setBestSellers([]);
     } finally {
       setLoadingBestSellers(false);
     }
@@ -251,11 +231,6 @@ function Home() {
   /* VISIBLE BEST SELLERS                                          */
   /* ============================================================ */
 
-  const visibleBestSellers =
-    bestSellers.length > 0
-      ? bestSellers
-      : fallbackVehicles;
-
   /* ============================================================ */
   /* RETURN                                                         */
   /* ============================================================ */
@@ -278,8 +253,7 @@ function Home() {
       {/* BEST SELLING VEHICLES                                     */}
       {/* ======================================================== */}
 
-      {(loadingBestSellers ||
-        visibleBestSellers.length > 0) && (
+      {(loadingBestSellers || bestSellers.length > 0) && (
         <section
           aria-labelledby="best-selling-vehicles-heading"
           aria-busy={loadingBestSellers}
@@ -371,7 +345,7 @@ function Home() {
                 /* VEHICLES                                         */
                 /* =============================================== */
 
-                visibleBestSellers
+                bestSellers
                   .slice(0, 6)
                   .map((vehicle) => (
                     <PublicVehicleCard

@@ -232,9 +232,11 @@ const AdminDashboard = () => {
       if (!response.ok) throw new Error("Failed to fetch vehicles");
 
       const data: VehiclesResponse = await response.json();
-      if (!data.success) throw new Error("Unable to load vehicle data");
+      if (!data.success || !Array.isArray(data.vehicles)) {
+        throw new Error("Unable to load vehicle data");
+      }
 
-      setVehicles(data.vehicles || []);
+      setVehicles(data.vehicles);
       setError("");
       fetchEnquiries();
     } catch (err) {

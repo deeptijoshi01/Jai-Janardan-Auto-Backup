@@ -17,8 +17,6 @@ import type { LucideIcon } from "lucide-react";
 
 import { Link, useParams } from "react-router-dom";
 
-import { fallbackVehicles } from "../data/vehicleFallback";
-
 import {
   getVehicleCategoryLabel,
   type Vehicle,
@@ -89,7 +87,6 @@ const PublicVehicleDetails = () => {
 
   const [vehicle, setVehicle] = useState<Vehicle | null>(null);
   const [loading, setLoading] = useState(true);
-  const [usingFallback, setUsingFallback] = useState(false);
   const [error, setError] = useState("");
 
   const loadVehicle = useCallback(async () => {
@@ -113,29 +110,19 @@ const PublicVehicleDetails = () => {
       }
 
       setVehicle(data.vehicle);
-      setUsingFallback(false);
       setError("");
     } catch (loadError) {
-      const fallbackVehicle = fallbackVehicles.find(
-        (item) => item._id === vehicleId
+      console.error(
+        "Public vehicle details API error:",
+        loadError
       );
 
-      if (fallbackVehicle) {
-        setVehicle(fallbackVehicle);
-        setUsingFallback(true);
-        setError("");
-      } else {
-        console.error(
-          "Public vehicle details API error:",
-          loadError
-        );
-
-        setError(
-          loadError instanceof Error
-            ? loadError.message
-            : "Unable to load vehicle details."
-        );
-      }
+      setVehicle(null);
+      setError(
+        loadError instanceof Error
+          ? loadError.message
+          : "Unable to load vehicle details."
+      );
     } finally {
       setLoading(false);
     }
@@ -189,41 +176,6 @@ const PublicVehicleDetails = () => {
             Back to inventory
           </Link>
         </div>
-
-        {/* ========================================================== */}
-        {/* FALLBACK NOTICE                                             */}
-        {/* ========================================================== */}
-
-        {usingFallback && !loading && vehicle && (
-          <div
-            role="status"
-            className="
-              mt-4
-              flex
-              items-start
-              gap-2.5
-              rounded-xl
-              border
-              border-[#eadfbe]
-              bg-[#fbf6e9]
-              px-4
-              py-3
-              text-sm
-              text-[#71571f]
-            "
-          >
-            <AlertCircle
-              size={17}
-              className="mt-0.5 shrink-0"
-              aria-hidden="true"
-            />
-
-            <p>
-              Showing a sample vehicle while live inventory is
-              unavailable.
-            </p>
-          </div>
-        )}
 
         {/* ========================================================== */}
         {/* LOADING                                                     */}

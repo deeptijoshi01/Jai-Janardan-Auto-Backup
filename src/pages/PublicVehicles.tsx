@@ -12,7 +12,6 @@ import {
 
 import { useSearchParams } from "react-router-dom";
 
-import { fallbackVehicles } from "../data/vehicleFallback";
 import heroImage from "../assets/admindashboard/bg1.webp";
 
 import PublicVehicleCard from "../components/vehicles/PublicVehicleCard";
@@ -208,8 +207,7 @@ const PublicVehicles = () => {
   const [categoryBrandError, setCategoryBrandError] =
     useState("");
 
-  const [usingFallback, setUsingFallback] =
-    useState(false);
+  const [inventoryError, setInventoryError] = useState("");
 
   const [search, setSearch] = useState(
     () => searchParams.get("search") ?? ""
@@ -273,15 +271,19 @@ const PublicVehicles = () => {
         }
 
         setVehicles(data.vehicles);
-        setUsingFallback(false);
+        setInventoryError("");
       } catch (error) {
         console.error(
           "Public vehicle inventory API error:",
           error
         );
 
-        setVehicles(fallbackVehicles);
-        setUsingFallback(true);
+        setVehicles([]);
+        setInventoryError(
+          error instanceof Error
+            ? error.message
+            : "Unable to load vehicle inventory."
+        );
       } finally {
         setLoading(false);
       }
@@ -1201,41 +1203,6 @@ const PublicVehicles = () => {
         </section>
 
         {/* ====================================================== */}
-        {/* FALLBACK NOTICE                                         */}
-        {/* ====================================================== */}
-
-        {usingFallback && (
-          <div
-            role="status"
-            className="
-              mt-5
-              flex
-              items-start
-              gap-2.5
-              rounded-xl
-              border
-              border-amber-200
-              bg-amber-50
-              px-4
-              py-3
-              text-sm
-              text-amber-900
-            "
-          >
-            <AlertCircle
-              size={17}
-              className="mt-0.5 shrink-0"
-            />
-
-            <p>
-              Live inventory is temporarily
-              unavailable. Showing sample vehicles
-              for development.
-            </p>
-          </div>
-        )}
-
-        {/* ====================================================== */}
         {/* RESULTS                                                 */}
         {/* ====================================================== */}
 
@@ -1395,6 +1362,14 @@ const PublicVehicles = () => {
               )}
             </div>
 
+          ) : inventoryError ? (
+            <div
+              role="alert"
+              className="rounded-2xl border border-red-200 bg-white px-5 py-10 text-center text-sm text-red-700"
+            >
+              <AlertCircle className="mx-auto mb-3" size={24} />
+              {inventoryError}
+            </div>
           ) : filteredVehicles.length === 0 ? (
 
             /* ================================================== */
@@ -1431,15 +1406,18 @@ const PublicVehicles = () => {
               </div>
 
               <h3 className="market-head mt-5 text-xl font-bold text-[#17171a]">
-                No vehicles found
+                {vehicles.length === 0
+                  ? "No vehicles available at the moment"
+                  : "No vehicles found"}
               </h3>
 
               <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#6b6f78]">
-                Try adjusting your search or
-                filters.
+                {vehicles.length === 0
+                  ? "Please check back soon for available vehicles."
+                  : "Try adjusting your search or filters."}
               </p>
 
-              {hasFilters && (
+              {vehicles.length > 0 && hasFilters && (
                 <button
                   type="button"
                   onClick={clearFilters}
