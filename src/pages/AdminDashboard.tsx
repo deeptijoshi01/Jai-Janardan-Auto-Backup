@@ -23,6 +23,7 @@ import bg1 from "../assets/admindashboard/bg1.webp";
 import bg2 from "../assets/admindashboard/bg2.webp";
 import { adminFetch } from "../services/adminAuth";
 import { API_BASE_URL } from "../config/api";
+import { optimizeCloudinaryImageUrl } from "../utils/optimizeImageUrl";
 
 /* Palette (from logo): red #d71920 · red dark #b01017 · black #15171c · white · grey #f4f5f7 */
 
@@ -761,8 +762,12 @@ const AdminDashboard = () => {
                   <li key={v._id} className="rounded-2xl border border-black/10 bg-[#fafafb] p-3">
                     <div className="flex gap-3">
                       <img
-                        src={v.images?.[0]?.url || bg2}
+                        src={optimizeCloudinaryImageUrl(v.images?.[0]?.url || bg2, 480)}
                         alt={v.title}
+                        width={480}
+                        height={360}
+                        loading="lazy"
+                        decoding="async"
                         className="h-20 w-24 shrink-0 rounded-xl object-cover"
                       />
                       <div className="min-w-0 flex-1">
@@ -806,8 +811,12 @@ const AdminDashboard = () => {
                       <tr key={v._id} className="border-b border-black/[0.06] last:border-0">
                         <td className="px-3 py-3">
                           <img
-                            src={v.images?.[0]?.url || bg2}
+                            src={optimizeCloudinaryImageUrl(v.images?.[0]?.url || bg2, 320)}
                             alt={v.title}
+                            width={320}
+                            height={240}
+                            loading="lazy"
+                            decoding="async"
                             className="h-12 w-16 rounded-lg object-cover"
                           />
                         </td>

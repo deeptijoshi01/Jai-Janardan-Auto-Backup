@@ -23,6 +23,7 @@ import {
   type VehicleStatus,
 } from "../types/vehicle";
 import { API_BASE_URL } from "../config/api";
+import { optimizeCloudinaryImageUrl } from "../utils/optimizeImageUrl";
 
 interface VehicleResponse {
   success: boolean;
@@ -532,12 +533,23 @@ const Gallery = ({
       <div className="relative aspect-[4/3] overflow-hidden bg-[#f1f1f3] sm:aspect-[16/10] lg:aspect-[4/3]">
         {current ? (
           <img
-            src={current}
+            src={optimizeCloudinaryImageUrl(current, 1600)}
             alt={
               active === 0
                 ? title
                 : `${title} photo ${active + 1}`
             }
+            width={1600}
+            height={1200}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            onError={(event) => {
+              if (!event.currentTarget.dataset.originalSource) {
+                event.currentTarget.dataset.originalSource = "true";
+                event.currentTarget.src = current;
+              }
+            }}
             className="h-full w-full object-contain transition-opacity duration-300"
           />
         ) : (
@@ -617,9 +629,18 @@ const Gallery = ({
               }`}
             >
               <img
-                src={image.url}
+                src={optimizeCloudinaryImageUrl(image.url, 240)}
                 alt=""
+                width={240}
+                height={180}
                 loading="lazy"
+                decoding="async"
+                onError={(event) => {
+                  if (!event.currentTarget.dataset.originalSource) {
+                    event.currentTarget.dataset.originalSource = "true";
+                    event.currentTarget.src = image.url;
+                  }
+                }}
                 className="h-full w-full object-contain"
               />
             </button>

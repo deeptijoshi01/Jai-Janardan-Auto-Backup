@@ -17,6 +17,7 @@ import {
 import { adminFetch } from "../services/adminAuth";
 import { fetchBrands } from "../services/categoryBrandApi";
 import { API_BASE_URL } from "../config/api";
+import { optimizeCloudinaryImageUrl } from "../utils/optimizeImageUrl";
 
 /* Palette (from logo): red #d71920 · red dark #b01017 · black #15171c · white · grey #f4f5f7 */
 
@@ -300,7 +301,7 @@ export default function AdminSellRequests() {
               <li key={request._id} className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
                 <div className="flex min-w-0 items-center gap-4">
                   <div className="hidden h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-[#eceef1] sm:block">
-                    {request.images[0] && <img src={request.images[0].url} alt="" className="h-full w-full object-cover" />}
+                    {request.images[0] && <img src={optimizeCloudinaryImageUrl(request.images[0].url, 320)} alt="" width={320} height={240} loading="lazy" decoding="async" className="h-full w-full object-cover" />}
                   </div>
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -408,7 +409,7 @@ function RequestDetails({
         </div>
         <div className="mt-4 rounded-xl border border-black/10 bg-white p-4">
           <h3 className="jj-head font-bold text-[#15171c]">Vehicle images ({request.images.length})</h3>
-          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">{request.images.map((image) => <a key={image.publicId} href={image.url} target="_blank" rel="noreferrer"><img src={image.url} alt={`${request.brand} ${request.model}`} className="aspect-[4/3] w-full rounded-lg object-cover" /></a>)}</div>
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">{request.images.map((image) => <a key={image.publicId} href={image.url} target="_blank" rel="noreferrer"><img src={optimizeCloudinaryImageUrl(image.url, 480)} alt={`${request.brand} ${request.model}`} width={480} height={360} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover" /></a>)}</div>
         </div>
         {request.rejectionReason && <p className="mt-4 rounded-xl bg-[#d71920]/[0.07] p-4 text-sm text-[#a30f16]">Rejection reason: {request.rejectionReason}</p>}
         {request.status === "listed" && request.vehicleId && <p className="mt-4 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-800">Published vehicle ID: {request.vehicleId}</p>}
@@ -592,7 +593,7 @@ function ListingDialog({
         </div>
         <div className="mt-5 rounded-2xl border border-black/10 bg-[#f4f5f7] p-4">
           <div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="jj-head font-bold text-[#15171c]">Listing images</h3><p className="text-xs text-[#15171c]/55">{images.length} of {MAX_IMAGES}; uploaded source images are reused.</p></div><label className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border border-[#d71920]/40 bg-white px-3 text-sm font-semibold text-[#d71920] transition hover:bg-[#d71920]/[0.05] sm:h-10"><Plus size={16} /> Add images<input type="file" accept="image/*" multiple onChange={addImages} className="sr-only" /></label></div>
-          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">{images.map((image, index) => <div key={`${image.publicId || image.file?.name}-${index}`} className="relative"><img src={image.preview || image.url} alt={`Listing vehicle ${index + 1}`} className="aspect-[4/3] w-full rounded-lg object-cover" /><button type="button" onClick={() => removeImage(index)} aria-label={`Remove image ${index + 1}`} className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-white transition hover:bg-[#d71920]"><X size={15} /></button></div>)}</div>
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">{images.map((image, index) => <div key={`${image.publicId || image.file?.name}-${index}`} className="relative"><img src={optimizeCloudinaryImageUrl(image.preview || image.url, 480)} alt={`Listing vehicle ${index + 1}`} width={480} height={360} decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover" /><button type="button" onClick={() => removeImage(index)} aria-label={`Remove image ${index + 1}`} className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-white transition hover:bg-[#d71920]"><X size={15} /></button></div>)}</div>
         </div>
         <label className="mt-4 flex min-h-11 items-center gap-2.5 text-sm font-semibold text-[#15171c]"><input type="checkbox" checked={isBestSeller} onChange={(event) => setIsBestSeller(event.target.checked)} className="h-5 w-5 accent-[#d71920]" /> Mark as Best Seller</label>
         <div className="mt-5 flex flex-col-reverse gap-2 border-t border-black/10 pt-5 sm:flex-row sm:justify-end">

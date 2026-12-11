@@ -22,6 +22,7 @@ import { fetchBrands, fetchCategories } from "../services/categoryBrandApi";
 import { adminFetch } from "../services/adminAuth";
 import type { Brand, Category, VehicleCategoryType } from "../types/categoryBrand";
 import { API_BASE_URL } from "../config/api";
+import { optimizeCloudinaryImageUrl } from "../utils/optimizeImageUrl";
 
 interface VehicleResponse {
   success: boolean;
@@ -270,8 +271,12 @@ const VehicleDetails = ({ mode }: VehicleDetailsProps) => {
         <section className="overflow-hidden rounded-3xl border border-[#efeae0] bg-white shadow-[0_1px_2px_rgba(20,16,8,0.04),0_14px_34px_-22px_rgba(20,16,8,0.18)]">
           {vehicle.images?.[0]?.url ? (
             <img
-              src={vehicle.images[0].url}
+              src={optimizeCloudinaryImageUrl(vehicle.images[0].url, 1600)}
               alt={vehicle.title}
+              width={1600}
+              height={1200}
+              loading="eager"
+              decoding="async"
               className="h-64 w-full bg-[#f6f3ea] object-cover sm:h-80"
             />
           ) : (

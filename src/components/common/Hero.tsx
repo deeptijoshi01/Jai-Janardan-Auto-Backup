@@ -11,7 +11,6 @@ import {
 import { useNavigate } from "react-router-dom";
 import { fetchCategories } from "../../services/categoryBrandApi";
 import type { Category } from "../../types/categoryBrand";
-import mobileHeroImage from "../../assets/mobilebg.png";
 
 /* Palette (from logo): red #d71920, red dark #b01017, black #15171c, white #ffffff, grey #f4f5f7 */
 
@@ -39,6 +38,7 @@ const fontCss = `
 `;
 
 const desktopHeroImage = "/images/hero-desktop-1a43e2d810.webp";
+const mobileHeroImage = "/images/hero-mobile-a8895acd8f.webp";
 
 const focusRingDark =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920]";

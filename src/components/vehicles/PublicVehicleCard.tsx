@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   ChevronLeft,
@@ -24,6 +24,7 @@ import {
   type Vehicle,
   type VehicleStatus,
 } from "../../types/vehicle";
+import { optimizeCloudinaryImageUrl } from "../../utils/optimizeImageUrl";
 
 const categoryImages: Record<string, string> = {
   truck: truckImage,
@@ -78,12 +79,14 @@ interface PublicVehicleCardProps {
   vehicle: Vehicle;
   showBestSellerBadge?: boolean;
   compact?: boolean;
+  priority?: boolean;
 }
 
 const PublicVehicleCard = ({
   vehicle,
   showBestSellerBadge = false,
   compact = false,
+  priority = false,
 }: PublicVehicleCardProps) => {
   const [cardImageIndex, setCardImageIndex] = useState(0);
   const [activeImageIndex, setActiveImageIndex] = useState<number | null>(null);
@@ -173,14 +176,21 @@ const PublicVehicleCard = ({
           className="absolute inset-0 flex h-full w-full items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#d71920]"
         >
           <img
-            src={imageUrl}
+            src={optimizeCloudinaryImageUrl(imageUrl, 800)}
             alt={`${vehicle.title} image ${cardImageIndex + 1}`}
-            loading="lazy"
+            width={800}
+            height={600}
+            loading={priority ? "eager" : "lazy"}
+            decoding="async"
+            fetchPriority={priority ? "high" : "auto"}
             className={`h-full w-full object-contain ${
               galleryImages.length > 0 ? "" : "p-5"
             }`}
             onError={(event) => {
-              if (!event.currentTarget.dataset.fallbackApplied) {
+              if (!event.currentTarget.dataset.originalSource) {
+                event.currentTarget.dataset.originalSource = "true";
+                event.currentTarget.src = imageUrl;
+              } else if (!event.currentTarget.dataset.fallbackApplied) {
                 event.currentTarget.dataset.fallbackApplied = "true";
                 event.currentTarget.src = placeholder;
                 event.currentTarget.className = "h-full w-full object-contain p-5";
@@ -278,10 +288,19 @@ const PublicVehicleCard = ({
                 </button>
               )}
               <img
-                src={imageUrls[activeImageIndex]}
+                src={optimizeCloudinaryImageUrl(
+                  imageUrls[activeImageIndex],
+                  1600
+                )}
                 alt={vehicle.title}
+                width={1600}
+                height={1200}
+                decoding="async"
                 onError={(event) => {
-                  if (!event.currentTarget.dataset.fallbackApplied) {
+                  if (!event.currentTarget.dataset.originalSource) {
+                    event.currentTarget.dataset.originalSource = "true";
+                    event.currentTarget.src = imageUrls[activeImageIndex];
+                  } else if (!event.currentTarget.dataset.fallbackApplied) {
                     event.currentTarget.dataset.fallbackApplied = "true";
                     event.currentTarget.src = placeholder;
                   }
@@ -320,11 +339,18 @@ const PublicVehicleCard = ({
                     }`}
                   >
                     <img
-                      src={url}
+                      src={optimizeCloudinaryImageUrl(url, 240)}
                       alt=""
+                      width={240}
+                      height={180}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-contain p-1"
                       onError={(event) => {
-                        if (!event.currentTarget.dataset.fallbackApplied) {
+                        if (!event.currentTarget.dataset.originalSource) {
+                          event.currentTarget.dataset.originalSource = "true";
+                          event.currentTarget.src = url;
+                        } else if (!event.currentTarget.dataset.fallbackApplied) {
                           event.currentTarget.dataset.fallbackApplied = "true";
                           event.currentTarget.src = placeholder;
                         }
@@ -477,4 +503,4 @@ const Spec = ({
   </li>
 );
 
-export default PublicVehicleCard;
+export default memo(PublicVehicleCard);

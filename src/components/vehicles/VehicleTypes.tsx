@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef } from "react";
+import { memo } from "react";
 
 import miniTruckImg from "../../assets/VehicleTypes/Mini Trucks.webp";
 import pickupTruckImg from "../../assets/VehicleTypes/Pickup Trucks.webp";
@@ -73,41 +73,6 @@ const vehicleCategories: VehicleCategory[] = [
 ];
 
 function VehicleTypes() {
-  const categoryScrollerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const scroller = categoryScrollerRef.current;
-    if (!scroller) return;
-
-    const images = scroller.querySelectorAll<HTMLImageElement>("img[data-src]");
-    if (!("IntersectionObserver" in window)) {
-      images.forEach((image) => {
-        const source = image.dataset.src;
-        if (source) image.src = source;
-      });
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries, currentObserver) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting || !(entry.target instanceof HTMLImageElement)) {
-            return;
-          }
-
-          const source = entry.target.dataset.src;
-          if (source) entry.target.src = source;
-          entry.target.removeAttribute("data-src");
-          currentObserver.unobserve(entry.target);
-        });
-      },
-      { root: scroller, rootMargin: "0px 160px" }
-    );
-
-    images.forEach((image) => observer.observe(image));
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section className="vt-sans relative overflow-hidden bg-[#f4f5f7] py-10 sm:py-12 lg:py-16">
       <style>{fontCss}</style>
@@ -150,7 +115,6 @@ function VehicleTypes() {
             CATEGORY CARDS
         ========================================================= */}
         <div
-          ref={categoryScrollerRef}
           className="vt-scroll -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-7 lg:gap-4 lg:overflow-visible lg:pb-0"
         >
           {vehicleCategories.map((category) => (
@@ -163,8 +127,10 @@ function VehicleTypes() {
               ===================================================== */}
               <div className="relative h-[112px] w-full overflow-hidden bg-[#eceef1] sm:h-[124px] lg:h-[126px]">
                 <img
-                  data-src={category.image}
+                  src={category.image}
                   alt={category.name}
+                  width={640}
+                  height={427}
                   loading="lazy"
                   decoding="async"
                   fetchPriority="low"

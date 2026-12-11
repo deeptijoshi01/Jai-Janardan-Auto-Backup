@@ -15,6 +15,7 @@ import bg2 from "../assets/admindashboard/bg2.webp";
 import { adminFetch } from "../services/adminAuth";
 import { getVehicleCategoryLabel, type Vehicle } from "../types/vehicle";
 import { API_BASE_URL } from "../config/api";
+import { optimizeCloudinaryImageUrl } from "../utils/optimizeImageUrl";
 
 /* Palette (from logo): red #d71920 · red dark #b01017 · black #15171c · white · grey #f4f5f7 */
 
@@ -248,8 +249,12 @@ const AllVehicles = () => {
                 >
                   <div className="flex gap-3">
                     <img
-                      src={vehicle.images?.[0]?.url || bg2}
+                      src={optimizeCloudinaryImageUrl(vehicle.images?.[0]?.url || bg2, 480)}
                       alt={vehicle.title}
+                      width={480}
+                      height={360}
+                      loading="lazy"
+                      decoding="async"
                       className="h-20 w-24 shrink-0 rounded-xl object-cover"
                     />
                     <div className="min-w-0 flex-1">
@@ -319,8 +324,12 @@ const AllVehicles = () => {
                       <td className="px-3 py-3">
                         <div className="flex items-center gap-3">
                           <img
-                            src={vehicle.images?.[0]?.url || bg2}
+                            src={optimizeCloudinaryImageUrl(vehicle.images?.[0]?.url || bg2, 320)}
                             alt={vehicle.title}
+                            width={320}
+                            height={240}
+                            loading="lazy"
+                            decoding="async"
                             className="h-12 w-16 rounded-lg object-cover"
                           />
                           <div className="min-w-0">

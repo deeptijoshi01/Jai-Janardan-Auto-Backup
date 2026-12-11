@@ -1478,6 +1478,7 @@ const PublicVehicles = () => {
                   >
                     <PublicVehicleCard
                       vehicle={vehicle}
+                      priority={index === 0}
                     />
                   </div>
                 )
