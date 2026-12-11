@@ -16,6 +16,8 @@ import { API_BASE_URL } from "../config/api";
 
 const heroImage = "/images/hero-desktop-1a43e2d810.webp";
 
+/* Palette (from logo): red #d71920 · red dark #b01017 · black #15171c · white · grey #f4f5f7 */
+
 /* -------------------------------------------------------------------------- */
 /*  CONFIG                                                                    */
 /* -------------------------------------------------------------------------- */
@@ -91,18 +93,27 @@ const initialForm: FormState = {
 /*  STYLES                                                                    */
 /* -------------------------------------------------------------------------- */
 
+const fontCss = `
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+.ct-sans { font-family: 'Inter', system-ui, sans-serif; }
+.ct-head { font-family: 'Archivo', 'Inter', system-ui, sans-serif; }
+`;
+
 const cardClass =
-  "rounded-2xl border border-[#e8e1d3] bg-white shadow-[0_1px_2px_rgba(15,28,48,0.04),0_14px_34px_-18px_rgba(15,28,48,0.14)]";
+  "rounded-2xl border border-black/10 bg-white shadow-[0_1px_2px_rgba(21,23,28,0.04),0_14px_34px_-20px_rgba(21,23,28,0.25)]";
 
 const inputClass =
-  "mt-2 block w-full rounded-xl border border-[#e3dccd] bg-[#fdfcf9] px-4 py-3.5 text-base text-[#0f1c30] outline-none transition placeholder:text-[#9b9484] focus:border-[#b98f3f] focus:bg-white focus:ring-4 focus:ring-[#c9a24b]/15 sm:text-sm";
+  "mt-2 block w-full rounded-xl border border-black/15 bg-[#f4f5f7] px-4 py-3.5 text-base text-[#15171c] outline-none transition placeholder:text-[#15171c]/40 focus:border-[#d71920] focus:bg-white focus:ring-4 focus:ring-[#d71920]/10 sm:text-sm";
 
-const labelClass = "block text-[13px] font-semibold text-[#0f1c30]";
+const labelClass = "block text-[13px] font-semibold text-[#15171c]";
 
-const errorClass = "mt-1.5 block text-xs font-medium text-[#c0392b]";
+const errorClass = "mt-1.5 block text-xs font-medium text-[#d71920]";
 
 const rowLinkClass =
-  "group/row flex min-h-12 items-center justify-between gap-2 rounded-xl border border-[#ece6d8] bg-[#faf8f3] px-3.5 text-sm font-medium text-[#0f1c30] transition-all duration-300 hover:border-[#c9a24b]/60 hover:bg-white active:scale-[0.98]";
+  "group/row flex min-h-12 items-center justify-between gap-2 rounded-xl border border-black/10 bg-[#f4f5f7] px-3.5 text-sm font-medium text-[#15171c] transition-all duration-300 hover:border-[#d71920]/60 hover:bg-white active:scale-[0.98]";
+
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920]";
 
 /* -------------------------------------------------------------------------- */
 /*  COMPONENT                                                                 */
@@ -205,51 +216,55 @@ export default function Contact() {
   };
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#f7f4ee] text-[#0f1c30]">
+    <main className="ct-sans min-h-screen overflow-x-hidden bg-[#f4f5f7] text-[#15171c]">
+      <style>{fontCss}</style>
+
       {/* ============================ HERO ============================ */}
-      <section className="relative isolate overflow-hidden border-b border-[#e8e1d3]">
+      <section className="relative isolate overflow-hidden border-b border-black/10">
         <div className="absolute inset-0 -z-10">
           <img
             src={heroImage}
             alt=""
             aria-hidden="true"
-            className="h-full w-full object-cover opacity-[0.16]"
+            className="h-full w-full object-cover opacity-[0.14]"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#f7f4ee]/70 via-[#f7f4ee]/90 to-[#f7f4ee]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/90 to-white" />
           <motion.div
             aria-hidden="true"
             animate={reduceMotion ? undefined : { y: [0, -16, 0] }}
             transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -right-20 top-8 h-64 w-64 rounded-full bg-[#c9a24b]/15 blur-3xl"
+            className="absolute -right-20 top-8 h-64 w-64 rounded-full bg-[#d71920]/15 blur-3xl"
           />
         </div>
 
-        <div className="mx-auto max-w-6xl px-5 pb-14 pt-28 sm:px-8 sm:pb-16 sm:pt-36 lg:px-10">
-          <motion.p
+        <div className="mx-auto max-w-6xl px-4 pb-8 pt-24 sm:px-8 sm:pb-10 sm:pt-28 lg:px-10 lg:pt-32">
+          <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#9a7424]"
+            className="flex items-center gap-2.5"
           >
-            <span className="h-px w-8 bg-[#b98f3f]" />
-            Get in touch
-          </motion.p>
+            <span className="h-1 w-7 -skew-x-[28deg] bg-[#d71920]" aria-hidden="true" />
+            <p className="text-xs font-semibold tracking-wide text-[#15171c]/65 sm:text-sm">
+              Get in touch
+            </p>
+          </motion.div>
 
           <motion.h1
             initial={reduceMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 max-w-2xl text-[2.3rem] font-semibold leading-[1.12] tracking-tight text-[#0f1c30] sm:text-5xl lg:text-[3.4rem]"
+            className="ct-head mt-3 max-w-2xl text-[2rem] font-extrabold leading-[1.1] tracking-tight text-[#15171c] sm:text-5xl lg:text-[3.2rem]"
           >
             Let&apos;s talk about your
-            <span className="block text-[#9a7424]">next vehicle.</span>
+            <span className="block text-[#d71920]">next vehicle.</span>
           </motion.h1>
 
           <motion.p
             initial={reduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.14 }}
-            className="mt-5 max-w-md text-base leading-7 text-[#5a6270] sm:text-lg"
+            className="mt-3 max-w-md text-[15px] leading-6 text-[#15171c]/65 sm:mt-4 sm:text-lg sm:leading-7"
           >
             Buying, selling or finance &mdash; call us, chat on WhatsApp or send
             an enquiry. We&apos;ll get back to you quickly.
@@ -259,12 +274,12 @@ export default function Contact() {
             initial={reduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.22 }}
-            className="mt-8 flex flex-col gap-3 sm:flex-row"
+            className="mt-5 flex flex-col gap-3 sm:mt-6 sm:flex-row"
           >
             <motion.a
               whileTap={{ scale: 0.97 }}
               href={telHref(team[0].phones[0])}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#0f1c30] px-6 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(15,28,48,0.6)] transition hover:-translate-y-0.5 hover:bg-[#1a2d4a]"
+              className={`inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#d71920] px-6 text-sm font-semibold text-white shadow-[0_10px_24px_-12px_rgba(215,25,32,0.7)] transition hover:-translate-y-0.5 hover:bg-[#b01017] ${focusRing}`}
             >
               <Phone size={16} aria-hidden="true" />
               Call Now
@@ -284,43 +299,43 @@ export default function Contact() {
       </section>
 
       {/* ======================== CONTACT CARDS ======================== */}
-      <section className="mx-auto max-w-6xl px-5 pt-12 sm:px-8 sm:pt-14 lg:px-10">
-        <div className="grid gap-4 md:grid-cols-3">
+      <section className="mx-auto max-w-6xl px-4 pt-6 sm:px-8 sm:pt-8 lg:px-10">
+        <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
           {team.map((person, i) => (
             <motion.article
               key={person.name}
               {...fadeUp(i * 0.08)}
               whileHover={reduceMotion ? undefined : { y: -3 }}
-              className={`group p-5 transition-colors hover:border-[#c9a24b]/50 ${cardClass}`}
+              className={`group p-4 transition-colors hover:border-[#d71920]/50 sm:p-5 ${cardClass}`}
             >
               <div className="flex items-center gap-3.5">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f4ead0] text-sm font-bold text-[#7a5a14] ring-1 ring-[#c9a24b]/30 transition-transform duration-500 group-hover:scale-105">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#d71920] text-sm font-bold text-white shadow-md shadow-[#d71920]/25 transition-transform duration-500 group-hover:scale-105">
                   {initials(person.name)}
                 </span>
                 <div className="min-w-0">
-                  <h3 className="truncate text-lg font-semibold tracking-tight text-[#0f1c30]">
+                  <h3 className="ct-head truncate text-lg font-bold tracking-tight text-[#15171c]">
                     {person.name}
                   </h3>
-                  <p className="truncate text-xs text-[#7b8290]">
+                  <p className="truncate text-xs text-[#15171c]/55">
                     {person.marathi}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-col gap-2">
+              <div className="mt-3 flex flex-col gap-2 sm:mt-4">
                 {person.phones.map((num) => (
                   <a key={num} href={telHref(num)} className={rowLinkClass}>
                     <span className="flex items-center gap-2.5 tracking-wide">
                       <Phone
                         size={15}
-                        className="text-[#9a7424]"
+                        className="text-[#d71920]"
                         aria-hidden="true"
                       />
                       +91 {prettyPhone(num)}
                     </span>
                     <ArrowRight
                       size={15}
-                      className="text-[#9a7424]/60 transition-transform duration-300 group-hover/row:translate-x-0.5"
+                      className="text-[#d71920]/60 transition-transform duration-300 group-hover/row:translate-x-0.5"
                       aria-hidden="true"
                     />
                   </a>
@@ -356,22 +371,22 @@ export default function Contact() {
           <motion.article
             {...fadeUp(0.16)}
             whileHover={reduceMotion ? undefined : { y: -3 }}
-            className={`flex flex-col p-5 transition-colors hover:border-[#c9a24b]/50 ${cardClass}`}
+            className={`flex flex-col p-4 transition-colors hover:border-[#d71920]/50 sm:p-5 ${cardClass}`}
           >
             <div className="flex items-center gap-3.5">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f4ead0] text-[#7a5a14] ring-1 ring-[#c9a24b]/30">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#15171c] text-white">
                 <MapPin size={20} aria-hidden="true" />
               </span>
               <div>
-                <h3 className="text-lg font-semibold tracking-tight text-[#0f1c30]">
+                <h3 className="ct-head text-lg font-bold tracking-tight text-[#15171c]">
                   Visit Us
                 </h3>
-                <p className="text-xs text-[#7b8290]">{ADDRESS_NAME}</p>
+                <p className="text-xs text-[#15171c]/55">{ADDRESS_NAME}</p>
               </div>
             </div>
 
-            <address className="mt-4 flex-1 text-sm not-italic leading-6 text-[#5a6270]">
-              <span className="font-semibold text-[#0f1c30]">
+            <address className="mt-3 flex-1 text-sm not-italic leading-6 text-[#15171c]/65 sm:mt-4">
+              <span className="font-semibold text-[#15171c]">
                 {ADDRESS_NAME}
               </span>
               {ADDRESS_LINES.map((line) => (
@@ -385,11 +400,11 @@ export default function Contact() {
               href={MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/btn mt-4 inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-[#d9cfb6] bg-[#faf8f3] px-4 text-sm font-semibold text-[#0f1c30] transition-all hover:border-[#b98f3f] hover:bg-white active:scale-[0.98]"
+              className={`group/btn mt-3 inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-black/15 bg-[#f4f5f7] px-4 text-sm font-semibold text-[#15171c] transition-all hover:border-[#d71920] hover:bg-white active:scale-[0.98] sm:mt-4 ${focusRing}`}
             >
               <Compass
                 size={17}
-                className="text-[#9a7424] transition-transform duration-500 group-hover/btn:rotate-[30deg]"
+                className="text-[#d71920] transition-transform duration-500 group-hover/btn:rotate-[30deg]"
                 aria-hidden="true"
               />
               Get Directions
@@ -399,12 +414,12 @@ export default function Contact() {
       </section>
 
       {/* ============================ MAP ============================ */}
-      <section className="mx-auto max-w-6xl px-5 pt-4 sm:px-8 lg:px-10">
+      <section className="mx-auto max-w-6xl px-4 pt-3 sm:px-8 sm:pt-4 lg:px-10">
         <motion.div
           {...fadeUp(0.1)}
           className={`overflow-hidden p-2 sm:p-3 ${cardClass}`}
         >
-          <div className="relative h-[320px] w-full overflow-hidden rounded-xl bg-[#f0ebdf] sm:h-[400px]">
+          <div className="relative h-[260px] w-full overflow-hidden rounded-xl bg-[#eceef1] sm:h-[340px]">
             <iframe
               title={`${ADDRESS_NAME} location map`}
               src={MAP_EMBED_URL}
@@ -414,11 +429,11 @@ export default function Contact() {
               className="absolute inset-0 h-full w-full border-0"
             />
           </div>
-          <div className="flex flex-col gap-3 px-2 pb-2 pt-4 sm:flex-row sm:items-center sm:justify-between sm:px-3">
-            <p className="flex items-start gap-2.5 text-sm leading-6 text-[#5a6270]">
+          <div className="flex flex-col gap-3 px-2 pb-2 pt-3 sm:flex-row sm:items-center sm:justify-between sm:px-3 sm:pt-4">
+            <p className="flex items-start gap-2.5 text-sm leading-6 text-[#15171c]/65">
               <MapPin
                 size={17}
-                className="mt-1 shrink-0 text-[#9a7424]"
+                className="mt-1 shrink-0 text-[#d71920]"
                 aria-hidden="true"
               />
               <span>{ADDRESS_FULL}</span>
@@ -427,7 +442,7 @@ export default function Contact() {
               href={MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0f1c30] px-5 text-sm font-semibold text-white transition hover:bg-[#1a2d4a] active:scale-[0.98]"
+              className={`inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#15171c] px-5 text-sm font-semibold text-white transition hover:bg-[#d71920] active:scale-[0.98] ${focusRing}`}
             >
               <Compass size={16} aria-hidden="true" />
               Open in Google Maps
@@ -439,23 +454,25 @@ export default function Contact() {
       {/* ========================= CONTACT FORM ========================= */}
       <section
         id="contact-form"
-        className="mx-auto max-w-6xl scroll-mt-6 px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24"
+        className="mx-auto max-w-6xl scroll-mt-6 px-4 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14"
       >
-        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+        <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <motion.div {...fadeUp()} className="lg:pt-4">
-            <span className="block h-[3px] w-10 rounded-full bg-gradient-to-r from-[#c9a24b] to-[#a27e3d]" />
-            <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#9a7424]">
-              Enquiry
-            </p>
-            <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-[#0f1c30] sm:text-4xl">
+            <div className="flex items-center gap-2.5">
+              <span className="h-1 w-7 -skew-x-[28deg] bg-[#d71920]" aria-hidden="true" />
+              <p className="text-xs font-semibold tracking-wide text-[#15171c]/65 sm:text-sm">
+                Enquiry
+              </p>
+            </div>
+            <h2 className="ct-head mt-3 text-[1.75rem] font-extrabold leading-tight tracking-tight text-[#15171c] sm:text-4xl">
               Send us a message.
             </h2>
-            <p className="mt-4 max-w-sm text-sm leading-6 text-[#5a6270] sm:text-base">
+            <p className="mt-3 max-w-sm text-sm leading-6 text-[#15171c]/65 sm:text-base">
               Fill in a few details and tap send. Your enquiry opens directly in
               WhatsApp so our team can reply fast.
             </p>
 
-            <div className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-emerald-600/20 bg-emerald-50 px-4 py-2 text-xs font-medium text-emerald-800">
+            <div className="mt-5 inline-flex items-center gap-2.5 rounded-full border border-emerald-600/20 bg-emerald-50 px-4 py-2 text-xs font-medium text-emerald-800">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
@@ -468,7 +485,7 @@ export default function Contact() {
             {...fadeUp(0.08)}
             onSubmit={handleSubmit}
             noValidate
-            className={`p-5 sm:p-8 ${cardClass}`}
+            className={`p-4 sm:p-8 ${cardClass}`}
           >
             {submissionError && (
               <p
@@ -478,9 +495,9 @@ export default function Contact() {
                 {submissionError}
               </p>
             )}
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
               <label className={labelClass}>
-                Full Name <span className="text-[#b98f3f]">*</span>
+                Full Name <span className="text-[#d71920]">*</span>
                 <input
                   type="text"
                   autoComplete="name"
@@ -496,7 +513,7 @@ export default function Contact() {
               </label>
 
               <label className={labelClass}>
-                Phone Number <span className="text-[#b98f3f]">*</span>
+                Phone Number <span className="text-[#d71920]">*</span>
                 <input
                   type="tel"
                   inputMode="tel"
@@ -528,18 +545,18 @@ export default function Contact() {
                   </select>
                   <ChevronDown
                     size={17}
-                    className="pointer-events-none absolute right-4 top-1/2 mt-1 -translate-y-1/2 text-[#9a7424]"
+                    className="pointer-events-none absolute right-4 top-1/2 mt-1 -translate-y-1/2 text-[#d71920]"
                     aria-hidden="true"
                   />
                 </div>
               </label>
 
               <label className={`${labelClass} sm:col-span-2`}>
-                Message <span className="text-[#b98f3f]">*</span>
+                Message <span className="text-[#d71920]">*</span>
                 <textarea
                   value={form.message}
                   onChange={(e) => update("message", e.target.value)}
-                  className={`${inputClass} min-h-[140px] resize-y`}
+                  className={`${inputClass} min-h-[120px] resize-y sm:min-h-[140px]`}
                   placeholder="Tell us how we can help..."
                   aria-invalid={Boolean(errors.message)}
                 />
@@ -549,15 +566,15 @@ export default function Contact() {
               </label>
             </div>
 
-            <div className="mt-6">
+            <div className="mt-5 sm:mt-6">
               <motion.button
                 type="submit"
                 whileTap={{ scale: 0.98 }}
-                className="group relative inline-flex h-14 w-full items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-[#0f1c30] px-7 text-sm font-semibold text-white shadow-[0_12px_28px_-14px_rgba(15,28,48,0.7)] transition-colors hover:bg-[#1a2d4a] sm:w-auto"
+                className={`group relative inline-flex h-14 w-full items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-[#d71920] px-7 text-sm font-semibold text-white shadow-[0_12px_28px_-14px_rgba(215,25,32,0.8)] transition-colors hover:bg-[#b01017] sm:w-auto ${focusRing}`}
               >
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-[320%]"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-[320%]"
                 />
                 <Send size={16} aria-hidden="true" />
                 Send on WhatsApp

@@ -51,13 +51,25 @@ interface UploadedImage {
   publicId: string;
 }
 
+const sellFont = `
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+.sell-sans {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.sell-head {
+  font-family: 'Archivo', 'Inter', system-ui, sans-serif;
+}
+`;
+
 const fieldClass =
-  "mt-2 h-12 w-full rounded-xl border border-[#e6e1d6] bg-[#fdfcf9] px-4 text-sm text-[#14110a] outline-none transition placeholder:text-[#a39d90] focus:border-[#c9a050] focus:bg-white focus:ring-4 focus:ring-[#c9a050]/15 disabled:cursor-not-allowed disabled:opacity-60";
+  "mt-2 h-12 w-full rounded-xl border border-[#e4e4e7] bg-[#fafafa] px-4 text-base text-[#17171a] outline-none transition placeholder:text-[#9a9da5] focus:border-[#d71920] focus:bg-white focus:ring-2 focus:ring-[#d71920]/20 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm";
 const textareaClass =
-  "mt-2 w-full rounded-xl border border-[#e6e1d6] bg-[#fdfcf9] px-4 py-3 text-sm text-[#14110a] outline-none transition placeholder:text-[#a39d90] focus:border-[#c9a050] focus:bg-white focus:ring-4 focus:ring-[#c9a050]/15";
-const labelClass = "block text-sm font-semibold text-[#39352d]";
+  "mt-2 w-full rounded-xl border border-[#e4e4e7] bg-[#fafafa] px-4 py-3 text-base text-[#17171a] outline-none transition placeholder:text-[#9a9da5] focus:border-[#d71920] focus:bg-white focus:ring-2 focus:ring-[#d71920]/20 sm:text-sm";
+const labelClass = "block text-sm font-semibold text-[#27282d]";
 const cardClass =
-  "rounded-3xl border border-[#efeae0] bg-white p-5 shadow-[0_10px_40px_-18px_rgba(60,40,0,0.25)] sm:p-7";
+  "rounded-2xl border border-[#e7e7ea] bg-white p-4 shadow-[0_2px_8px_rgba(23,23,26,0.05)] sm:p-7";
 
 const trustPoints = [
   { icon: ShieldCheck, title: "Quick evaluation", text: "Fast review by our team" },
@@ -103,9 +115,9 @@ function Field({
   return (
     <label className={`${labelClass} ${className}`}>
       {label}
-      {required && <span className="text-red-500"> *</span>}
+      {required && <span className="text-[#d71920]"> *</span>}
       {children}
-      {hint && <span className="mt-1.5 block text-xs font-normal text-[#8a8478]">{hint}</span>}
+      {hint && <span className="mt-1.5 block text-xs font-normal text-[#80848d]">{hint}</span>}
     </label>
   );
 }
@@ -121,12 +133,12 @@ function SectionHeading({
 }) {
   return (
     <div className="flex items-center gap-3.5">
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#f6e7c4] to-[#ecd4a0] text-[#76591f]">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#d71920]/[0.08] text-[#d71920] sm:h-12 sm:w-12">
         <Icon size={22} />
       </span>
-      <div>
-        <h2 className="font-serif text-xl font-semibold leading-tight sm:text-2xl">{title}</h2>
-        {subtitle && <p className="mt-0.5 text-sm text-[#6b665c]">{subtitle}</p>}
+      <div className="min-w-0">
+        <h2 className="sell-head text-lg font-extrabold leading-tight tracking-tight text-[#17171a] sm:text-2xl">{title}</h2>
+        {subtitle && <p className="mt-0.5 text-sm text-[#62666f]">{subtitle}</p>}
       </div>
     </div>
   );
@@ -370,34 +382,34 @@ export default function SellYourVehicle() {
     ];
 
     return (
-      <main className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#f9f0d9] via-[#fbf8ef] to-[#fbfaf7] px-3 pb-14 pt-24 sm:px-6 sm:pt-28">
-        {/* soft gold lines, desktop only */}
-        <span aria-hidden className="pointer-events-none absolute -left-24 top-40 hidden h-px w-[28rem] rotate-[28deg] bg-gradient-to-r from-transparent via-[#d9b765] to-transparent lg:block" />
-        <span aria-hidden className="pointer-events-none absolute -right-24 top-32 hidden h-px w-[28rem] -rotate-[28deg] bg-gradient-to-r from-transparent via-[#d9b765] to-transparent lg:block" />
+      <main className="sell-sans relative min-h-screen overflow-hidden bg-[#f7f7f8] px-3 pb-14 pt-24 text-[#17171a] sm:px-6 sm:pt-28">
+        <style>{sellFont}</style>
 
-        <section className="relative mx-auto max-w-5xl overflow-hidden rounded-[28px] border border-[#ecdcb4] bg-white/95 shadow-[0_30px_80px_-30px_rgba(120,85,20,0.35)]">
+        <section className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-[#e7e7ea] bg-white shadow-[0_8px_30px_-12px_rgba(23,23,26,0.18)]">
+          <div className="h-[3px] bg-[#d71920]" aria-hidden="true" />
+
           {/* Top: message + visual */}
           <div className="grid items-center lg:grid-cols-[1fr_1.1fr]">
             <div className="px-5 pb-2 pt-9 text-center sm:px-10 sm:pt-12">
               <div className="relative mx-auto flex h-24 w-24 items-center justify-center">
-                <span aria-hidden className="absolute inset-0 rounded-full bg-[#f6e7c4]/70" />
-                <span aria-hidden className="absolute -inset-2 rounded-full border border-dashed border-[#e3c982]" />
-                <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#c9a050] to-[#8a6218] text-white shadow-lg">
+                <span aria-hidden className="absolute inset-0 rounded-full bg-[#d71920]/10" />
+                <span aria-hidden className="absolute -inset-2 rounded-full border border-dashed border-[#d71920]/40" />
+                <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#d71920] text-white shadow-lg">
                   <Check size={34} strokeWidth={3} />
                 </span>
               </div>
-              <h1 className="mt-5 font-serif text-3xl font-bold leading-[1.1] text-[#14110a] sm:text-5xl">
-                Vehicle Submission <span className="text-[#9a7424]">Received</span>
+              <h1 className="sell-head mt-5 text-[1.9rem] font-extrabold leading-[1.1] tracking-tight text-[#17171a] sm:text-5xl">
+                Vehicle Submission <span className="text-[#d71920]">Received</span>
               </h1>
-              <p className="mt-5 text-base font-medium text-[#39352d]">Thank you for choosing Jai Janardan Auto.</p>
-              <p className="mx-auto mt-2 max-w-sm leading-7 text-[#6b665c]">
+              <p className="mt-5 text-base font-semibold text-[#27282d]">Thank you for choosing Jai Janardan Auto.</p>
+              <p className="mx-auto mt-2 max-w-sm leading-7 text-[#62666f]">
                 Your vehicle details have been submitted successfully. Our team will review the information and
                 contact you shortly.
               </p>
             </div>
 
             <div className="relative mx-auto mt-2 w-full max-w-lg px-4 pb-2 lg:mt-0 lg:max-w-none lg:px-0 lg:pb-0">
-              <span aria-hidden className="absolute left-1/2 top-3 h-40 w-40 -translate-x-1/2 rounded-full bg-gradient-to-b from-[#f1dba8] to-[#faf1da] sm:h-56 sm:w-56 lg:top-0 lg:h-72 lg:w-72" />
+              <span aria-hidden className="absolute left-1/2 top-3 h-40 w-40 -translate-x-1/2 rounded-full bg-[#f1f1f3] sm:h-56 sm:w-56 lg:top-0 lg:h-72 lg:w-72" />
               <div className="relative flex items-end justify-center pt-8 lg:pt-12">
                 <img src={miniTrucksImg} alt="" className="relative z-10 -mr-[10%] w-[34%] object-contain mix-blend-multiply drop-shadow-lg" />
                 <img src={tippersImg} alt="Commercial trucks" className="relative z-20 w-[58%] object-contain mix-blend-multiply drop-shadow-xl" />
@@ -408,9 +420,12 @@ export default function SellYourVehicle() {
 
           <div className="space-y-4 px-3 pb-8 pt-4 sm:px-8">
             {/* What happens next */}
-            <section className="rounded-2xl border border-[#efeae0] bg-[#fdfbf5] p-5 sm:p-6">
-              <h2 className="font-serif text-xl font-bold sm:text-2xl">What happens next?</h2>
-              <p className="mt-1 text-sm text-[#6b665c]">Here&apos;s what you can expect after your submission.</p>
+            <section className="rounded-xl border border-[#e7e7ea] bg-[#fafafa] p-5 sm:p-6">
+              <div className="mb-3 flex items-center gap-2.5">
+                <span className="h-[3px] w-6 shrink-0 rounded-full bg-[#d71920]" />
+              </div>
+              <h2 className="sell-head text-xl font-extrabold tracking-tight sm:text-2xl">What happens next?</h2>
+              <p className="mt-1 text-sm text-[#62666f]">Here&apos;s what you can expect after your submission.</p>
 
               <ol className="mt-6 grid gap-y-7 sm:grid-cols-4 sm:gap-x-4">
                 {nextSteps.map(({ icon: Icon, title, text }, index) => (
@@ -419,23 +434,23 @@ export default function SellYourVehicle() {
                       <span
                         aria-hidden
                         className={`absolute bottom-[-1.75rem] left-6 top-12 w-0.5 -translate-x-1/2 sm:bottom-auto sm:left-[3.75rem] sm:right-2 sm:top-6 sm:h-0.5 sm:w-auto sm:translate-x-0 sm:-translate-y-1/2 ${
-                          index === 0 ? "bg-[#c9a050]" : "bg-[#e0dbd0]"
+                          index === 0 ? "bg-[#d71920]" : "bg-[#e4e4e7]"
                         }`}
                       />
                     )}
                     <span
                       className={`relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${
                         index === 0
-                          ? "bg-gradient-to-br from-[#c9a050] to-[#8a6218] text-white shadow-md"
-                          : "border border-[#e0dbd0] bg-white text-[#4d493f]"
+                          ? "bg-[#d71920] text-white shadow-md"
+                          : "border border-[#e4e4e7] bg-white text-[#45474e]"
                       }`}
                     >
                       <Icon size={20} />
                     </span>
-                    <span className="block sm:mt-3">
-                      <span className="block text-sm font-bold text-[#14110a]">0{index + 1}</span>
-                      <span className="mt-0.5 block font-serif text-base font-bold leading-tight">{title}</span>
-                      <span className="mt-1 block text-sm leading-snug text-[#6b665c]">{text}</span>
+                    <span className="block min-w-0 sm:mt-3">
+                      <span className="block text-xs font-bold tracking-wider text-[#d71920]">0{index + 1}</span>
+                      <span className="sell-head mt-0.5 block text-base font-bold leading-tight text-[#17171a]">{title}</span>
+                      <span className="mt-1 block text-sm leading-snug text-[#62666f]">{text}</span>
                     </span>
                   </li>
                 ))}
@@ -443,15 +458,15 @@ export default function SellYourVehicle() {
             </section>
 
             {/* Privacy */}
-            <div className="flex items-center gap-4 rounded-2xl bg-[#eef5ea] p-4 sm:px-6">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-emerald-700 shadow-sm">
+            <div className="flex items-center gap-4 rounded-xl border border-[#e7e7ea] bg-[#f5f5f6] p-4 sm:px-6">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-[#d71920] ring-1 ring-[#e4e4e7]">
                 <ShieldCheck size={22} />
               </span>
               <p className="text-sm">
-                <span className="block font-semibold leading-snug text-emerald-900">
+                <span className="block font-semibold leading-snug text-[#17171a]">
                   Your contact details are kept private and will only be used to review your vehicle submission.
                 </span>
-                <span className="mt-0.5 block text-xs text-[#6b665c]">
+                <span className="mt-0.5 block text-xs text-[#62666f]">
                   You will receive a call or message from our team shortly.
                 </span>
               </p>
@@ -461,28 +476,28 @@ export default function SellYourVehicle() {
             <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:justify-center">
               <Link
                 to="/"
-                className="inline-flex h-14 items-center justify-center gap-2 rounded-xl border-2 border-[#14110a] bg-white px-8 text-base font-semibold text-[#14110a] transition hover:bg-[#f6f3ec] sm:min-w-56"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-[#17171a] bg-white px-8 text-sm font-bold text-[#17171a] transition hover:bg-[#17171a] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d71920] focus-visible:ring-offset-2 sm:min-w-56"
               >
                 <ArrowLeft size={18} /> Back to Home
               </Link>
               <Link
                 to="/buy-vehicles"
-                className="inline-flex h-14 items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#e3b94f] to-[#c9972c] px-8 text-base font-semibold text-[#14110a] shadow-lg transition hover:brightness-105 sm:min-w-56"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#d71920] px-8 text-sm font-bold text-white transition hover:bg-[#b5141a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d71920] focus-visible:ring-offset-2 sm:min-w-56"
               >
                 <Search size={18} /> Browse Vehicles <ArrowRight size={18} />
               </Link>
             </div>
 
             {/* Assurances */}
-            <ul className="grid gap-4 pt-4 sm:grid-cols-3 sm:gap-0">
+            <ul className="grid gap-4 border-t border-[#ededf0] pt-5 sm:grid-cols-3 sm:gap-0">
               {assurances.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="flex items-center gap-3 sm:px-4 sm:[&:not(:first-child)]:border-l sm:[&:not(:first-child)]:border-[#e6e1d6]">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#fbf1d9] text-[#8a6218]">
-                    <Icon size={22} />
+                <li key={title} className="flex items-center gap-3 sm:px-4 sm:[&:not(:first-child)]:border-l sm:[&:not(:first-child)]:border-[#e4e4e7]">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#d71920]/[0.08] text-[#d71920]">
+                    <Icon size={21} />
                   </span>
                   <span>
-                    <span className="block text-sm font-semibold">{title}</span>
-                    <span className="mt-0.5 block text-xs leading-snug text-[#777166]">{text}</span>
+                    <span className="block text-sm font-bold text-[#17171a]">{title}</span>
+                    <span className="mt-0.5 block text-xs leading-snug text-[#6b6f78]">{text}</span>
                   </span>
                 </li>
               ))}
@@ -501,37 +516,45 @@ export default function SellYourVehicle() {
   ];
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#fbfaf7] pb-16 pt-20 text-[#14110a] sm:pt-24">
+    <main className="sell-sans min-h-screen overflow-x-clip bg-[#f7f7f8] pb-16 pt-20 text-[#17171a] sm:pt-24">
+      <style>{sellFont}</style>
+
       {/* ───────── Hero ───────── */}
       <section className="relative">
-        <div className="mx-auto max-w-6xl px-4 sm:px-7 lg:px-10">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-7 lg:px-10">
           <Link
             to="/"
-            className="inline-flex h-10 items-center gap-2 rounded-full border border-[#e6e1d6] bg-white px-4 text-sm font-medium text-[#4d493f] shadow-sm transition hover:border-[#c9a050]"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#e4e4e7] bg-white px-4 text-sm font-semibold text-[#27282d] transition hover:border-[#d71920] hover:text-[#d71920] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d71920]"
           >
             <ArrowLeft size={16} /> Home
           </Link>
 
-          <div className="mt-6 grid items-center gap-2 lg:grid-cols-[1fr_1.15fr] lg:gap-6">
+          <div className="mt-6 grid items-center gap-6 lg:grid-cols-[1fr_1.1fr] lg:gap-10">
             <header>
-              <p className="text-sm font-semibold text-[#9a7424]">Sell with Jai Janardan Auto</p>
-              <h1 className="mt-1.5 font-serif text-4xl font-bold leading-[1.08] sm:text-5xl lg:text-6xl">
-                Sell Your <span className="text-[#9a7424]">Vehicle</span>
+              <p className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#d71920]">
+                <span className="h-[3px] w-6 shrink-0 rounded-full bg-[#d71920]" />
+                Sell with Jai Janardan Auto
+              </p>
+              <h1 className="sell-head mt-3 text-[2.4rem] font-extrabold leading-[1.05] tracking-tight text-[#17171a] sm:text-5xl lg:text-6xl">
+                Sell Your <span className="text-[#d71920]">Vehicle</span>
               </h1>
-              <p className="mt-4 max-w-md leading-7 text-[#6b665c]">
+              <p className="mt-4 max-w-md leading-7 text-[#62666f]">
                 Get the right value for your vehicle with a trusted platform. Share your details and our team will
                 review your request before any listing goes live.
               </p>
 
               <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
                 {trustPoints.map(({ icon: Icon, title, text }) => (
-                  <li key={title} className="flex items-center gap-3 sm:flex-col sm:items-start sm:gap-2">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#f6e7c4] to-[#e8cd93] text-[#76591f] shadow-sm">
-                      <Icon size={20} />
+                  <li
+                    key={title}
+                    className="flex items-center gap-3 rounded-xl border border-[#e7e7ea] bg-white p-3 sm:flex-col sm:items-start sm:gap-2.5 sm:p-4"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#d71920] text-white">
+                      <Icon size={19} />
                     </span>
-                    <span>
-                      <span className="block text-sm font-semibold leading-tight">{title}</span>
-                      <span className="mt-0.5 block text-xs leading-snug text-[#777166]">{text}</span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-bold leading-tight text-[#17171a]">{title}</span>
+                      <span className="mt-0.5 block text-xs leading-snug text-[#6b6f78]">{text}</span>
                     </span>
                   </li>
                 ))}
@@ -539,23 +562,26 @@ export default function SellYourVehicle() {
             </header>
 
             {/* Hero visual */}
-            <div className="relative mx-auto mt-6 w-full max-w-xl lg:mt-0 lg:max-w-none">
-              <div className="absolute left-1/2 top-2 h-44 w-44 -translate-x-1/2 rounded-full bg-gradient-to-b from-[#f1dba8] to-[#f8eed4] sm:h-60 sm:w-60 lg:left-[46%] lg:top-0 lg:h-72 lg:w-72" />
-              <div className="relative flex items-end justify-center pt-6 sm:pt-8">
-                <img
-                  src={tippersImg}
-                  alt="Commercial tipper truck"
-                  className="relative z-10 w-[64%] object-contain mix-blend-multiply drop-shadow-xl"
-                />
-                <img
-                  src={innovaImg}
-                  alt="Toyota Innova Crysta"
-                  className="relative z-20 -ml-[14%] w-[52%] object-contain mix-blend-multiply drop-shadow-xl"
-                />
-              </div>
-              <div className="relative z-30 mx-auto mt-3 w-fit rounded-2xl border border-[#ecdcb4] bg-gradient-to-br from-[#fbf1d9] to-[#f3e1b4] px-5 py-3 text-center shadow-md lg:absolute lg:-top-1 lg:right-0 lg:mt-0 lg:w-44 lg:text-left">
-                <p className="font-serif text-lg font-semibold leading-tight">Turn your vehicle into value</p>
-                <p className="mt-1 text-xs text-[#6b5a2f]">Safe. Simple. Reliable.</p>
+            <div className="relative mx-auto w-full max-w-xl overflow-hidden rounded-2xl border border-[#e7e7ea] bg-[#f1f1f3] lg:max-w-none">
+              <div className="h-[3px] bg-[#d71920]" aria-hidden="true" />
+              <div className="relative px-4 pb-5 pt-6 sm:px-8 sm:pt-8">
+                <div className="absolute left-1/2 top-4 h-44 w-44 -translate-x-1/2 rounded-full bg-white sm:h-60 sm:w-60 lg:left-[46%] lg:top-3 lg:h-72 lg:w-72" />
+                <div className="relative flex items-end justify-center">
+                  <img
+                    src={tippersImg}
+                    alt="Commercial tipper truck"
+                    className="relative z-10 w-[64%] object-contain mix-blend-multiply drop-shadow-xl"
+                  />
+                  <img
+                    src={innovaImg}
+                    alt="Toyota Innova Crysta"
+                    className="relative z-20 -ml-[14%] w-[52%] object-contain mix-blend-multiply drop-shadow-xl"
+                  />
+                </div>
+                <div className="relative z-30 mx-auto mt-4 w-fit rounded-xl bg-[#17171a] px-5 py-3 text-center lg:absolute lg:right-6 lg:top-6 lg:mt-0 lg:w-48 lg:text-left">
+                  <p className="sell-head text-base font-bold leading-tight text-white">Turn your vehicle into value</p>
+                  <p className="mt-1 text-xs font-medium text-[#ff4d57]">Safe. Simple. Reliable.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -566,10 +592,10 @@ export default function SellYourVehicle() {
               {vehicleStrip.map((item) => (
                 <li
                   key={item.name}
-                  className="flex w-28 shrink-0 flex-col items-center rounded-2xl border border-[#efeae0] bg-white px-2 pb-2.5 pt-2 shadow-sm"
+                  className="flex w-28 shrink-0 flex-col items-center rounded-xl border border-[#e7e7ea] bg-white px-2 pb-2.5 pt-2"
                 >
                   <img src={item.src} alt="" className="h-14 w-full object-contain mix-blend-multiply" />
-                  <span className="mt-1 text-center text-xs font-medium text-[#4d493f]">{item.name}</span>
+                  <span className="mt-1 text-center text-xs font-semibold text-[#45474e]">{item.name}</span>
                 </li>
               ))}
             </ul>
@@ -579,10 +605,10 @@ export default function SellYourVehicle() {
 
       {/* ───────── Progress ───────── */}
       <div className="sticky top-16 z-30 mt-6 sm:static sm:top-auto">
-        <div className="mx-auto max-w-6xl px-4 sm:px-7 lg:px-10">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-7 lg:px-10">
           <nav
             aria-label="Form progress"
-            className="rounded-2xl border border-[#efeae0] bg-white/95 px-3 py-3 shadow-sm backdrop-blur sm:px-6 sm:py-4"
+            className="rounded-xl border border-[#e7e7ea] bg-white/95 px-3 py-3 shadow-[0_2px_8px_rgba(23,23,26,0.05)] backdrop-blur sm:px-6 sm:py-4"
           >
             <ol className="flex items-center justify-between gap-1 sm:gap-3">
               {stepLabels.map((step, index) => {
@@ -592,30 +618,30 @@ export default function SellYourVehicle() {
                   <li key={step.target} className="flex flex-1 items-center gap-2 last:flex-none sm:gap-3">
                     <a
                       href={`#${step.target}`}
-                      className="flex items-center gap-2.5"
+                      className="flex items-center gap-2.5 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d71920] focus-visible:ring-offset-2"
                       aria-current={active ? "step" : undefined}
                     >
                       <span
-                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white shadow-sm transition ${
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white transition ${
                           done
-                            ? "bg-emerald-600"
+                            ? "bg-[#17171a]"
                             : active
-                            ? "bg-gradient-to-br from-[#b98a2d] to-[#8a6218]"
-                            : "bg-[#b9b5ab]"
+                            ? "bg-[#d71920]"
+                            : "bg-[#c4c6cc]"
                         }`}
                       >
                         {done ? <Check size={18} /> : index + 1}
                       </span>
                       <span className="hidden min-w-0 lg:block">
-                        <span className={`block text-sm font-semibold ${active ? "text-[#9a7424]" : "text-[#14110a]"}`}>
+                        <span className={`block text-sm font-bold ${active ? "text-[#d71920]" : "text-[#17171a]"}`}>
                           {step.title}
                         </span>
-                        <span className="block truncate text-xs text-[#777166]">{step.sub}</span>
+                        <span className="block truncate text-xs text-[#6b6f78]">{step.sub}</span>
                       </span>
                     </a>
                     {index < stepLabels.length - 1 && (
                       <span
-                        className={`h-0.5 flex-1 rounded-full ${done ? "bg-[#c9a050]" : "bg-[#e6e1d6]"}`}
+                        className={`h-0.5 flex-1 rounded-full ${done ? "bg-[#17171a]" : "bg-[#e4e4e7]"}`}
                         aria-hidden
                       />
                     )}
@@ -623,27 +649,27 @@ export default function SellYourVehicle() {
                 );
               })}
             </ol>
-            <p className="mt-2 text-center text-xs font-medium text-[#9a7424] lg:hidden">
+            <p className="mt-2 text-center text-xs font-bold text-[#d71920] lg:hidden">
               {stepLabels[currentStep === -1 ? 3 : currentStep].title}
-              <span className="text-[#777166]"> — {stepLabels[currentStep === -1 ? 3 : currentStep].sub}</span>
+              <span className="font-medium text-[#6b6f78]"> — {stepLabels[currentStep === -1 ? 3 : currentStep].sub}</span>
             </p>
           </nav>
         </div>
       </div>
 
       {/* ───────── Form + Sidebar ───────── */}
-      <div className="mx-auto mt-6 max-w-6xl px-4 sm:px-7 lg:px-10">
+      <div className="mx-auto mt-6 max-w-[1320px] px-4 sm:px-7 lg:px-10">
         {error && (
           <div
             role="alert"
-            className="mb-5 flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+            className="mb-5 flex items-start gap-3 rounded-xl border border-[#d71920]/25 border-l-4 border-l-[#d71920] bg-[#d71920]/[0.05] p-4 text-sm font-medium text-[#b5141a]"
           >
             <AlertCircle size={19} className="mt-0.5 shrink-0" /> {error}
           </div>
         )}
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start">
-          <form onSubmit={handleSubmit} noValidate className="min-w-0 space-y-6">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+          <form onSubmit={handleSubmit} noValidate className="min-w-0 space-y-5 sm:space-y-6">
             {/* Vehicle information */}
             <section id="vehicle-details" className={`${cardClass} scroll-mt-40`}>
               <SectionHeading
@@ -654,12 +680,12 @@ export default function SellYourVehicle() {
 
               <div className="mt-6">
                 <p className={labelClass}>
-                  Category <span className="text-red-500">*</span>
+                  Category <span className="text-[#d71920]">*</span>
                 </p>
                 <div className="mt-2 grid gap-3 sm:grid-cols-2">
                   {loadingCategories &&
                     [0, 1].map((key) => (
-                      <div key={key} className="h-24 animate-pulse rounded-2xl border border-[#efeae0] bg-[#f6f3ec]" />
+                      <div key={key} className="h-24 animate-pulse rounded-xl border border-[#e7e7ea] bg-[#ececef]" />
                     ))}
                   {!loadingCategories &&
                     activeCategories.map((item) => {
@@ -671,27 +697,27 @@ export default function SellYourVehicle() {
                           type="button"
                           aria-pressed={selected}
                           onClick={() => void changeCategory(item.type)}
-                          className={`relative flex items-center gap-4 rounded-2xl border-2 p-3 text-left transition ${
+                          className={`relative flex min-h-[5.5rem] items-center gap-3 rounded-xl border-2 p-3 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d71920] focus-visible:ring-offset-2 sm:gap-4 ${
                             selected
-                              ? "border-[#c9a050] bg-gradient-to-br from-[#fff9ea] to-[#fbefd0] shadow-md"
-                              : "border-[#e6e1d6] bg-white hover:border-[#d8c89f]"
+                              ? "border-[#d71920] bg-[#d71920]/[0.04]"
+                              : "border-[#e4e4e7] bg-white hover:border-[#17171a]"
                           }`}
                         >
-                          <span className="flex h-16 w-24 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white">
+                          <span className="flex h-16 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white sm:w-24">
                             <img
                               src={isCar ? innovaImg : truckImg}
                               alt=""
                               className="h-full w-full object-contain mix-blend-multiply"
                             />
                           </span>
-                          <span className="min-w-0">
-                            <span className="block text-base font-semibold leading-tight">{item.name}</span>
-                            <span className="mt-1 block text-xs text-[#777166]">
+                          <span className="min-w-0 pr-6">
+                            <span className="block text-base font-bold leading-tight text-[#17171a]">{item.name}</span>
+                            <span className="mt-1 block text-xs text-[#6b6f78]">
                               {isCar ? "Cars • SUVs • Hatchbacks" : "Trucks • LCV • HCV • Buses"}
                             </span>
                           </span>
                           {selected && (
-                            <span className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-[#9a7424] text-white">
+                            <span className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full bg-[#d71920] text-white">
                               <Check size={14} />
                             </span>
                           )}
@@ -700,7 +726,7 @@ export default function SellYourVehicle() {
                     })}
                 </div>
                 {categoryError && (
-                  <p role="alert" className="mt-3 text-sm text-red-600">
+                  <p role="alert" className="mt-3 text-sm font-medium text-[#b5141a]">
                     {categoryError}
                   </p>
                 )}
@@ -783,7 +809,7 @@ export default function SellYourVehicle() {
                   hint="Our team may contact you to discuss the final valuation."
                 >
                   <span className="relative block">
-                    <span className="pointer-events-none absolute left-4 top-1/2 mt-1 -translate-y-1/2 border-r border-[#e6e1d6] pr-3 text-sm font-semibold text-[#76591f]">
+                    <span className="pointer-events-none absolute left-4 top-1/2 mt-1 -translate-y-1/2 border-r border-[#e4e4e7] pr-3 text-sm font-bold text-[#d71920]">
                       ₹
                     </span>
                     <input
@@ -800,7 +826,7 @@ export default function SellYourVehicle() {
                 </Field>
                 <Field label="Vehicle location" required>
                   <span className="relative block">
-                    <MapPin size={16} className="pointer-events-none absolute left-4 top-1/2 mt-1 -translate-y-1/2 text-[#9a7424]" />
+                    <MapPin size={16} className="pointer-events-none absolute left-4 top-1/2 mt-1 -translate-y-1/2 text-[#d71920]" />
                     <input
                       required
                       value={location}
@@ -819,7 +845,7 @@ export default function SellYourVehicle() {
                     onChange={(event) => setDescription(event.target.value)}
                     className={textareaClass}
                   />
-                  <span className="mt-1 block text-right text-xs font-normal text-[#8a8478]">
+                  <span className="mt-1 block text-right text-xs font-normal text-[#80848d]">
                     {description.length}/5000
                   </span>
                 </Field>
@@ -837,7 +863,7 @@ export default function SellYourVehicle() {
                 <button
                   type="button"
                   onClick={() => uploadInput.current?.click()}
-                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#d8c89f] bg-[#fffaf0] px-4 text-sm font-semibold text-[#76591f] transition hover:bg-[#f8f0dd] sm:w-auto"
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#d71920] bg-white px-4 text-sm font-bold text-[#d71920] transition hover:bg-[#d71920]/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d71920] focus-visible:ring-offset-2 sm:w-auto"
                 >
                   <ImagePlus size={17} /> Add images
                 </button>
@@ -854,12 +880,12 @@ export default function SellYourVehicle() {
                 <button
                   type="button"
                   onClick={() => uploadInput.current?.click()}
-                  className="mt-5 flex min-h-40 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#ded8ca] bg-[#fdfcf9] px-4 text-center text-sm text-[#777166] transition hover:border-[#c9a050] hover:bg-[#fffdf7]"
+                  className="mt-5 flex min-h-40 w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#d4d4d8] bg-[#fafafa] px-4 text-center text-sm text-[#6b6f78] transition hover:border-[#d71920] hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d71920] focus-visible:ring-offset-2"
                 >
-                  <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#f6e7c4] text-[#8a6218]">
+                  <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#d71920]/10 text-[#d71920]">
                     <UploadCloud size={24} />
                   </span>
-                  <span className="font-medium text-[#39352d]">Choose clear photos of your vehicle</span>
+                  <span className="font-semibold text-[#27282d]">Choose clear photos of your vehicle</span>
                   <span className="mt-1 text-xs">Front, back, sides, interior and odometer work best</span>
                 </button>
               ) : (
@@ -867,11 +893,11 @@ export default function SellYourVehicle() {
                   {images.map((image, index) => (
                     <div
                       key={`${image.file.name}-${index}`}
-                      className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-[#f2eee5] ring-1 ring-[#efeae0]"
+                      className="group relative aspect-[4/3] overflow-hidden rounded-lg bg-[#f1f1f3] ring-1 ring-[#e4e4e7]"
                     >
                       <img src={image.preview} alt={`Vehicle ${index + 1}`} className="h-full w-full object-cover" />
                       {index === 0 && (
-                        <span className="absolute bottom-2 left-2 rounded-full bg-black/65 px-2.5 py-0.5 text-[11px] font-medium text-white">
+                        <span className="absolute bottom-2 left-2 rounded-md bg-[#17171a]/80 px-2 py-0.5 text-[11px] font-semibold text-white">
                           Cover
                         </span>
                       )}
@@ -879,7 +905,7 @@ export default function SellYourVehicle() {
                         type="button"
                         onClick={() => removeImage(index)}
                         aria-label={`Remove image ${index + 1}`}
-                        className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-white transition hover:bg-red-600"
+                        className="absolute right-1.5 top-1.5 flex h-9 w-9 items-center justify-center rounded-full bg-[#17171a]/75 text-white transition hover:bg-[#d71920] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:right-2 sm:top-2 sm:h-8 sm:w-8"
                       >
                         <X size={16} />
                       </button>
@@ -947,14 +973,14 @@ export default function SellYourVehicle() {
               <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <Link
                   to="/"
-                  className="inline-flex h-14 items-center justify-center gap-2 rounded-xl border border-[#e6e1d6] bg-white px-6 text-sm font-semibold text-[#4d493f] transition hover:border-[#c9a050]"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-[#e4e4e7] bg-white px-6 text-sm font-semibold text-[#27282d] transition hover:border-[#17171a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d71920] focus-visible:ring-offset-2"
                 >
                   <ArrowLeft size={17} /> Back
                 </Link>
                 <button
                   disabled={submitting}
                   type="submit"
-                  className="flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#14110a] px-8 text-base font-semibold text-white shadow-lg transition hover:bg-[#2a251a] disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:min-w-72"
+                  className="flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#d71920] px-8 text-base font-bold text-white transition hover:bg-[#b5141a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d71920] focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:min-w-72"
                 >
                   {submitting ? (
                     <>
@@ -973,15 +999,15 @@ export default function SellYourVehicle() {
           <aside className="min-w-0 space-y-5 lg:sticky lg:top-28">
             <section className={cardClass}>
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f6e7c4] text-[#8a6218]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#d71920]/[0.08] text-[#d71920]">
                   <Lightbulb size={19} />
                 </span>
-                <h2 className="font-serif text-lg font-semibold sm:text-xl">Tips for a better evaluation</h2>
+                <h2 className="sell-head text-lg font-extrabold tracking-tight text-[#17171a] sm:text-xl">Tips for a better evaluation</h2>
               </div>
               <ul className="mt-4 space-y-3">
                 {tips.map((tip) => (
-                  <li key={tip} className="flex items-start gap-3 text-sm text-[#4d493f]">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#c9a050] text-white">
+                  <li key={tip} className="flex items-start gap-3 text-sm text-[#45474e]">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#d71920] text-white">
                       <Check size={12} />
                     </span>
                     {tip}
@@ -992,17 +1018,17 @@ export default function SellYourVehicle() {
 
             <section className={cardClass}>
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f6e7c4] text-[#8a6218]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#d71920]/[0.08] text-[#d71920]">
                   <Phone size={18} />
                 </span>
                 <div>
-                  <h2 className="font-serif text-lg font-semibold leading-tight sm:text-xl">Need help?</h2>
-                  <p className="text-sm text-[#6b665c]">Our team is here to assist you.</p>
+                  <h2 className="sell-head text-lg font-extrabold leading-tight tracking-tight text-[#17171a] sm:text-xl">Need help?</h2>
+                  <p className="text-sm text-[#62666f]">Our team is here to assist you.</p>
                 </div>
               </div>
               <Link
                 to="/contact"
-                className="mt-4 flex h-11 w-full items-center justify-center rounded-xl border-2 border-[#d8b45f] bg-[#fffaf0] text-sm font-semibold text-[#76591f] transition hover:bg-[#f8f0dd]"
+                className="mt-4 flex h-11 w-full items-center justify-center rounded-xl border border-[#17171a] bg-white text-sm font-bold text-[#17171a] transition hover:bg-[#17171a] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d71920] focus-visible:ring-offset-2"
               >
                 Contact Us
               </Link>
@@ -1010,28 +1036,28 @@ export default function SellYourVehicle() {
 
             <section className={cardClass}>
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f6e7c4] text-[#8a6218]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#d71920]/[0.08] text-[#d71920]">
                   <Star size={18} />
                 </span>
-                <h2 className="font-serif text-lg font-semibold sm:text-xl">Why sell with us?</h2>
+                <h2 className="sell-head text-lg font-extrabold tracking-tight text-[#17171a] sm:text-xl">Why sell with us?</h2>
               </div>
               <ul className="mt-4 space-y-4">
                 {whyUs.map(({ icon: Icon, title, text }) => (
                   <li key={title} className="flex items-start gap-3">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#fbf1d9] text-[#8a6218]">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#17171a] text-white">
                       <Icon size={19} />
                     </span>
-                    <span>
-                      <span className="block text-sm font-semibold">{title}</span>
-                      <span className="mt-0.5 block text-xs leading-snug text-[#777166]">{text}</span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-bold text-[#17171a]">{title}</span>
+                      <span className="mt-0.5 block text-xs leading-snug text-[#6b6f78]">{text}</span>
                     </span>
                   </li>
                 ))}
               </ul>
             </section>
 
-            <p className="flex items-center gap-2 px-1 text-xs text-[#8a8478]">
-              <FileText size={14} /> Your request is reviewed before any listing goes live.
+            <p className="flex items-center gap-2 px-1 text-xs text-[#80848d]">
+              <FileText size={14} className="shrink-0" /> Your request is reviewed before any listing goes live.
             </p>
           </aside>
         </div>

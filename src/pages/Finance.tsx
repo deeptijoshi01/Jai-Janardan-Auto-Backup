@@ -40,6 +40,17 @@ import tataCapitalLogo from "../assets/fiance/finance_logo/tata_capital.png";
 import tigerLogo from "../assets/fiance/finance_logo/tiger.jpg";
 import vastuLogo from "../assets/fiance/finance_logo/vastu.jpg";
 
+/* Palette (from logo): red #d71920 · red dark #b01017 · black #15171c · white · grey #f4f5f7 */
+
+const fontCss = `
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+.fin-sans { font-family: 'Inter', system-ui, sans-serif; }
+.fin-head { font-family: 'Archivo', 'Inter', system-ui, sans-serif; }
+`;
+
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d71920]";
+
 /* =========================================================
   FINANCE PROCESS
 ========================================================= */
@@ -293,27 +304,30 @@ export default function Finance() {
   };
 
   const inputClass =
-    "h-14 w-full rounded-xl border border-[#e3dccd] bg-[#fdfcf8] px-4 text-base font-semibold text-[#172238] shadow-[inset_0_1px_2px_rgba(11,26,51,0.04)] outline-none transition-all duration-200 focus:border-[#bd9749] focus:ring-4 focus:ring-[#bd9749]/10 appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none sm:h-[56px] sm:text-sm";
+    "h-14 w-full rounded-xl border border-black/15 bg-[#f4f5f7] px-4 text-base font-semibold text-[#15171c] outline-none transition-all duration-200 focus:border-[#d71920] focus:bg-white focus:ring-4 focus:ring-[#d71920]/10 appearance-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none sm:h-[56px] sm:text-sm";
 
   return (
-    <main className="overflow-x-hidden bg-[#fbfaf7] pb-16 text-[#172238]">
+    <main className="fin-sans overflow-x-hidden bg-white pb-16 text-[#15171c]">
+      <style>{fontCss}</style>
+
       {/* HERO */}
-      <section className="bg-[#fbfaf7]">
-        <div className="h-20 bg-[#0a1830] lg:h-24" aria-hidden="true" />
+      <section className="bg-white">
+        {/* space under the fixed navbar */}
+        <div className="h-[72px] bg-white lg:h-[84px]" aria-hidden="true" />
 
         {/* Mobile / Tablet */}
         <div className="lg:hidden">
-          <div className="px-5 pb-8 pt-10 sm:px-6 sm:pt-12">
+          <div className="px-4 pb-6 pt-8 sm:px-6 sm:pt-10">
             <HeroContent />
           </div>
           <div className="relative">
             <img
               src={topBackground}
               alt="Row of commercial trucks"
-              className="h-72 w-full object-cover object-[75%_center] sm:h-96"
+              className="h-60 w-full object-cover object-[75%_center] sm:h-96"
             />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#fbfaf7] to-transparent" />
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#fbfaf7] to-transparent" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-white to-transparent" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent" />
           </div>
         </div>
 
@@ -321,7 +335,7 @@ export default function Finance() {
         <div className="relative hidden min-h-[440px] items-center lg:flex xl:min-h-[480px]">
           <div className="absolute inset-y-0 right-0 w-[55%] overflow-hidden">
             <img src={topBackground} alt="Row of commercial trucks" className="h-full w-full object-cover object-[68%_center]" />
-            <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#fbfaf7_0%,rgba(251,250,247,0.85)_16%,rgba(251,250,247,0.35)_42%,rgba(251,250,247,0)_70%)]" />
+            <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#ffffff_0%,rgba(255,255,255,0.85)_16%,rgba(255,255,255,0.35)_42%,rgba(255,255,255,0)_70%)]" />
           </div>
           <div className="relative z-10 w-full px-10 py-12 xl:px-16">
             <div className="mx-auto max-w-[1320px]">
@@ -334,44 +348,43 @@ export default function Finance() {
       </section>
 
       {/* FINANCE PARTNERS */}
-      <section id="finance-partners" className="px-5 pb-12 pt-12 sm:px-6 lg:px-10">
+      <section id="finance-partners" className="bg-[#f4f5f7] px-4 pb-12 pt-12 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-[1320px]">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="flex items-center gap-3 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#a47d32]">
-                Our Finance Network
-                <span className="h-px w-12 bg-[#c9a85c]" aria-hidden="true" />
-              </p>
-              <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-[#0b1a33] sm:text-4xl">
+              <Eyebrow>Our finance network</Eyebrow>
+              <h2 className="fin-head mt-3 text-[1.75rem] font-extrabold tracking-tight text-[#15171c] sm:text-4xl">
                 Our Finance Partners
               </h2>
             </div>
             <div className="flex items-center gap-3 sm:text-right">
-              <Handshake size={36} strokeWidth={1.4} className="hidden shrink-0 text-[#a47d32] sm:block" aria-hidden="true" />
+              <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#d71920]/10 text-[#d71920] sm:flex">
+                <Handshake size={24} strokeWidth={1.7} aria-hidden="true" />
+              </span>
               <div>
-                <p className="font-serif text-base font-bold text-[#a47d32] sm:text-lg">
+                <p className="fin-head text-base font-bold text-[#d71920] sm:text-lg">
                   {partnerCountLabel} Trusted Finance Partners
                 </p>
-                <p className="mt-1 text-xs text-[#6c7280] sm:text-sm">
+                <p className="mt-1 text-xs text-[#15171c]/60 sm:text-sm">
                   Explore financing options from leading lenders.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 min-[560px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-3 min-[560px]:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
             {financePartners.map((partner) => (
               <PartnerCard key={partner.name} partner={partner} />
             ))}
           </div>
 
           <div className="mt-10 flex items-center gap-4">
-            <span className="hidden h-px flex-1 bg-[#ddd6c6] sm:block" aria-hidden="true" />
-            <p className="flex items-start gap-2 text-xs leading-5 text-[#858174] sm:items-center sm:text-center">
-              <Info size={15} className="mt-0.5 shrink-0 sm:mt-0" aria-hidden="true" />
+            <span className="hidden h-px flex-1 bg-black/10 sm:block" aria-hidden="true" />
+            <p className="flex items-start gap-2 text-xs leading-5 text-[#15171c]/55 sm:items-center sm:text-center">
+              <Info size={15} className="mt-0.5 shrink-0 text-[#d71920] sm:mt-0" aria-hidden="true" />
               Finance availability, interest rates, loan amount, tenure and approval are subject to the respective lender's terms, policies and applicant eligibility.
             </p>
-            <span className="hidden h-px flex-1 bg-[#ddd6c6] sm:block" aria-hidden="true" />
+            <span className="hidden h-px flex-1 bg-black/10 sm:block" aria-hidden="true" />
           </div>
         </div>
       </section>
@@ -379,42 +392,39 @@ export default function Finance() {
       {/* EMI CALCULATOR */}
       <section
         id="emi-calculator"
-        className="relative isolate scroll-mt-24 overflow-hidden border-t border-[#eee8dc] bg-[#fbfaf7] px-5 pb-16 pt-16 sm:px-6 lg:px-10"
+        className="relative isolate scroll-mt-24 overflow-hidden bg-white px-4 pb-16 pt-14 sm:px-6 sm:pt-16 lg:px-10"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute right-0 top-0 h-[400px] w-[400px] rounded-full bg-[radial-gradient(circle,rgba(232,196,120,0.25)_0%,rgba(232,196,120,0)_70%)]" />
-          <div className="absolute -left-20 bottom-10 h-[350px] w-[350px] rounded-full bg-[radial-gradient(circle,rgba(236,222,190,0.4)_0%,rgba(236,222,190,0)_70%)]" />
+          <div className="absolute right-0 top-0 h-[400px] w-[400px] rounded-full bg-[radial-gradient(circle,rgba(215,25,32,0.10)_0%,rgba(215,25,32,0)_70%)]" />
+          <div className="absolute -left-20 bottom-10 h-[350px] w-[350px] rounded-full bg-[radial-gradient(circle,rgba(21,23,28,0.06)_0%,rgba(21,23,28,0)_70%)]" />
         </div>
 
         <div className="mx-auto max-w-[1320px]">
-          <div className="mb-10 max-w-2xl">
-            <p className="flex items-center gap-3 text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#a47d32]">
-              Plan Smart
-              <span className="h-px w-14 bg-[#c9a85c]" aria-hidden="true" />
-            </p>
-            <h2 className="mt-3 font-serif text-[2.5rem] font-bold leading-[1.05] tracking-tight text-[#0b1a33] sm:text-5xl lg:text-[3.5rem]">
-              Estimate Your <span className="text-[#a8792a]">EMI</span>
+          <div className="mb-8 max-w-2xl sm:mb-10">
+            <Eyebrow>Plan smart</Eyebrow>
+            <h2 className="fin-head mt-3 text-[2rem] font-extrabold leading-[1.1] tracking-tight text-[#15171c] sm:text-5xl lg:text-[3.25rem]">
+              Estimate Your <span className="text-[#d71920]">EMI</span>
             </h2>
-            <p className="mt-4 max-w-xl text-sm leading-6 text-[#5f6677] sm:text-base sm:leading-7">
+            <p className="mt-4 max-w-xl text-sm leading-6 text-[#15171c]/65 sm:text-base sm:leading-7">
               Get an approximate EMI for your commercial vehicle. Adjust the values to find a plan that suits your business needs.
             </p>
           </div>
 
-          {/* Premium Calculator Card */}
-          <div className="overflow-hidden rounded-[24px] border border-[#e8e1d3] bg-white shadow-[0_30px_80px_-20px_rgba(11,26,51,0.25)] sm:rounded-[28px]">
+          {/* Calculator Card */}
+          <div className="overflow-hidden rounded-[24px] border border-black/10 bg-white shadow-[0_30px_80px_-24px_rgba(21,23,28,0.35)] sm:rounded-[28px]">
             <div className="grid lg:grid-cols-[1.1fr_0.9fr]">
-              
+
               {/* Left Input Panel */}
-              <div className="flex flex-col bg-white p-6 sm:p-8 lg:p-10">
+              <div className="flex flex-col bg-white p-5 sm:p-8 lg:p-10">
                 <div className="flex items-center gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#eadfc4] bg-[linear-gradient(145deg,#fbf3df,#f3e4bd)] text-[#8e6c2e] sm:h-14 sm:w-14">
-                    <Calculator size={24} strokeWidth={1.6} aria-hidden="true" />
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#d71920] text-white shadow-md shadow-[#d71920]/30 sm:h-14 sm:w-14">
+                    <Calculator size={24} strokeWidth={1.7} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <h3 className="font-serif text-xl font-bold leading-tight text-[#0b1a33] sm:text-2xl">
+                    <h3 className="fin-head text-xl font-bold leading-tight text-[#15171c] sm:text-2xl">
                       Calculate Your EMI
                     </h3>
-                    <p className="mt-1 text-xs leading-5 text-[#737888] sm:text-sm">
+                    <p className="mt-1 text-xs leading-5 text-[#15171c]/60 sm:text-sm">
                       Enter the vehicle details to get an estimated monthly EMI.
                     </p>
                   </div>
@@ -468,17 +478,17 @@ export default function Finance() {
                     step={tenureUnit === "years" ? "0.5" : "1"}
                     hint={`Up to ${maxTenure} ${tenureUnit}`}
                     labelAction={
-                      <span role="group" aria-label="Tenure unit" className="inline-flex rounded-full border border-[#e3dccd] bg-[#f6f2ea] p-0.5">
+                      <span role="group" aria-label="Tenure unit" className="inline-flex rounded-full border border-black/10 bg-[#f4f5f7] p-0.5">
                         {(["months", "years"] as const).map((unit) => (
                           <button
                             key={unit}
                             type="button"
                             aria-pressed={tenureUnit === unit}
                             onClick={() => switchTenureUnit(unit)}
-                            className={`rounded-full px-3 py-1 text-[11px] font-bold capitalize transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#14203a] ${
+                            className={`rounded-full px-3 py-1.5 text-[11px] font-bold capitalize transition ${focusRing} ${
                               tenureUnit === unit
-                                ? "bg-[#0b1a33] text-white shadow-sm"
-                                : "text-[#6c7280] hover:text-[#14203a]"
+                                ? "bg-[#15171c] text-white shadow-sm"
+                                : "text-[#15171c]/60 hover:text-[#15171c]"
                             }`}
                           >
                             {unit}
@@ -492,10 +502,10 @@ export default function Finance() {
                 {/* Quick Select */}
                 <div className="mt-8 grid gap-6">
                   <div>
-                    <p className="text-[13px] font-semibold text-[#172238]">
+                    <p className="text-[13px] font-semibold text-[#15171c]">
                       Quick down payment
                       {price <= 0 && (
-                        <span className="ml-2 text-[11px] font-medium text-[#8a8778]">
+                        <span className="ml-2 text-[11px] font-medium text-[#15171c]/50">
                           Enter vehicle price first
                         </span>
                       )}
@@ -510,10 +520,10 @@ export default function Finance() {
                             disabled={price <= 0}
                             aria-pressed={active}
                             onClick={() => applyDownPercent(percent)}
-                            className={`min-h-10 rounded-full border px-5 text-xs font-bold transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14203a] disabled:cursor-not-allowed disabled:opacity-40 ${
+                            className={`min-h-11 rounded-full border px-5 text-xs font-bold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-40 ${focusRing} ${
                               active
-                                ? "border-[#c9a24d] bg-[#f6e9c6] text-[#7a5b1e] shadow-sm"
-                                : "border-[#e3dccd] bg-white text-[#5f6677] enabled:hover:border-[#c9a24d] enabled:hover:bg-[#fcfaf3] enabled:hover:text-[#7a5b1e]"
+                                ? "border-[#d71920] bg-[#d71920] text-white shadow-sm"
+                                : "border-black/15 bg-white text-[#15171c]/70 enabled:hover:border-[#d71920] enabled:hover:text-[#d71920]"
                             }`}
                           >
                             {percent}%
@@ -524,7 +534,7 @@ export default function Finance() {
                   </div>
 
                   <div>
-                    <p className="text-[13px] font-semibold text-[#172238]">Quick tenure select</p>
+                    <p className="text-[13px] font-semibold text-[#15171c]">Quick tenure select</p>
                     <div className="mt-3 flex flex-wrap gap-2.5">
                       {(tenureUnit === "months" ? [12, 24, 36, 48, 60, 72] : [1, 2, 3, 4, 5, 6, 7]).map((value) => {
                         const active = tenure === String(value);
@@ -534,10 +544,10 @@ export default function Finance() {
                             type="button"
                             aria-pressed={active}
                             onClick={() => updateTenure(String(value))}
-                            className={`min-h-10 rounded-full border px-4 text-xs font-bold transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14203a] ${
+                            className={`min-h-11 rounded-full border px-4 text-xs font-bold transition-all duration-200 ${focusRing} ${
                               active
-                                ? "border-[#c9a24d] bg-[#f6e9c6] text-[#7a5b1e] shadow-sm"
-                                : "border-[#e3dccd] bg-white text-[#5f6677] hover:border-[#c9a24d] hover:bg-[#fcfaf3] hover:text-[#7a5b1e]"
+                                ? "border-[#d71920] bg-[#d71920] text-white shadow-sm"
+                                : "border-black/15 bg-white text-[#15171c]/70 hover:border-[#d71920] hover:text-[#d71920]"
                             }`}
                           >
                             {value} {tenureUnit === "months" ? "months" : value === 1 ? "year" : "years"}
@@ -550,57 +560,56 @@ export default function Finance() {
 
                 {/* Note */}
                 <div className="mt-auto pt-8">
-                  <div className="flex items-start gap-3 rounded-xl border border-[#e8e0ce] bg-[#fbfaf7] px-4 py-4">
-                    <Info size={20} strokeWidth={1.6} className="mt-0.5 shrink-0 text-[#a47d32]" aria-hidden="true" />
-                    <p className="text-xs leading-5 text-[#6c7280] sm:text-[13px] sm:leading-6">
+                  <div className="flex items-start gap-3 rounded-xl border border-black/10 bg-[#f4f5f7] px-4 py-4">
+                    <Info size={20} strokeWidth={1.7} className="mt-0.5 shrink-0 text-[#d71920]" aria-hidden="true" />
+                    <p className="text-xs leading-5 text-[#15171c]/65 sm:text-[13px] sm:leading-6">
                       This is an illustrative estimate only. Actual rates, eligibility, tenure, charges and approval depend on the lender and applicant profile.
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Right EMI Result Panel (Premium Navy) */}
-              <div className="relative flex flex-col overflow-hidden bg-[#0a1830] p-6 text-white sm:p-8 lg:p-10">
-                {/* Premium Background Elements */}
+              {/* Right EMI Result Panel */}
+              <div className="relative flex flex-col overflow-hidden bg-[#15171c] p-5 text-white sm:p-8 lg:p-10">
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-                  <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(228,190,100,0.25)_0%,rgba(228,190,100,0)_70%)]" />
-                  <div className="absolute -left-10 bottom-0 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(40,80,150,0.4)_0%,rgba(40,80,150,0)_70%)]" />
+                  <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(215,25,32,0.40)_0%,rgba(215,25,32,0)_70%)]" />
+                  <div className="absolute -left-10 bottom-0 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(176,16,23,0.30)_0%,rgba(176,16,23,0)_70%)]" />
                   <div className="absolute inset-0 bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22 viewBox=%220 0 40 40%22 fill=%22none%22><circle cx=%221%22 cy=%221%22 r=%221%22 fill=%22rgba(255,255,255,0.04)%22/></svg>')]" />
                 </div>
 
                 <div className="relative z-10 flex h-full flex-col">
-                  <div className="flex items-center gap-2.5 text-[#e4c578]">
-                    <Coins size={20} strokeWidth={1.7} aria-hidden="true" />
-                    <p className="text-xs font-extrabold uppercase tracking-[0.18em]">
-                      Your Estimated EMI
+                  <div className="flex items-center gap-2.5 text-[#ff5a62]">
+                    <Coins size={20} strokeWidth={1.8} aria-hidden="true" />
+                    <p className="text-sm font-semibold">
+                      Your estimated EMI
                     </p>
                   </div>
 
                   <p
-                    className="mt-5 flex flex-wrap items-baseline gap-x-2 font-serif text-[3rem] font-bold leading-none tracking-tight bg-gradient-to-r from-white via-[#f3e3b8] to-[#e4c578] bg-clip-text text-transparent sm:text-[3.5rem]"
+                    className="fin-head mt-4 flex flex-wrap items-baseline gap-x-2 text-[2.6rem] font-extrabold leading-none tracking-tight text-white sm:text-[3.25rem]"
                     aria-live="polite"
                   >
                     {currency(monthlyEmi)}
-                    <span className="font-sans text-sm font-medium tracking-normal text-white/50 sm:text-base bg-none">
+                    <span className="text-sm font-medium tracking-normal text-white/55 sm:text-base">
                       / month
                     </span>
                   </p>
 
                   {/* Breakdown Bar */}
-                  <div className="mt-8">
+                  <div className="mt-7">
                     <div
-                      className="flex h-3 w-full overflow-hidden rounded-full bg-white/10 backdrop-blur-sm"
+                      className="flex h-3 w-full overflow-hidden rounded-full bg-white/10"
                       role="img"
                       aria-label="Principal versus interest split"
                     >
                       {totalPayable > 0 && (
                         <>
                           <div
-                            className="h-full bg-gradient-to-r from-[#f3d588] to-[#e4c578] transition-all duration-500 ease-out"
+                            className="h-full bg-[#d71920] transition-all duration-500 ease-out"
                             style={{ width: `${(principal / totalPayable) * 100}%` }}
                           />
                           <div
-                            className="h-full bg-gradient-to-r from-[#8194c2] to-[#6f86b8] transition-all duration-500 ease-out"
+                            className="h-full bg-white/70 transition-all duration-500 ease-out"
                             style={{ width: `${(totalInterest / totalPayable) * 100}%` }}
                           />
                         </>
@@ -609,17 +618,17 @@ export default function Finance() {
 
                     <div className="mt-3 flex items-center justify-between text-[11px] text-white/70">
                       <span className="flex items-center gap-1.5">
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#e4c578]" aria-hidden="true" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-[#d71920]" aria-hidden="true" />
                         Principal
                       </span>
                       <span className="flex items-center gap-1.5">
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#6f86b8]" aria-hidden="true" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-white/70" aria-hidden="true" />
                         Interest
                       </span>
                     </div>
 
                     {totalPayable <= 0 && (
-                      <p className={`mt-4 text-xs leading-5 ${downPaymentInvalid ? "text-[#f2a49b]" : "text-white/55"}`}>
+                      <p className={`mt-4 text-xs leading-5 ${downPaymentInvalid ? "text-[#ff8a90]" : "text-white/55"}`}>
                         {downPaymentInvalid
                           ? "Your down payment covers the full vehicle price, so no loan is needed. Reduce the down payment to see an EMI."
                           : "Fill in all four fields to see your monthly EMI and full payment breakdown."}
@@ -627,32 +636,32 @@ export default function Finance() {
                     )}
                   </div>
 
-                  {/* Summary Dashboard */}
-                  <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5">
-                    <SummaryItem 
-                      label="Vehicle Price" 
-                      value={price > 0 ? currency(price) : "—"} 
+                  {/* Summary */}
+                  <div className="mt-7 grid grid-cols-2 gap-x-6 gap-y-5">
+                    <SummaryItem
+                      label="Vehicle Price"
+                      value={price > 0 ? currency(price) : "—"}
                     />
-                    <SummaryItem 
-                      label="Down Payment" 
-                      value={down > 0 ? currency(down) : "—"} 
+                    <SummaryItem
+                      label="Down Payment"
+                      value={down > 0 ? currency(down) : "—"}
                     />
-                    <SummaryItem 
-                      label="Loan Amount" 
-                      value={principal > 0 ? currency(principal) : "—"} 
+                    <SummaryItem
+                      label="Loan Amount"
+                      value={principal > 0 ? currency(principal) : "—"}
                     />
-                    <SummaryItem 
-                      label="Loan Tenure" 
-                      value={tenureLabel} 
+                    <SummaryItem
+                      label="Loan Tenure"
+                      value={tenureLabel}
                     />
-                    <SummaryItem 
-                      label="Total Interest" 
-                      value={totalInterest > 0 ? currency(totalInterest) : "—"} 
+                    <SummaryItem
+                      label="Total Interest"
+                      value={totalInterest > 0 ? currency(totalInterest) : "—"}
                     />
-                    <SummaryItem 
-                      label="Total Payable" 
-                      value={totalPayable > 0 ? currency(totalPayable) : "—"} 
-                      emphasized 
+                    <SummaryItem
+                      label="Total Payable"
+                      value={totalPayable > 0 ? currency(totalPayable) : "—"}
+                      emphasized
                     />
                   </div>
 
@@ -660,7 +669,7 @@ export default function Finance() {
                   <button
                     type="button"
                     onClick={() => scrollTo("finance-assistance")}
-                    className="mt-auto inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#f3d588] to-[#d9b952] px-5 py-3 text-sm font-bold text-[#0b1a33] shadow-[0_10px_25px_-10px_rgba(189,151,73,0.5)] transition-all duration-200 hover:shadow-[0_15px_30px_-10px_rgba(189,151,73,0.6)] hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="mt-auto inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-xl bg-[#d71920] px-5 py-3 text-sm font-bold text-white shadow-[0_10px_25px_-10px_rgba(215,25,32,0.7)] transition-all duration-200 hover:bg-[#b01017] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     style={{ marginTop: "2.5rem" }}
                   >
                     Get Finance Assistance
@@ -672,22 +681,22 @@ export default function Finance() {
           </div>
 
           {/* Highlight Strip */}
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
             {emiHighlights.map(({ title, description, icon: Icon }, index) => (
               <div
                 key={title}
                 className={`flex items-start gap-4 lg:px-6 ${
-                  index === 0 ? "lg:pl-0" : "lg:border-l lg:border-[#e4dccb]"
+                  index === 0 ? "lg:pl-0" : "lg:border-l lg:border-black/10"
                 }`}
               >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#eadfc4] bg-[linear-gradient(145deg,#fbf3df,#f3e4bd)] text-[#8e6c2e] sm:h-14 sm:w-14">
-                  <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#d71920]/10 text-[#d71920] sm:h-14 sm:w-14">
+                  <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <h3 className="font-serif text-base font-bold leading-snug text-[#0b1a33] sm:text-[17px]">
+                  <h3 className="fin-head text-base font-bold leading-snug text-[#15171c] sm:text-[17px]">
                     {title}
                   </h3>
-                  <p className="mt-1 text-sm leading-5 text-[#6c7280]">
+                  <p className="mt-1 text-sm leading-5 text-[#15171c]/60">
                     {description}
                   </p>
                 </div>
@@ -698,12 +707,12 @@ export default function Finance() {
           {/* Assistance */}
           <div
             id="finance-assistance"
-            className="mt-10 scroll-mt-28 rounded-2xl border border-[#e8e0ce] bg-[#fdfcf8] px-6 py-5 sm:px-8 sm:py-6"
+            className="mt-10 scroll-mt-28 rounded-2xl border-l-4 border-[#d71920] bg-[#f4f5f7] px-5 py-5 sm:px-8 sm:py-6"
           >
-            <p className="text-sm font-semibold text-[#172238]">
+            <p className="text-sm font-semibold text-[#15171c]">
               Need help understanding your estimate?
             </p>
-            <p className="mt-1 text-sm leading-6 text-[#6c7280]">
+            <p className="mt-1 text-sm leading-6 text-[#15171c]/60">
               Keep your vehicle price, down payment and estimated EMI handy when discussing finance options with our team.
             </p>
           </div>
@@ -711,30 +720,30 @@ export default function Finance() {
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="border-y border-[#eee8dc] bg-white px-5 py-16 sm:px-6 lg:px-10">
+      <section className="border-y border-black/10 bg-[#f4f5f7] px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
         <div className="mx-auto max-w-[1320px]">
           <SectionHeading
-            eyebrow="How It Works"
+            eyebrow="How it works"
             title="How Vehicle Finance Works"
             description="A simple and transparent process to get you on the road."
           />
-          <div className="relative mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <div className="relative mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {processSteps.map(({ number, title, description, icon: Icon }, index) => (
               <div key={number} className="relative flex gap-4 lg:block">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#ddc98f] bg-[#fbf7ed] text-[#9b762f] lg:h-14 lg:w-14">
-                  <Icon size={22} strokeWidth={1.7} />
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#d71920] text-white shadow-md shadow-[#d71920]/30 lg:h-14 lg:w-14">
+                  <Icon size={22} strokeWidth={1.8} />
                 </span>
                 {index < processSteps.length - 1 && (
-                  <ArrowRight size={19} className="absolute right-2 top-4 hidden text-[#c5a35b] lg:block" />
+                  <ArrowRight size={19} className="absolute right-2 top-4 hidden text-[#d71920]/60 lg:block" />
                 )}
                 <div className="lg:mt-5">
-                  <p className="text-[10px] font-extrabold tracking-[0.16em] text-[#a47d32]">
-                    STEP {number}
+                  <p className="text-xs font-bold text-[#d71920]">
+                    Step {number}
                   </p>
-                  <h3 className="mt-1 font-serif text-lg font-semibold text-[#0b1a33]">
+                  <h3 className="fin-head mt-1 text-lg font-bold text-[#15171c]">
                     {title}
                   </h3>
-                  <p className="mt-2 max-w-xs text-sm leading-6 text-[#707585]">
+                  <p className="mt-2 max-w-xs text-sm leading-6 text-[#15171c]/60">
                     {description}
                   </p>
                 </div>
@@ -745,27 +754,27 @@ export default function Finance() {
       </section>
 
       {/* FINANCE OPTIONS */}
-      <section className="px-5 py-16 sm:px-6 lg:px-10">
+      <section className="bg-white px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
         <div className="mx-auto max-w-[1320px]">
           <SectionHeading
-            eyebrow="Finance Options"
+            eyebrow="Finance options"
             title="Flexible Finance Solutions"
             description="Choose the right finance option based on your business needs."
           />
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-5 lg:grid-cols-3">
             {financeOptions.map(({ title, description, icon: Icon }) => (
               <article
                 key={title}
-                className="group flex gap-4 rounded-2xl border border-[#e9e3d8] bg-white p-6 shadow-[0_8px_30px_-20px_rgba(11,26,51,0.45)] transition-all duration-300 hover:shadow-[0_15px_40px_-20px_rgba(11,26,51,0.3)] sm:p-7"
+                className="group flex gap-4 rounded-2xl border border-black/10 bg-white p-5 shadow-[0_8px_30px_-20px_rgba(21,23,28,0.45)] transition-all duration-300 hover:border-[#d71920] hover:shadow-[0_15px_40px_-20px_rgba(215,25,32,0.4)] sm:p-7"
               >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#f7f2e7] text-[#9c7834] transition-colors duration-300 group-hover:bg-[#f0e4c5]">
-                  <Icon size={22} strokeWidth={1.7} />
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#d71920]/10 text-[#d71920] transition-colors duration-300 group-hover:bg-[#d71920] group-hover:text-white">
+                  <Icon size={22} strokeWidth={1.8} />
                 </span>
                 <div>
-                  <h3 className="font-serif text-lg font-semibold text-[#0b1a33]">
+                  <h3 className="fin-head text-lg font-bold text-[#15171c]">
                     {title}
                   </h3>
-                  <p className="mt-2 text-sm leading-6 text-[#707585]">
+                  <p className="mt-2 text-sm leading-6 text-[#15171c]/60">
                     {description}
                   </p>
                 </div>
@@ -776,42 +785,40 @@ export default function Finance() {
       </section>
 
       {/* ELIGIBILITY + WHY US */}
-      <section className="border-y border-[#eee8dc] bg-white px-5 py-16 sm:px-6 lg:px-10">
+      <section className="border-y border-black/10 bg-[#f4f5f7] px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
         <div className="mx-auto grid max-w-[1320px] gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
           <div>
             <SectionHeading
-              eyebrow="Eligibility & Documents"
+              eyebrow="Eligibility & documents"
               title="Basic Eligibility and Documents"
               description="Keep these documents ready to make your finance process smoother."
             />
-            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-6">
               <ChecklistCard title="Basic Eligibility" items={eligibilityItems} />
               <ChecklistCard title="Common Documents" items={documentItems} />
             </div>
-            <p className="mt-5 rounded-lg bg-[#f7f4ed] px-4 py-3 text-xs leading-5 text-[#777466]">
+            <p className="mt-5 rounded-lg bg-white px-4 py-3 text-xs leading-5 text-[#15171c]/60">
               Exact requirements may vary depending on the lender and applicant profile.
             </p>
           </div>
 
-          <div className="rounded-3xl border border-[#e9e3d8] bg-[#fbfaf7] p-6 sm:p-8">
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#a47d32]">
-              Why Finance With Us
-            </p>
-            <h2 className="mt-2 font-serif text-2xl font-semibold text-[#0b1a33] sm:text-3xl">
+          <div className="rounded-3xl border border-black/10 bg-white p-5 shadow-sm sm:p-8">
+            <Eyebrow>Why finance with us</Eyebrow>
+            <h2 className="fin-head mt-2 text-2xl font-extrabold tracking-tight text-[#15171c] sm:text-3xl">
               Why Finance With Us?
             </h2>
-            <p className="mt-2 text-sm leading-6 text-[#707585]">
+            <p className="mt-2 text-sm leading-6 text-[#15171c]/60">
               A better financing experience for your business vehicles.
             </p>
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               {financeBenefits.map(({ title, description, icon: Icon }) => (
                 <div key={title} className="flex gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#e2d3ac] bg-white text-[#987432]">
-                    <Icon size={18} strokeWidth={1.7} />
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#d71920]/10 text-[#d71920]">
+                    <Icon size={18} strokeWidth={1.8} />
                   </span>
                   <div>
-                    <h3 className="text-sm font-bold text-[#1b263d]">{title}</h3>
-                    <p className="mt-1 text-xs leading-5 text-[#737888]">
+                    <h3 className="text-sm font-bold text-[#15171c]">{title}</h3>
+                    <p className="mt-1 text-xs leading-5 text-[#15171c]/60">
                       {description}
                     </p>
                   </div>
@@ -823,14 +830,14 @@ export default function Finance() {
       </section>
 
       {/* FAQ */}
-      <section className="px-5 py-16 sm:px-6 lg:px-10">
+      <section className="bg-white px-4 py-14 sm:px-6 sm:py-16 lg:px-10">
         <div className="mx-auto max-w-3xl">
           <SectionHeading
-            eyebrow="Frequently Asked Questions"
+            eyebrow="Frequently asked questions"
             title="FAQ"
             description="Here are some common questions about vehicle finance."
           />
-          <div className="mt-8 divide-y divide-[#e9e3d8] border-y border-[#e9e3d8] bg-white">
+          <div className="mt-8 divide-y divide-black/10 overflow-hidden rounded-2xl border border-black/10 bg-white">
             {faqs.map(({ question, answer }, index) => {
               const isOpen = openFaq === index;
               const answerId = `finance-faq-answer-${index}`;
@@ -841,12 +848,14 @@ export default function Finance() {
                     aria-expanded={isOpen}
                     aria-controls={answerId}
                     onClick={() => setOpenFaq(isOpen ? null : index)}
-                    className="flex min-h-16 w-full items-center justify-between gap-4 px-4 py-4 text-left text-sm font-semibold text-[#1b263d] transition hover:text-[#8e6c2e] sm:px-5"
+                    className={`flex min-h-16 w-full items-center justify-between gap-4 px-4 py-4 text-left text-sm font-semibold transition hover:text-[#d71920] sm:px-5 ${focusRing} ${
+                      isOpen ? "text-[#d71920]" : "text-[#15171c]"
+                    }`}
                   >
                     {question}
                     <ChevronDown
                       size={18}
-                      className={`shrink-0 text-[#a47d32] transition-transform duration-300 ${
+                      className={`shrink-0 text-[#d71920] transition-transform duration-300 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -858,7 +867,7 @@ export default function Finance() {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="px-4 pb-5 text-sm leading-6 text-[#707585] sm:px-5">
+                      <p className="px-4 pb-5 text-sm leading-6 text-[#15171c]/65 sm:px-5">
                         {answer}
                       </p>
                     </div>
@@ -872,18 +881,22 @@ export default function Finance() {
 
       {/* FINAL CTA */}
       <section
-        className="relative isolate overflow-hidden bg-[#08162c] bg-cover bg-center px-5 py-16 text-white sm:px-6 sm:py-20 lg:px-10"
+        className="relative isolate overflow-hidden bg-[#15171c] bg-cover bg-center px-4 py-14 text-white sm:px-6 sm:py-20 lg:px-10"
         style={{
-          backgroundImage: `linear-gradient(90deg, rgba(7, 19, 38, 0.96), rgba(7, 19, 38, 0.78)), url("${financeBackground}")`,
+          backgroundImage: `linear-gradient(90deg, rgba(21, 23, 28, 0.96), rgba(21, 23, 28, 0.78)), url("${financeBackground}")`,
         }}
       >
+        <div aria-hidden="true" className="absolute -right-24 top-0 -z-10 hidden h-full w-64 -skew-x-[28deg] bg-gradient-to-b from-[#d71920] to-[#b01017] opacity-90 sm:block" />
         <div className="mx-auto flex max-w-[1320px] flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#e4c578]">
-              Get Started Today
-            </p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold leading-tight sm:text-4xl">
-              Ready to <span className="text-[#e4c578]">finance</span> your next vehicle?
+            <div className="flex items-center gap-2.5">
+              <span className="h-1 w-6 -skew-x-[28deg] bg-[#d71920]" />
+              <p className="text-sm font-semibold text-white/85">
+                Get started today
+              </p>
+            </div>
+            <h2 className="fin-head mt-3 text-[1.75rem] font-extrabold leading-tight tracking-tight sm:text-4xl">
+              Ready to <span className="text-[#ff3d46]">finance</span> your next vehicle?
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-6 text-white/75 sm:text-base">
               Let our team help you understand your finance options and get an estimated EMI.
@@ -893,7 +906,7 @@ export default function Finance() {
             <button
               type="button"
               onClick={() => scrollTo("emi-calculator")}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#f3d588] to-[#d9b952] px-5 py-3 text-sm font-bold text-[#0b1a33] transition-all duration-200 hover:shadow-[0_10px_20px_-10px_rgba(189,151,73,0.4)]"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#d71920] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-[#d71920]/30 transition-all duration-200 hover:bg-[#b01017] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Calculate EMI
               <ArrowRight size={16} />
@@ -901,7 +914,7 @@ export default function Finance() {
             <button
               type="button"
               onClick={() => scrollTo("finance-assistance")}
-              className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/30 px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:border-[#e4c578] hover:bg-white/5 hover:text-[#e4c578]"
+              className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/60 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors duration-200 hover:bg-white hover:text-[#15171c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Talk to Finance Team
             </button>
@@ -913,24 +926,36 @@ export default function Finance() {
 }
 
 /* =========================================================
+  EYEBROW
+========================================================= */
+
+function Eyebrow({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex items-center gap-2.5">
+      <span className="h-1 w-7 -skew-x-[28deg] bg-[#d71920]" aria-hidden="true" />
+      <p className="text-xs font-semibold tracking-wide text-[#15171c]/65 sm:text-sm">
+        {children}
+      </p>
+    </div>
+  );
+}
+
+/* =========================================================
   HERO CONTENT
 ========================================================= */
 
 function HeroContent() {
   return (
     <div>
-      <p className="flex items-center gap-3 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#a47d32]">
-        Finance Partners
-        <span className="h-px w-12 bg-[#c9a85c]" aria-hidden="true" />
-      </p>
-      <h1 className="mt-4 font-serif text-[2.75rem] font-bold leading-[1.05] tracking-tight text-[#0b1a33] sm:text-6xl lg:text-5xl xl:text-[3.75rem]">
+      <Eyebrow>Finance partners</Eyebrow>
+      <h1 className="fin-head mt-4 text-[2.1rem] font-extrabold leading-[1.08] tracking-tight text-[#15171c] sm:text-6xl lg:text-5xl xl:text-[3.75rem]">
         Vehicle Finance
-        <span className="block text-[#c29b45]">Made Simple</span>
+        <span className="block text-[#d71920]">Made Simple</span>
       </h1>
-      <p className="mt-5 max-w-md text-sm leading-6 text-[#4f576a] sm:text-base sm:leading-7">
+      <p className="mt-4 max-w-md text-sm leading-6 text-[#15171c]/70 sm:mt-5 sm:text-base sm:leading-7">
         We can help you explore suitable financing options through our finance partners, subject to lender eligibility and approval.
       </p>
-      <div className="mt-8 grid grid-cols-3 gap-2 sm:flex sm:flex-nowrap sm:items-center sm:gap-0">
+      <div className="mt-7 grid grid-cols-3 gap-2 sm:mt-8 sm:flex sm:flex-nowrap sm:items-center sm:gap-0">
         <HeroStat icon={Users} title={partnerCountLabel} label="Finance Partners" />
         <HeroStat icon={FileText} title="Flexible" label="Options" divider />
         <HeroStat icon={Truck} title="Commercial" label="Vehicle Finance" divider />
@@ -957,17 +982,17 @@ function HeroStat({
   return (
     <div
       className={`flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3 ${
-        divider ? "sm:ml-5 sm:border-l sm:border-[#ddd5c3] sm:pl-5 xl:ml-6 xl:pl-6" : ""
+        divider ? "sm:ml-5 sm:border-l sm:border-black/15 sm:pl-5 xl:ml-6 xl:pl-6" : ""
       }`}
     >
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#f3ecdc] text-[#8e6c2e] sm:h-11 sm:w-11 xl:h-12 xl:w-12">
-        <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#d71920] text-white shadow-md shadow-[#d71920]/25 sm:h-11 sm:w-11 xl:h-12 xl:w-12">
+        <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
       </span>
       <div className="min-w-0 sm:whitespace-nowrap">
-        <p className="font-serif text-base font-bold leading-tight text-[#0b1a33] sm:text-lg xl:text-xl">
+        <p className="fin-head text-base font-bold leading-tight text-[#15171c] sm:text-lg xl:text-xl">
           {title}
         </p>
-        <p className="text-[11px] leading-4 text-[#5f6677] sm:text-[13px] xl:text-sm">
+        <p className="text-[11px] leading-4 text-[#15171c]/60 sm:text-[13px] xl:text-sm">
           {label}
         </p>
       </div>
@@ -982,22 +1007,22 @@ function HeroStat({
 function PartnerCard({ partner }: { partner: FinancePartner }) {
   const { name, type, logo } = partner;
   return (
-    <article className="relative flex min-h-[100px] items-center gap-3 overflow-hidden rounded-2xl border border-[#ebe5d8] bg-white p-4 shadow-[0_6px_20px_-18px_rgba(11,26,51,0.5)] transition-all duration-300 hover:shadow-[0_12px_30px_-18px_rgba(11,26,51,0.4)] sm:min-h-[108px] sm:gap-4 sm:p-5">
-      <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,transparent_62%,rgba(236,214,160,0.4)_100%)]" />
+    <article className="relative flex min-h-[100px] items-center gap-3 overflow-hidden rounded-2xl border border-black/10 bg-white p-4 shadow-[0_6px_20px_-18px_rgba(21,23,28,0.5)] transition-all duration-300 hover:border-[#d71920] hover:shadow-[0_12px_30px_-18px_rgba(215,25,32,0.4)] sm:min-h-[108px] sm:gap-4 sm:p-5">
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,transparent_70%,rgba(215,25,32,0.07)_100%)]" />
       <div className="relative flex h-16 w-24 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white sm:h-[72px] sm:w-28">
         {logo ? (
           <img src={logo} alt={`${name} logo`} loading="lazy" className="h-full w-full object-contain" />
         ) : (
-          <span className="font-serif text-xl font-bold text-[#a47d32]">
+          <span className="fin-head text-xl font-bold text-[#d71920]">
             {name.slice(0, 2).toUpperCase()}
           </span>
         )}
       </div>
       <div className="relative min-w-0 flex-1">
-        <h3 className="font-serif text-[15px] font-bold leading-tight text-[#0b1a33] sm:text-base">
+        <h3 className="fin-head text-[15px] font-bold leading-tight text-[#15171c] sm:text-base">
           {name}
         </h3>
-        <p className="mt-1 text-xs leading-4 text-[#737888] sm:text-[13px] sm:leading-5">
+        <p className="mt-1 text-xs leading-4 text-[#15171c]/60 sm:text-[13px] sm:leading-5">
           {type}
         </p>
       </div>
@@ -1037,13 +1062,13 @@ function CalculatorField({
   return (
     <label className="block min-w-0">
       <span className="mb-2 flex min-h-7 items-center justify-between gap-2">
-        <span className="text-[13px] font-semibold text-[#172238]">{label}</span>
+        <span className="text-[13px] font-semibold text-[#15171c]">{label}</span>
         {labelAction}
       </span>
       <span className="relative block">
         {prefix && (
           <span className="pointer-events-none absolute inset-y-0 left-2.5 flex items-center">
-            <span className="flex h-9 min-w-9 items-center justify-center rounded-lg bg-[#f8f1e0] px-2 text-sm font-bold text-[#987432]">
+            <span className="flex h-9 min-w-9 items-center justify-center rounded-lg bg-[#d71920]/10 px-2 text-sm font-bold text-[#d71920]">
               {prefix}
             </span>
           </span>
@@ -1059,10 +1084,10 @@ function CalculatorField({
           onChange={(event) => onChange(event.target.value)}
           className={`${className} ${prefix ? "pl-16" : ""} ${
             suffix ? "pr-20" : ""
-          } placeholder:font-medium placeholder:text-[#a2a0a0]`}
+          } ${error ? "!border-[#d71920] !ring-4 !ring-[#d71920]/10" : ""} placeholder:font-medium placeholder:text-[#15171c]/35`}
         />
         {suffix && (
-          <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-xs font-medium text-[#858174]">
+          <span className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-xs font-medium text-[#15171c]/50">
             {suffix}
           </span>
         )}
@@ -1070,7 +1095,7 @@ function CalculatorField({
       {hint && (
         <span
           className={`mt-2 block text-[11px] leading-4 ${
-            error ? "font-semibold text-[#c0392b]" : "text-[#8a8778]"
+            error ? "font-semibold text-[#d71920]" : "text-[#15171c]/50"
           }`}
         >
           {hint}
@@ -1081,7 +1106,7 @@ function CalculatorField({
 }
 
 /* =========================================================
-  SUMMARY ITEM (Premium Dashboard Look)
+  SUMMARY ITEM
 ========================================================= */
 
 function SummaryItem({
@@ -1094,13 +1119,13 @@ function SummaryItem({
   emphasized?: boolean;
 }) {
   return (
-    <div className={`flex flex-col gap-1 ${emphasized ? "col-span-2 mt-2 border-t border-white/10 pt-5" : ""}`}>
-      <span className={`text-[11px] font-semibold uppercase tracking-wider ${emphasized ? "text-[#e4c578]" : "text-white/50"}`}>
+    <div className={`flex flex-col gap-1 ${emphasized ? "col-span-2 mt-2 border-t border-white/15 pt-5" : ""}`}>
+      <span className={`text-xs font-medium ${emphasized ? "text-[#ff5a62]" : "text-white/55"}`}>
         {label}
       </span>
       <span
-        className={`text-right text-lg font-bold tabular-nums ${
-          emphasized ? "text-[#e4c578]" : "text-white"
+        className={`fin-head font-bold tabular-nums ${
+          emphasized ? "text-2xl text-white" : "text-base text-white sm:text-lg"
         }`}
       >
         {value}
@@ -1124,13 +1149,11 @@ function SectionHeading({
 }) {
   return (
     <div className="max-w-2xl">
-      <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#a47d32]">
-        {eyebrow}
-      </p>
-      <h2 className="mt-2 font-serif text-2xl font-semibold tracking-tight text-[#0b1a33] sm:text-3xl">
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 className="fin-head mt-2.5 text-2xl font-extrabold tracking-tight text-[#15171c] sm:text-3xl">
         {title}
       </h2>
-      <p className="mt-2 text-sm leading-6 text-[#707585] sm:text-base">
+      <p className="mt-2 text-sm leading-6 text-[#15171c]/65 sm:text-base">
         {description}
       </p>
     </div>
@@ -1149,18 +1172,18 @@ function ChecklistCard({
   items: string[];
 }) {
   return (
-    <div className="rounded-2xl border border-[#e9e3d8] bg-[#fbfaf7] p-5 sm:p-6">
-      <h3 className="font-serif text-lg font-semibold text-[#172238]">
+    <div className="rounded-2xl border border-black/10 bg-white p-5 shadow-sm sm:p-6">
+      <h3 className="fin-head text-lg font-bold text-[#15171c]">
         {title}
       </h3>
       <ul className="mt-4 space-y-3">
         {items.map((item) => (
           <li
             key={item}
-            className="flex items-start gap-2.5 text-sm leading-5 text-[#626a78]"
+            className="flex items-start gap-2.5 text-sm leading-5 text-[#15171c]/70"
           >
-            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#f0e7cf] text-[#92702e]">
-              <Check size={12} strokeWidth={2.5} />
+            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#d71920] text-white">
+              <Check size={12} strokeWidth={3} />
             </span>
             {item}
           </li>
