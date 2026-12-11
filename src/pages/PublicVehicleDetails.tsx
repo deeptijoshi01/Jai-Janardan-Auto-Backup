@@ -538,7 +538,7 @@ const Gallery = ({
                 ? title
                 : `${title} photo ${active + 1}`
             }
-            className="h-full w-full object-cover transition-opacity duration-300"
+            className="h-full w-full object-contain transition-opacity duration-300"
           />
         ) : (
           <div className="flex h-full items-center justify-center text-[#9a9da5]">
@@ -620,7 +620,7 @@ const Gallery = ({
                 src={image.url}
                 alt=""
                 loading="lazy"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
               />
             </button>
           ))}
