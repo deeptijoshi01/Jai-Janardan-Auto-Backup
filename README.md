@@ -14,10 +14,13 @@ The seed script creates a batch of realistic commercial-vehicle listings and mar
 
 ## Local front-end and API
 
-The frontend uses `VITE_API_BASE_URL` as the backend origin. Copy the root
-`.env.example` to `.env` to configure the production backend; the frontend
-appends `/api` automatically. During development, the backend origin defaults
-to `http://localhost:5000` when this variable is unset. Configure the matching
+The Vercel deployment proxies `/api/*` to the backend so browser requests and
+HTTP-only admin session cookies remain same-origin, including on mobile
+browsers that restrict third-party cookies. During development, the backend
+origin defaults to `http://localhost:5000`; `VITE_API_BASE_URL` can override
+the development backend origin. The frontend appends `/api` automatically.
+Deployments outside Vercel should provide an equivalent same-origin `/api`
+proxy for reliable cookie-based admin sessions. Configure the matching
 frontend origin as `FRONTEND_URL` in `backend/.env`.
 
 ```bash

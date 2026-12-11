@@ -25,12 +25,23 @@ export async function loginAdmin(
   password: string,
   rememberMe: boolean
 ): Promise<AdminUser> {
-  const response = await fetch(`${AUTH_API_BASE_URL}/auth/login`, {
-    method: "POST",
-    credentials: "include",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password, rememberMe }),
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${AUTH_API_BASE_URL}/auth/login`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password, rememberMe }),
+    });
+  } catch (error) {
+    if (error instanceof TypeError) {
+      throw new Error(
+        "Unable to reach the sign-in service. Check your connection and try again.",
+        { cause: error }
+      );
+    }
+    throw error;
+  }
   const data = await readResponse(response);
   if (!response.ok || !data.success || !data.user) {
     throw new Error(data.message || "Unable to sign in.");

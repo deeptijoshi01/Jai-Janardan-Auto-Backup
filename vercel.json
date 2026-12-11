@@ -22,6 +22,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/(.*)",
+      "destination": "https://jai-janardan-auto-backend.onrender.com/api/$1"
+    },
+    {
       "source": "/admin",
       "destination": "/index.html"
     },

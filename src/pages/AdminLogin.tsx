@@ -228,7 +228,11 @@ const AdminLogin = () => {
                   id="email"
                   type="email"
                   inputMode="email"
+                  autoCapitalize="none"
+                  autoCorrect="off"
                   autoComplete="email"
+                  enterKeyHint="next"
+                  spellCheck={false}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder=" "
@@ -242,6 +246,7 @@ const AdminLogin = () => {
                   id="password"
                   type={showPassword ? "text" : "password"}
                   autoComplete="current-password"
+                  enterKeyHint="go"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder=" "
