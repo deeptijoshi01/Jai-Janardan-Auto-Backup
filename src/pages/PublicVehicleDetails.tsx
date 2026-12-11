@@ -33,14 +33,14 @@ interface VehicleResponse {
 const API_URL = `${API_BASE_URL}/vehicles`;
 
 const marketFont = `
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 .public-detail-sans {
-  font-family: 'Manrope', system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
 }
 
-.public-detail-serif {
-  font-family: 'Playfair Display', Georgia, serif;
+.public-detail-head {
+  font-family: 'Archivo', 'Inter', system-ui, sans-serif;
 }
 
 .public-detail-noscroll {
@@ -61,21 +61,21 @@ const formatPrice = (price: number) =>
   }).format(price);
 
 const cardShadow =
-  "shadow-[0_14px_44px_-30px_rgba(9,19,36,0.38)]";
+  "shadow-[0_2px_8px_rgba(23,23,26,0.05)]";
 
 const statusStyles: Record<VehicleStatus, string> = {
   Available:
-    "border-emerald-200 bg-emerald-50 text-emerald-700",
+    "border-emerald-200 bg-emerald-50 text-emerald-800",
   Reserved:
-    "border-sky-200 bg-sky-50 text-sky-700",
+    "border-amber-200 bg-amber-50 text-amber-800",
   Sold:
-    "border-slate-200 bg-slate-100 text-slate-600",
+    "border-neutral-200 bg-neutral-100 text-neutral-600",
 };
 
 const statusDots: Record<VehicleStatus, string> = {
   Available: "bg-emerald-500",
-  Reserved: "bg-sky-500",
-  Sold: "bg-slate-400",
+  Reserved: "bg-amber-500",
+  Sold: "bg-neutral-400",
 };
 
 /* ------------------------------------------------------------------ */
@@ -138,10 +138,10 @@ const PublicVehicleDetails = () => {
       : "Available";
 
   return (
-    <main className="public-detail-sans min-h-screen overflow-x-hidden bg-[#fbfaf7] pb-16 pt-24 text-[#101827] sm:pt-28">
+    <main className="public-detail-sans min-h-screen overflow-x-hidden bg-[#f7f7f8] pb-16 pt-24 text-[#17171a] sm:pt-28">
       <style>{marketFont}</style>
 
-      <div className="mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10">
 
         {/* ========================================================== */}
         {/* BACK TO INVENTORY                                           */}
@@ -150,27 +150,7 @@ const PublicVehicleDetails = () => {
         <div className="pt-2">
           <Link
             to="/vehicles"
-            className="
-              inline-flex
-              min-h-10
-              items-center
-              gap-2
-              rounded-full
-              border
-              border-[#e5dfd3]
-              bg-white
-              px-4
-              text-sm
-              font-semibold
-              text-[#394455]
-              shadow-sm
-              transition
-              hover:border-[#c9a24b]
-              hover:text-[#8b6722]
-              focus:outline-none
-              focus-visible:ring-2
-              focus-visible:ring-[#c9a24b]
-            "
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#e4e4e7] bg-white px-4 text-sm font-semibold text-[#27282d] transition hover:border-[#d71920] hover:text-[#d71920] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d71920]"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             Back to inventory
@@ -182,25 +162,25 @@ const PublicVehicleDetails = () => {
         {/* ========================================================== */}
 
         {loading ? (
-          <div className="mt-6 grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+          <div className="mt-5 grid grid-cols-1 gap-5 sm:mt-6 sm:gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
             <div className="space-y-4">
-              <div className="aspect-[4/3] animate-pulse rounded-3xl bg-[#eee9dd]" />
+              <div className="aspect-[4/3] animate-pulse rounded-2xl bg-[#ececef]" />
 
               <div className="flex gap-3">
-                <div className="h-20 w-24 animate-pulse rounded-xl bg-[#eee9dd]" />
-                <div className="h-20 w-24 animate-pulse rounded-xl bg-[#eee9dd]" />
+                <div className="h-20 w-24 animate-pulse rounded-lg bg-[#ececef]" />
+                <div className="h-20 w-24 animate-pulse rounded-lg bg-[#ececef]" />
               </div>
 
-              <div className="h-6 w-40 animate-pulse rounded-lg bg-[#eee9dd]" />
+              <div className="h-6 w-40 animate-pulse rounded-lg bg-[#ececef]" />
 
               <div className="space-y-3">
-                <div className="h-4 w-full animate-pulse rounded bg-[#eee9dd]" />
-                <div className="h-4 w-5/6 animate-pulse rounded bg-[#eee9dd]" />
-                <div className="h-4 w-4/6 animate-pulse rounded bg-[#eee9dd]" />
+                <div className="h-4 w-full animate-pulse rounded bg-[#ececef]" />
+                <div className="h-4 w-5/6 animate-pulse rounded bg-[#ececef]" />
+                <div className="h-4 w-4/6 animate-pulse rounded bg-[#ececef]" />
               </div>
             </div>
 
-            <div className="h-[620px] animate-pulse rounded-3xl bg-[#eee9dd]" />
+            <div className="h-[420px] animate-pulse rounded-2xl bg-[#ececef] lg:h-[620px]" />
           </div>
         ) : error || !vehicle ? (
 
@@ -209,97 +189,79 @@ const PublicVehicleDetails = () => {
           /* ======================================================== */
 
           <section
-            className={`
-              mx-auto
-              mt-8
-              max-w-2xl
-              rounded-3xl
-              border
-              border-[#ece6d8]
-              bg-white
-              px-6
-              py-14
-              text-center
-              ${cardShadow}
-            `}
+            className={`mx-auto mt-6 max-w-2xl overflow-hidden rounded-2xl border border-[#e7e7ea] bg-white text-center sm:mt-8 ${cardShadow}`}
           >
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fbf0eb] text-[#b44a32]">
-              <AlertCircle size={26} aria-hidden="true" />
-            </span>
+            <div className="h-[3px] bg-[#d71920]" aria-hidden="true" />
 
-            <h1 className="public-detail-serif mt-5 text-2xl font-semibold text-[#101827]">
-              Vehicle details unavailable
-            </h1>
+            <div className="px-5 py-12 sm:px-6 sm:py-14">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#d71920]/10 text-[#d71920]">
+                <AlertCircle size={26} aria-hidden="true" />
+              </span>
 
-            <p className="mt-2 text-sm leading-6 text-[#77808b]">
-              {error || "This vehicle may no longer be listed."}
-            </p>
+              <h1 className="public-detail-head mt-5 text-xl font-extrabold tracking-tight text-[#17171a] sm:text-2xl">
+                Vehicle details unavailable
+              </h1>
 
-            <Link
-              to="/vehicles"
-              className="
-                mt-6
-                inline-flex
-                h-12
-                items-center
-                justify-center
-                rounded-xl
-                bg-[#0b1a33]
-                px-6
-                text-sm
-                font-semibold
-                text-white
-                transition
-                hover:bg-[#152847]
-              "
-            >
-              Browse vehicles
-            </Link>
+              <p className="mt-2 text-sm leading-6 text-[#62666f]">
+                {error || "This vehicle may no longer be listed."}
+              </p>
+
+              <Link
+                to="/vehicles"
+                className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-xl bg-[#17171a] px-6 text-sm font-semibold text-white transition hover:bg-[#d71920] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d71920] focus-visible:ring-offset-2 sm:w-auto"
+              >
+                Browse vehicles
+              </Link>
+            </div>
           </section>
 
         ) : (
 
           /* ======================================================== */
           /* VEHICLE DETAILS                                          */
+          /* On phones the price and specs come right after the photo, */
+          /* then the overview; on desktop it is two columns.          */
           /* ======================================================== */
 
-          <div className="mt-5 grid items-start gap-6 sm:mt-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-7">
+          <div className="mt-5 grid grid-cols-1 items-start gap-5 sm:mt-6 sm:gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-7">
 
             {/* ====================================================== */}
             {/* LEFT COLUMN                                             */}
             {/* ====================================================== */}
 
-            <div className="min-w-0">
+            <div className="contents lg:block lg:min-w-0">
 
               {/* ---------------- GALLERY ---------------- */}
 
-              <Gallery
-                key={vehicle._id}
-                title={vehicle.title}
-                images={vehicle.images ?? []}
-                status={vehicle.status}
-                statusKey={statusKey}
-                isBestSeller={Boolean(vehicle.isBestSeller)}
-                year={vehicle.year}
-              />
+              <div className="order-1 min-w-0 lg:order-none">
+                <Gallery
+                  key={vehicle._id}
+                  title={vehicle.title}
+                  images={vehicle.images ?? []}
+                  status={vehicle.status}
+                  statusKey={statusKey}
+                  isBestSeller={Boolean(vehicle.isBestSeller)}
+                  year={vehicle.year}
+                />
+              </div>
 
               {/* ---------------- OVERVIEW ---------------- */}
 
               {vehicle.description && (
-                <section className="mt-7 sm:mt-8">
-                  <div className="mb-3 flex items-center gap-2">
-                    <span className="h-[2px] w-7 bg-[#c9a24b]" />
+                <section className="order-3 min-w-0 lg:order-none lg:mt-8">
+                  <div className="mb-3 flex items-center gap-2.5">
+                    <span className="h-[3px] w-6 shrink-0 rounded-full bg-[#d71920]" />
 
-                    <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#a27b30]">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#d71920]">
                       Vehicle Overview
                     </span>
                   </div>
 
-                  <h2 className="public-detail-serif text-2xl font-semibold text-[#0b1a33] sm:text-3xl">
+                  <h2 className="public-detail-head text-xl font-extrabold tracking-tight text-[#17171a] sm:text-2xl">
                     Overview
                   </h2>
 
-                  <p className="mt-3 max-w-3xl whitespace-pre-line text-sm leading-7 text-[#66717f] sm:text-[15px]">
+                  <p className="mt-3 max-w-3xl whitespace-pre-line break-words text-sm leading-7 text-[#555962] sm:text-[15px]">
                     {vehicle.description}
                   </p>
                 </section>
@@ -307,16 +269,7 @@ const PublicVehicleDetails = () => {
 
               {/* ---------------- TRUST STRIP ---------------- */}
 
-              <div
-                className="
-                  mt-7
-                  grid
-                  grid-cols-1
-                  gap-3
-                  sm:mt-8
-                  sm:grid-cols-3
-                "
-              >
+              <div className="order-4 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:order-none lg:mt-8">
                 <TrustItem
                   icon={ShieldCheck}
                   title="Verified Listing"
@@ -342,83 +295,65 @@ const PublicVehicleDetails = () => {
             {/* ====================================================== */}
 
             <section
-              className={`
-                min-w-0
-                rounded-3xl
-                border
-                border-[#e6e0d6]
-                bg-white
-                p-5
-                sm:p-7
-                lg:sticky
-                lg:top-28
-                ${cardShadow}
-              `}
+              className={`order-2 min-w-0 overflow-hidden rounded-2xl border border-[#e7e7ea] bg-white p-5 sm:p-7 lg:sticky lg:top-28 lg:order-none ${cardShadow}`}
             >
+              <div
+                className="-mx-5 -mt-5 mb-5 h-[3px] bg-[#d71920] sm:-mx-7 sm:-mt-7"
+                aria-hidden="true"
+              />
 
               {/* Category + Best Seller */}
 
-              <div className="flex flex-wrap items-center gap-2">
-                <p className="inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#a27b30] sm:text-[11px]">
-                  <span className="h-px w-5 bg-[#c9a24b]" />
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#d71920]">
+                  <span className="h-[3px] w-4 shrink-0 rounded-full bg-[#d71920]" />
                   {vehicle.brand}
                 </p>
 
-                <span className="text-[#c9c1b3]">•</span>
-
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#7d8792] sm:text-[11px]">
+                <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b6f78]">
+                  <span className="text-[#c4c6cc]">•</span>
                   {getVehicleCategoryLabel(vehicle)}
                 </p>
 
                 {vehicle.isBestSeller && (
-                  <>
-                    <span className="text-[#c9c1b3]">•</span>
+                  <span className="inline-flex items-center gap-2">
+                    <span className="text-[#c4c6cc]">•</span>
 
-                    <span className="rounded-full bg-[#d94d0b] px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-wide text-white">
+                    <span className="rounded bg-[#d71920]/[0.07] px-2 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[#b5141a]">
                       Best Seller
                     </span>
-                  </>
+                  </span>
                 )}
               </div>
 
               {/* Title */}
 
-              <h1 className="public-detail-serif mt-3 text-[2rem] font-bold leading-[1.08] text-[#0b1a33] sm:text-[2.45rem]">
+              <h1 className="public-detail-head mt-3 break-words text-[1.65rem] font-extrabold leading-[1.15] tracking-tight text-[#17171a] sm:text-[2.1rem]">
                 {vehicle.title}
               </h1>
 
-              <p className="mt-2 text-sm font-medium text-[#727b87] sm:text-base">
+              <p className="mt-2 text-sm font-medium text-[#62666f] sm:text-base">
                 {vehicle.brand}
-                <span className="mx-1.5 text-[#c9a24b]">•</span>
+                <span className="mx-1.5 text-[#d71920]">•</span>
                 {vehicle.model}
               </p>
 
               {/* Location + Status */}
 
-              <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-[#717b88]">
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-[#62666f]">
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin
                     size={14}
-                    className="text-[#c84b0a]"
+                    className="text-[#d71920]"
                     aria-hidden="true"
                   />
                   {vehicle.location}
                 </span>
 
-                <span className="h-1 w-1 rounded-full bg-[#c9c1b3]" />
+                <span className="h-1 w-1 rounded-full bg-[#c4c6cc]" />
 
                 <span
-                  className={`
-                    inline-flex
-                    items-center
-                    gap-1.5
-                    rounded-full
-                    border
-                    px-2.5
-                    py-1
-                    font-bold
-                    ${statusStyles[statusKey]}
-                  `}
+                  className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-semibold ${statusStyles[statusKey]}`}
                 >
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${statusDots[statusKey]}`}
@@ -432,22 +367,22 @@ const PublicVehicleDetails = () => {
               {/* PRICE                                                 */}
               {/* ==================================================== */}
 
-              <div className="mt-6 border-b border-[#eee9df] pb-6">
-                <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#8b939d]">
+              <div className="mt-6 border-b border-[#ededf0] pb-6">
+                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#80848d]">
                   Asking Price
                 </p>
 
-                <div className="mt-1 flex flex-wrap items-end gap-2">
-                  <p className="public-detail-serif text-[2rem] font-bold leading-none text-[#c84b0a] sm:text-[2.35rem]">
+                <div className="mt-1.5 flex flex-wrap items-end gap-2">
+                  <p className="public-detail-head text-[2rem] font-extrabold leading-none tracking-tight text-[#d71920] sm:text-[2.35rem]">
                     {formatPrice(vehicle.price)}
                   </p>
 
-                  <span className="pb-0.5 text-xs font-medium text-[#7d8792]">
+                  <span className="pb-0.5 text-xs font-medium text-[#6b6f78]">
                     on-road
                   </span>
                 </div>
 
-                <p className="mt-2 text-xs leading-5 text-[#7a8490]">
+                <p className="mt-2.5 text-xs leading-5 text-[#6b6f78]">
                   Final price and transfer details can be discussed
                   with our team.
                 </p>
@@ -459,16 +394,16 @@ const PublicVehicleDetails = () => {
 
               <div className="mt-5">
                 <div className="mb-3 flex items-center justify-between">
-                  <h2 className="text-sm font-extrabold text-[#172235]">
+                  <h2 className="text-sm font-bold text-[#17171a]">
                     Vehicle Details
                   </h2>
 
-                  <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#9a8354]">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#80848d]">
                     Key Specs
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                <div className="grid grid-cols-1 gap-2.5 min-[340px]:grid-cols-2 sm:gap-3">
                   <Detail
                     icon={CalendarDays}
                     label="Year"
@@ -514,12 +449,12 @@ const PublicVehicleDetails = () => {
               {/* ==================================================== */}
 
               {vehicle.description && (
-                <div className="mt-6 border-t border-[#eeeae2] pt-5">
-                  <h2 className="text-sm font-extrabold text-[#172235]">
+                <div className="mt-6 border-t border-[#ededf0] pt-5">
+                  <h2 className="text-sm font-bold text-[#17171a]">
                     About this vehicle
                   </h2>
 
-                  <p className="mt-2 line-clamp-4 whitespace-pre-line text-sm leading-6 text-[#6f7884]">
+                  <p className="mt-2 line-clamp-4 whitespace-pre-line break-words text-sm leading-6 text-[#555962]">
                     {vehicle.description}
                   </p>
                 </div>
@@ -529,15 +464,15 @@ const PublicVehicleDetails = () => {
               {/* TRUST MESSAGE                                           */}
               {/* ==================================================== */}
 
-              <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#efe4c6] bg-[#fbf6e9] p-4">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#a47b2c] shadow-sm ring-1 ring-[#eadfbe]">
+              <div className="mt-6 flex items-start gap-3 rounded-xl border border-[#e7e7ea] bg-[#f5f5f6] p-4">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#d71920] ring-1 ring-[#e4e4e7]">
                   <ShieldCheck
                     size={18}
                     aria-hidden="true"
                   />
                 </span>
 
-                <p className="pt-0.5 text-xs leading-5 text-[#69717b]">
+                <p className="pt-0.5 text-xs leading-5 text-[#555962]">
                   Our team can help you with vehicle details,
                   pricing and the next steps for your purchase.
                 </p>
@@ -549,28 +484,7 @@ const PublicVehicleDetails = () => {
 
               <Link
                 to="/vehicles"
-                className="
-                  mt-5
-                  flex
-                  h-12
-                  items-center
-                  justify-center
-                  rounded-xl
-                  bg-[#0b1a33]
-                  px-5
-                  text-sm
-                  font-bold
-                  text-[#fffdf7]
-                  shadow-[0_10px_22px_-12px_rgba(11,26,51,0.8)]
-                  ring-1
-                  ring-[#c9a24b]/40
-                  transition
-                  hover:bg-[#152847]
-                  focus:outline-none
-                  focus-visible:ring-2
-                  focus-visible:ring-[#c9a24b]
-                  focus-visible:ring-offset-2
-                "
+                className="mt-5 flex h-12 items-center justify-center rounded-xl bg-[#17171a] px-5 text-sm font-bold text-white transition hover:bg-[#d71920] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d71920] focus-visible:ring-offset-2"
               >
                 Browse other vehicles
               </Link>
@@ -609,20 +523,13 @@ const Gallery = ({
 
   return (
     <section
-      className={`
-        overflow-hidden
-        rounded-3xl
-        border
-        border-[#e6e0d6]
-        bg-white
-        ${cardShadow}
-      `}
+      className={`overflow-hidden rounded-2xl border border-[#e7e7ea] bg-white ${cardShadow}`}
     >
       {/* ============================================================ */}
       {/* MAIN IMAGE                                                   */}
       {/* ============================================================ */}
 
-      <div className="relative aspect-[4/3] overflow-hidden bg-[#f1eee7] sm:aspect-[16/10] lg:aspect-[4/3]">
+      <div className="relative aspect-[4/3] overflow-hidden bg-[#f1f1f3] sm:aspect-[16/10] lg:aspect-[4/3]">
         {current ? (
           <img
             src={current}
@@ -631,16 +538,10 @@ const Gallery = ({
                 ? title
                 : `${title} photo ${active + 1}`
             }
-            className="
-              h-full
-              w-full
-              object-cover
-              transition-opacity
-              duration-300
-            "
+            className="h-full w-full object-cover transition-opacity duration-300"
           />
         ) : (
-          <div className="flex h-full items-center justify-center text-[#ba984f]">
+          <div className="flex h-full items-center justify-center text-[#9a9da5]">
             <Truck
               size={60}
               strokeWidth={1.3}
@@ -652,17 +553,7 @@ const Gallery = ({
         {/* Image Overlay */}
 
         <div
-          className="
-            pointer-events-none
-            absolute
-            inset-x-0
-            top-0
-            h-28
-            bg-gradient-to-b
-            from-black/35
-            via-black/10
-            to-transparent
-          "
+          className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/30 via-black/10 to-transparent"
           aria-hidden="true"
         />
 
@@ -670,15 +561,16 @@ const Gallery = ({
         {/* TOP BADGES                                                 */}
         {/* ========================================================== */}
 
-        <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
+        <div className="absolute left-3 top-3 flex flex-wrap items-center gap-2 sm:left-4 sm:top-4">
           {isBestSeller && (
-            <span className="rounded-full bg-[#d94d0b] px-3 py-1.5 text-[10px] font-extrabold text-white shadow-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-white/95 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.08em] text-[#b5141a] shadow-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#d71920]" aria-hidden="true" />
               Best Seller
             </span>
           )}
 
           {year && (
-            <span className="rounded-full border border-white/20 bg-[#0b1a33]/80 px-3 py-1.5 text-[10px] font-extrabold text-white backdrop-blur-sm">
+            <span className="rounded-md bg-[#17171a]/80 px-2.5 py-1.5 text-[10px] font-bold text-white backdrop-blur-sm">
               {year}
             </span>
           )}
@@ -687,23 +579,7 @@ const Gallery = ({
         {/* Status */}
 
         <span
-          className={`
-            absolute
-            right-4
-            top-4
-            inline-flex
-            items-center
-            gap-2
-            rounded-full
-            border
-            px-3
-            py-1.5
-            text-[10px]
-            font-bold
-            shadow-sm
-            backdrop-blur-sm
-            ${statusStyles[statusKey]}
-          `}
+          className={`absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[10px] font-semibold shadow-sm sm:right-4 sm:top-4 ${statusStyles[statusKey]}`}
         >
           <span
             className={`h-1.5 w-1.5 rounded-full ${statusDots[statusKey]}`}
@@ -715,7 +591,7 @@ const Gallery = ({
         {/* Image Counter */}
 
         {images.length > 1 && (
-          <span className="absolute bottom-4 right-4 rounded-full bg-[#0b1a33]/85 px-3 py-1.5 text-[10px] font-bold text-[#f0d28a] backdrop-blur-sm">
+          <span className="absolute bottom-3 right-3 rounded-md bg-[#17171a]/80 px-2.5 py-1.5 text-[10px] font-semibold tabular-nums text-white backdrop-blur-sm sm:bottom-4 sm:right-4">
             {active + 1} / {images.length}
           </span>
         )}
@@ -726,7 +602,7 @@ const Gallery = ({
       {/* ============================================================ */}
 
       {images.length > 1 && (
-        <div className="public-detail-noscroll flex snap-x gap-3 overflow-x-auto p-3 sm:p-4">
+        <div className="public-detail-noscroll flex snap-x gap-2.5 overflow-x-auto p-3 sm:gap-3 sm:p-4">
           {images.map((image, index) => (
             <button
               key={`${image.publicId ?? "image"}-${index}`}
@@ -734,26 +610,11 @@ const Gallery = ({
               onClick={() => setActive(index)}
               aria-label={`Show photo ${index + 1}`}
               aria-current={index === active}
-              className={`
-                relative
-                aspect-[4/3]
-                w-20
-                shrink-0
-                snap-start
-                overflow-hidden
-                rounded-xl
-                bg-[#f3f1eb]
-                transition
-                sm:w-24
-                ${
-                  index === active
-                    ? "ring-2 ring-[#c9a24b] ring-offset-2"
-                    : "opacity-70 ring-1 ring-[#e9e4da] hover:opacity-100"
-                }
-                focus:outline-none
-                focus-visible:ring-2
-                focus-visible:ring-[#c9a24b]
-              `}
+              className={`relative aspect-[4/3] w-20 shrink-0 snap-start overflow-hidden rounded-lg bg-[#f1f1f3] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d71920] sm:w-24 ${
+                index === active
+                  ? "ring-2 ring-[#d71920] ring-offset-2"
+                  : "opacity-70 ring-1 ring-[#e4e4e7] hover:opacity-100"
+              }`}
             >
               <img
                 src={image.url}
@@ -784,37 +645,8 @@ const Detail = ({
   label,
   value,
 }: DetailProps) => (
-  <div
-    className="
-      flex
-      min-w-0
-      items-center
-      gap-2.5
-      rounded-2xl
-      border
-      border-[#eee8dc]
-      bg-[#fdfbf6]
-      p-3
-      transition
-      hover:border-[#dfcda4]
-      hover:bg-[#fffdf8]
-    "
-  >
-    <span
-      className="
-        flex
-        h-9
-        w-9
-        shrink-0
-        items-center
-        justify-center
-        rounded-xl
-        bg-[#f8ecc9]
-        text-[#0b1a33]
-        sm:h-10
-        sm:w-10
-      "
-    >
+  <div className="flex min-w-0 items-center gap-2 rounded-xl border border-[#ededf0] bg-[#fafafa] p-2.5 sm:gap-2.5 sm:p-3">
+    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#d71920] ring-1 ring-[#e4e4e7] sm:h-10 sm:w-10">
       <Icon
         size={17}
         strokeWidth={1.8}
@@ -823,11 +655,11 @@ const Detail = ({
     </span>
 
     <span className="min-w-0">
-      <span className="block text-[10px] font-medium text-[#90959d] sm:text-[11px]">
+      <span className="block text-[10px] font-medium text-[#80848d] sm:text-[11px]">
         {label}
       </span>
 
-      <span className="block truncate text-xs font-bold text-[#283346] sm:text-sm">
+      <span className="block break-words text-xs font-bold leading-snug text-[#17171a] sm:text-sm">
         {value}
       </span>
     </span>
@@ -849,30 +681,17 @@ const TrustItem = ({
   title,
   text,
 }: TrustItemProps) => (
-  <div
-    className="
-      flex
-      items-center
-      gap-3
-      rounded-2xl
-      border
-      border-[#e9e3d8]
-      bg-white
-      px-4
-      py-3.5
-      shadow-[0_8px_24px_-20px_rgba(15,23,42,0.35)]
-    "
-  >
-    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#f8ecc9] text-[#9a752e]">
+  <div className="flex items-center gap-3 rounded-xl border border-[#e7e7ea] bg-white px-4 py-3.5">
+    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#d71920] text-white">
       <Icon size={17} strokeWidth={1.8} aria-hidden="true" />
     </span>
 
     <span className="min-w-0">
-      <span className="block text-xs font-extrabold text-[#172235]">
+      <span className="block text-xs font-bold text-[#17171a]">
         {title}
       </span>
 
-      <span className="mt-0.5 block text-[10px] leading-4 text-[#7d8792]">
+      <span className="mt-0.5 block text-[10px] leading-4 text-[#6b6f78]">
         {text}
       </span>
     </span>
