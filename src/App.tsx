@@ -12,6 +12,7 @@ import {
 import Hero from "./components/common/Hero";
 import Footer from "./components/layout/Footer";
 import Navbar from "./components/layout/Navbar";
+import ScrollToTop from "./components/layout/ScrollToTop";
 import WhyChooseAndHowItWorks from "./components/home/WhyChooseAndHowItWorks";
 import PublicVehicleCard from "./components/vehicles/PublicVehicleCard";
 import VehicleTypes from "./components/vehicles/VehicleTypes";
@@ -415,6 +416,7 @@ function PublicLayout() {
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Suspense fallback={<PublicPageLoading />}>
       <Routes>
 
